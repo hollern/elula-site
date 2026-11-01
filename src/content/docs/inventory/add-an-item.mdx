@@ -1,0 +1,61 @@
+---
+title: Add an item
+description: Add the ingredients, packaging, and services you buy and sell.
+section: Inventory
+order: 202
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator** role can add and edit items.
+</Callout>
+
+Items are the things you buy, make, and sell. Add an item before you put it on a purchase order. **New Item** walks you through three steps: the basics, the item type, and the details.
+
+## Add an item
+
+1. In the sidebar, choose **Item Management** › **Items**.
+2. Choose **New Item**.
+3. Under **Item Basics**, enter the **Item Name**. Optionally, enter a **SKU**. Then choose **Next**.
+4. Under **Item Type**, choose the type that best describes the item (see [Item types](#item-types)). If you choose **Raw Material**, also choose whether it's a **Grain**, **Hop**, **Yeast**, or **Adjunct**. Then choose **Next**.
+5. Under **Item Classification**, check the **Item Group** and **Default Unit of Measure**:
+   - **Item Group** is filled in for you based on the item type. Change it if the item belongs in a different group.
+   - **Default Unit of Measure** starts as **Each**. Change it to the unit you count the item in.
+6. Optionally, fill in the details for the item type. For example, a hop has **Alpha Acid %**, **Origin Country**, and **Crop Year**.
+7. Choose **Save Item**.
+
+Elula shows **Item created** and opens the new item.
+
+{/* TODO(screenshot): New Item step 2 with Raw Material and Hop selected */}
+
+> [!WARNING]
+> You can't change an item's type after you save it. Check the type before you choose **Save Item**.
+
+### Item types
+
+| Type | Use it for |
+|---|---|
+| **Raw Material** | Ingredients and inputs used in production: grains, hops, yeast, and adjuncts. |
+| **Packaging Material** | Bottles, cans, labels, and other packaging supplies. |
+| **Service** | Labor, delivery, consulting, or other non-physical services. |
+| **Financial** | Discounts, markups, surcharges, or other financial charges on a line item. |
+| **Other Inventory** | Any other physical inventory item not covered by the other types. |
+
+### If the item won't save
+
+- **Item group is required**: choose an **Item Group** on the last step.
+- **Failed to create item. Please try again.**: another item may already use the same **SKU**. Enter a different SKU.
+
+## Change an item's details
+
+1. Open the item from **Item Management** › **Items**.
+2. Choose **Edit**.
+3. Update the **Item Name**, **SKU**, **Item Group**, **Default Unit of Measure**, **Can Buy**, or **Can Sell**.
+4. Choose **Save**.
+
+Elula shows **Item saved**.
+
+**Related tasks**
+
+- [Set up facilities and locations](/docs/inventory/set-up-facilities-and-locations)
+- [Create a purchase order](/docs/purchasing/create-a-purchase-order)
+- [Inventory overview](/docs/inventory)

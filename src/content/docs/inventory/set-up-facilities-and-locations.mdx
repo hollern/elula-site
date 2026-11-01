@@ -1,0 +1,77 @@
+---
+title: Set up facilities and locations
+description: Add your sites, and the tanks, rooms, and bins where you keep stock.
+section: Inventory
+order: 201
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can add and edit facilities and locations.
+</Callout>
+
+Facilities and locations describe where your stock lives.
+
+- A **facility** is a physical site, such as a brewery, warehouse, or taproom.
+- A **location** is a place where stock lives, such as a tank, cold room, or bin. You can nest locations inside each other. For example, put **Tank 3** inside **Tank Farm**, inside **Brewhouse**.
+
+Facilities and locations are separate lists. A location doesn't belong to a facility.
+
+## Add a facility
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Classifications** › **Locations**, choose **Facilities**.
+3. Choose **New Facility**.
+4. Enter the **Facility Name**. Optionally, add its **License Number**, **Address**, and **State**.
+5. Choose **Save Facility**.
+
+Elula shows **Facility created** and opens the new facility.
+
+If you leave **Facility Name** empty, the form shows **Facility name is required**. Each facility needs a different **License Number**. If the save fails with **Failed to create facility. Please try again.**, check that no other facility uses the same license number.
+
+## Add a location
+
+1. In **Settings**, under **Classifications** › **Locations**, choose **Locations**.
+2. Choose **New Location**.
+3. Enter the **Location Name**.
+4. Optionally, enter a **Location Type**, such as "Tank", "Bin", or "Cold Room".
+5. To put this location inside another one, choose its **Parent Location**. The list shows each location's full path, such as "Brewhouse › Tank Farm". Leave it empty for a top-level location.
+6. Choose **Save Location**.
+
+Elula shows **Location created** and opens the new location. If you leave **Location Name** empty, the form shows **Location name is required**.
+
+> [!WARNING]
+> You can't change a location's **Parent Location** after you save it. Check the parent before you choose **Save Location**.
+
+{/* TODO(screenshot): Locations list in tree view with a few nested locations */}
+
+### Add a location inside another one
+
+To add a location inside one you already have, do either of these:
+
+- On the **Locations** list, hover over the parent location and choose **Sub-location**.
+- Open the parent location, choose the **Sub-locations** tab, and choose **Add Sub-location**.
+
+**New Location** opens with the **Parent Location** already filled in.
+
+## View your locations as a tree
+
+The **Locations** list can show your locations as a table or as a tree. To switch, use the **Table** and **Tree** buttons in the toolbar. In tree view, use **Expand all** and **Collapse all** to open or close every level.
+
+To see the locations directly inside a location, open it and choose the **Sub-locations** tab.
+
+## Change a facility or location
+
+1. Open the facility or location.
+2. Choose **Edit**.
+3. Update the details:
+   - For a facility, you can change its **Facility Name**, **License Number**, **Status**, **Address**, and **State**.
+   - For a location, you can change its **Location Name**, **Location Type**, and **Status**.
+4. Choose **Save**.
+
+Elula shows **Facility saved** or **Location saved**.
+
+**Related tasks**
+
+- [Add an item](/docs/inventory/add-an-item)
+- [Create a purchase order](/docs/purchasing/create-a-purchase-order)
+- [Inventory overview](/docs/inventory)
