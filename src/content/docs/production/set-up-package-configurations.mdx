@@ -1,0 +1,67 @@
+---
+title: Set up package configurations
+description: Define the packaging formats you use, such as can packs and kegs.
+section: Production
+order: 307
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can add and edit package configurations.
+</Callout>
+
+A package configuration describes one packaging format, such as a 12oz can 6-pack or a half-barrel keg. Add one for each format you package beer in.
+
+## Add a package configuration
+
+1. In the sidebar, choose **Production** › **Package Configs**.
+2. Choose **New Package Configuration**.
+3. Enter the **Configuration Name**, such as "12oz Can 6-Pack".
+4. Fill in the details that apply (see [Configuration details](#configuration-details)).
+5. Choose **Save Configuration**.
+
+Elula shows **Package configuration created** and opens the new configuration.
+
+### Configuration details
+
+| Field | What it's for |
+|---|---|
+| **Package Type** | The kind of package, such as can, keg, or bottle. You type it in. |
+| **Units Per Package** | How many units are in one package, such as 6 for a 6-pack. Enter a whole number. |
+| **Volume Per Unit** | How much one unit holds, such as 12. |
+| **Unit of Measure** | The unit for **Volume Per Unit**, such as ounces. |
+
+### If the configuration won't save
+
+- **Configuration name is required**: enter a **Configuration Name**.
+- **Failed to create package configuration. Please try again.**: check that **Units Per Package** is a whole number.
+
+## Add can, keg, or label details
+
+Each configuration has **Can Config**, **Keg Config**, and **Label Config** tabs. Fill in the ones that apply to the format.
+
+1. Open the package configuration.
+2. Choose the **Can Config**, **Keg Config**, or **Label Config** tab.
+3. Choose **Create Can Configuration**, **Create Keg Configuration**, or **Create Label Configuration**.
+4. Choose **Edit**, then fill in the details:
+   - **Can Config:** **Can Size (oz)**, **Ends Type**, **Case Size**, and **Requires Pak-Tech**.
+   - **Keg Config:** **Keg Size**, **Tare Weight**, **Deposit Amount**, and **Returnable**.
+   - **Label Config:** **Label Item**, **Label Type**, **Regulatory Approval Code**, **Artwork Version**, and **Effective Date**.
+5. Choose **Save**.
+
+Elula shows a message such as **Can configuration saved**. Enter **Case Size** as a whole number.
+
+{/* TODO(screenshot): Package configuration with the Can Config tab in edit mode */}
+
+## Change a package configuration
+
+1. Open the package configuration.
+2. Choose **Edit**.
+3. Update the **Configuration Name**, **Package Type**, **Units Per Package**, **Volume Per Unit**, or **Unit of Measure**.
+4. Choose **Save**.
+
+Elula shows **Package configuration saved**. The details and each tab save separately, so choose **Save** in each place you make changes.
+
+**Related tasks**
+
+- [Create a recipe](/docs/production/create-a-recipe)
+- [Production overview](/docs/production)

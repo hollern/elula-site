@@ -1,0 +1,55 @@
+---
+title: Record quality checks and losses
+description: Log quality measurements, volume lost along the way, and notes on a batch.
+section: Production
+order: 305
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can record quality checks, losses, and notes.
+</Callout>
+
+Record quality checks and losses on the batch as they happen, so the batch keeps a full history. You can add them until the batch is **Closed** or **Cancelled**. You can't change or remove an entry after you save it.
+
+## Record a quality check
+
+1. Open the batch from **Production** › **Batches**.
+2. Choose the **QC Checks** tab.
+3. Choose **Add QC Check**.
+4. Enter the **Check Type**, such as pH, ABV, or Color.
+5. Enter the **Measured Value**. Optionally, enter its **Unit**, such as pH, %, or SRM.
+6. Choose **Record**.
+
+Elula shows **Quality check recorded** and adds the check to the **Quality Checks** table.
+
+## Record a loss
+
+Record beer lost at any stage, such as during the boil, a transfer, or packaging.
+
+1. Open the batch, and choose the **Losses** tab.
+2. Choose **Record Loss**.
+3. Enter the **Stage**, such as Boil, Transfer, or Packaging.
+4. Enter the **Quantity Lost**.
+5. Optionally, enter the **Reason**.
+6. Choose **Record**.
+
+Elula shows **Loss recorded** and adds the loss to the **Loss Records** table.
+
+## Add a note
+
+1. Open the batch, and choose the **Notes** tab.
+2. Choose **Add Note**.
+3. Enter the **Note**. Optionally, enter a **Type**, such as general, brew, or fermentation.
+4. Choose **Add Note**.
+
+Elula shows **Note added**.
+
+### If an entry won't save
+
+- **\<Field\> is required**, such as **Check Type is required** or **Quantity Lost is required**: fill in the field.
+- **Failed to record quality check. Please try again.**, **Failed to record loss. Please try again.**, or **Failed to add note. Please try again.**: check that you have one of the roles above. If you don't, Elula also shows **You don't have permission to perform this action.**
+
+**Related tasks**
+
+- [Brew and ferment a batch](/docs/production/brew-and-ferment-a-batch)
+- [Complete and close a batch](/docs/production/complete-and-close-a-batch)
