@@ -122,7 +122,7 @@ Variants: `note`, `tip`, `warning`, `danger`.
 | `<Callout variant title>` | See above |
 | `<CodeBlock code lang filename showLineNumbers />` | Prefer fenced code; use this only when a fence won't do |
 
-Nothing else is available. Using another component fails the build. Ask for a component to be added rather than writing HTML or inline styles.
+Nothing else is available. Using another component fails the build. Each docs page also has a Markdown version ("Copy page" and "View as Markdown"); both components above convert to plain Markdown there. Ask for a component to be added rather than writing HTML or inline styles.
 
 ## MDX syntax rules
 

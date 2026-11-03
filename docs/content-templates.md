@@ -53,13 +53,29 @@ Long-form bodies are the one exception to "copy lives in `content.ts`". Page chr
   - A sticky `DocsSidebar` from `md`, built from front matter. Below `md` it moves into `DocsMobileNav`, a left sheet behind a "Menu" bar.
   - No marketing footer, so the sidebar can run the full height.
 - `DocsPageTemplate`, from top to bottom:
-  1. Section label (the sidebar group), `h1` title and description as the lead.
+  1. Section label (the sidebar group) with the `CopyPageButton` across from it, then the `h1` title and description as the lead.
   2. The content slot.
   3. `PrevNextLinks` in reading order.
   4. A sticky TOC beside the content from `xl`.
 - **Order:** front matter `section` groups pages; `order` sorts pages site-wide, and each section sits where its lowest-ordered page is. The same order drives the sidebar, prev/next and static params.
 
 **Adding a page:** add a file under `src/content/docs/` whose path is the URL, with `section` and `order` in its front matter.
+
+### Markdown export
+
+Every docs page is also available as plain Markdown, for readers who want to paste it into an LLM or keep a copy.
+
+| What | Where |
+|---|---|
+| Button | `CopyPageButton` (`src/components/common/copy-page-button.tsx`), rendered by `DocsPageTemplate` when it gets a `markdown` prop |
+| Conversion | `getDocMarkdown()` in `src/lib/docs.ts` → `mdxToMarkdown()` in `src/lib/mdx/to-markdown.ts` (see [mdx.md](mdx.md#markdown-export)) |
+| URL | `/docs/{slug}.md` and `/docs.md`, from `docMarkdownHref()` |
+| Handler | `src/app/docs-md/[[...slug]]/route.ts`, reached through `rewrites()` in `next.config.ts` |
+
+- **Copy page** copies the Markdown, which the page passes to the button as a prop. Fetching it on click would lose Safari's user-activation window, so the clipboard write would fail there.
+- **View as Markdown** opens the `.md` URL in a new tab. It's served as `text/plain` so browsers show it rather than downloading it (Firefox downloads `text/markdown`), with `noindex`.
+- **Why a rewrite:** a segment can't have both `page.tsx` and `route.ts`, and a catch-all can't match a `.md` suffix, so the handler lives at `/docs-md` and `next.config.ts` maps the `.md` URLs onto it. Both are prerendered from `getDocSlugs()`.
+- Links stay root-relative (`/docs/…`), so they work in the browser tab but not once pasted elsewhere. There's no site URL constant yet to make them absolute.
 
 ## Shared decisions
 

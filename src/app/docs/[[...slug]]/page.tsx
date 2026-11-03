@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { DocsPageTemplate } from "@/components/layout/docs-page-template";
 import { docs } from "@/lib/content";
-import { docHref, getDoc, getDocSlugs } from "@/lib/docs";
+import { docHref, docMarkdownHref, getDoc, getDocMarkdown, getDocSlugs } from "@/lib/docs";
 
 export async function generateStaticParams() {
   return (await getDocSlugs()).map((slug) => ({ slug: slug ? slug.split("/") : [] }));
@@ -32,13 +32,20 @@ export default function DocsPage({ params }: PageProps<"/docs/[[...slug]]">) {
 }
 
 async function DocsPageContent({ params }: Pick<PageProps<"/docs/[[...slug]]">, "params">) {
-  const doc = await getDoc((await params).slug);
-  if (!doc) notFound();
+  const { slug } = await params;
+  const [doc, markdown] = await Promise.all([getDoc(slug), getDocMarkdown(slug)]);
+  if (!doc || markdown === undefined) notFound();
 
   const { meta, Content, section, prev, next } = doc;
 
   return (
-    <DocsPageTemplate meta={meta} section={section} prev={prev} next={next}>
+    <DocsPageTemplate
+      meta={meta}
+      section={section}
+      prev={prev}
+      next={next}
+      markdown={{ source: markdown, href: docMarkdownHref(meta.slug) }}
+    >
       <Content />
     </DocsPageTemplate>
   );

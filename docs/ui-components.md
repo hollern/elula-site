@@ -35,7 +35,7 @@ How the component layer is set up and how to extend it. The original proposal is
 
 ### Primitives in `ui/`
 
-accordion, alert, avatar, badge, button, button-group, card, field, input, input-group, item, label\*, navigation-menu, separator, sheet, sonner, switch, table, tabs, textarea\*
+accordion, alert, avatar, badge, button, button-group, card, dropdown-menu, field, input, input-group, item, label\*, navigation-menu, separator, sheet, sonner, switch, table, tabs, textarea\*
 
 \* `label` and `textarea` were pulled in as dependencies of `field` and `input-group`.
 

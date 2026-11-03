@@ -3,7 +3,7 @@
 // as `default`, plus `frontmatter` and the generated `toc`.
 
 import { cacheLife } from "next/cache";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ComponentType } from "react";
 
@@ -45,6 +45,11 @@ export async function importContent(collection: Collection, file: string): Promi
   return collection === "blog"
     ? import(`@/content/blog/${file}`)
     : import(`@/content/docs/${file}`);
+}
+
+/** The raw MDX source, for the Markdown export (src/lib/mdx/to-markdown.ts). */
+export async function readContentSource(collection: Collection, file: string) {
+  return readFile(path.join(contentRoot, collection, file), "utf8");
 }
 
 export function contentPath(collection: Collection, file: string) {

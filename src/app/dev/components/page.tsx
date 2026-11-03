@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { AuthorByline } from "@/components/common/author-byline";
 import { Callout } from "@/components/common/callout";
 import { CodeBlock } from "@/components/common/code-block";
+import { CopyPageButton } from "@/components/common/copy-page-button";
 import { Container } from "@/components/common/container";
 import { CtaBanner } from "@/components/common/cta-banner";
 import { CtaGroup } from "@/components/common/cta-group";
@@ -231,6 +232,7 @@ export default function ComponentsPreviewPage() {
           <div className="grid gap-10 lg:grid-cols-[14rem_1fr] xl:grid-cols-[14rem_1fr_13rem]">
             <DocsSidebar items={preview.docsNav} className="hidden lg:flex" />
             <div className="flex min-w-0 flex-col">
+              <CopyPageButton markdown={preview.copyPage.markdown} markdownHref={preview.copyPage.href} />
               <Callout variant="note">{preview.callouts.note}</Callout>
               <Callout variant="tip">{preview.callouts.tip}</Callout>
               <Callout variant="warning">{preview.callouts.warning}</Callout>

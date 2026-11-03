@@ -24,7 +24,7 @@ export const preview = {
   },
   sections: {
     typography: "Typography",
-    buttons: "Button & Button Group",
+    buttons: "Button, Button Group & Dropdown Menu",
     badges: "Badge & Avatar",
     cards: "Card & Switch",
     tabs: "Tabs",
@@ -61,6 +61,9 @@ export const preview = {
     withIcon: "Get started",
     group: ["Day", "Week", "Month"],
     copyLabel: "Copy",
+    split: "Copy page",
+    splitMenuLabel: "More options",
+    splitMenu: ["View as Markdown", "Open in new tab"],
   },
   badges: ["New", "Secondary", "Outline", "Destructive"],
   avatars: ["EL", "AB", "CD"],

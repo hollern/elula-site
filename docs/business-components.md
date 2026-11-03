@@ -12,6 +12,7 @@ Hand-written composites in `src/components/common/`, built on the `ui/` primitiv
   - `PricingTable`: billing toggle.
   - `NewsletterForm`.
   - `CopyButton`: the only client part of `CodeBlock`.
+  - `CopyPageButton`: the docs page's "Copy page" split button.
   - `TableOfContents`.
   - `DocsSidebarLink` and `DocsSidebarSection`: the client parts of `DocsSidebar` (active link; collapsible section).
   - `DocsMobileNav`: the sheet that holds `DocsSidebar` below `md`.
@@ -51,6 +52,7 @@ Hand-written composites in `src/components/common/`, built on the `ui/` primitiv
 | | `DocsSidebar` | `docs-sidebar.tsx` | Takes a `DocNavItem[]` tree; top-level entries are section headings, rendered as `DocsSidebarSection` |
 | | `DocsSidebarSection` | `docs-sidebar-section.tsx` | Collapsible section (`ui/collapsible`). Closed by default; opens when the current page is in it, and keeps the reader's toggles across navigations |
 | | `PrevNextLinks` | `prev-next-links.tsx` | Either side is optional |
+| | `CopyPageButton` | `copy-page-button.tsx` | Split button (`ButtonGroup` + `DropdownMenu`). The main button copies the page's Markdown; the chevron opens a menu whose "View as Markdown" opens `markdownHref` in a new tab. See [content-templates.md](content-templates.md#markdown-export) |
 | | `DocsMobileNav` | `docs-mobile-nav.tsx` | Left `Sheet` with a "Menu" trigger; pass `DocsSidebar` as children. Closes on navigation |
 
 Page templates (`BlogPostTemplate`, `DocsPageTemplate`) and `DocsLayout` live in `src/components/layout/`; see [content-templates.md](content-templates.md). `SkipLink` (`layout/skip-link.tsx`) is shared by the marketing and docs layouts.

@@ -202,6 +202,10 @@ export default function Page() {
     prev: { title: "Installation", href: "#" },
     next: { title: "Quickstart", href: "#" },
   },
+  copyPage: {
+    markdown: "# Quickstart\n\nInstall the CLI and create a workspace.\n",
+    href: "/docs/quickstart.md",
+  },
 };
 
 // The preview page's own sections, so the TOC demo tracks real headings.

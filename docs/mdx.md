@@ -56,11 +56,27 @@ In order:
 - **Dates must be quoted** in YAML (`date: "2026-10-22"`) to stay strings.
 - **MDX runs code.** Content is trusted (it arrives by reviewed pull request). Don't feed this pipeline content from untrusted sources.
 
+## Markdown export
+
+`src/lib/mdx/to-markdown.ts` turns a source file into plain Markdown for the docs "Copy page" button and `/docs/{slug}.md` (see [content-templates.md](content-templates.md#markdown-export)). It's a separate remark pass over the **raw source**, not the compiled module: `remark-parse` + `remark-frontmatter` + `remark-gfm` + `remark-mdx`, then `remark-stringify`.
+
+| Source | Markdown |
+|---|---|
+| Front matter | Dropped; `# {title}` and the description go on top |
+| `<Callout variant title>` | GitHub alert (`note` → `NOTE`, `tip` → `TIP`, `warning` → `WARNING`, `danger` → `CAUTION`) with the title in bold on the next line |
+| `> [!TIP]` alerts | Kept as is (the marker is emitted as raw `html` so it isn't escaped to `\[!TIP]`) |
+| `<CodeBlock code lang filename>` | A fenced block, `title="…"` from `filename` |
+| `{/* comments */}`, other expressions, `import`/`export` | Dropped |
+| Any other JSX | Fails the build with the file path |
+
+`getDocMarkdown()` is `"use cache"` with `cacheLife("max")`, like the rest of the content.
+
 ## Adding a component for content
 
 1. Build it in `src/components/common/` like any other (server by default; client components work too).
 2. Add it to `components` in `src/mdx-components.tsx`.
-3. Document it, with an example, in [content-authoring.md](content-authoring.md) so content authors (and the content project) know it exists.
+3. Add a case for it to `jsxToMarkdown()` in `src/lib/mdx/to-markdown.ts`, or every page using it fails to build.
+4. Document it, with an example, in [content-authoring.md](content-authoring.md) so content authors (and the content project) know it exists.
 
 ## Not done yet
 

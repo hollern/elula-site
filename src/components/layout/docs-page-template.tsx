@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { CopyPageButton } from "@/components/common/copy-page-button";
 import { PrevNextLinks } from "@/components/common/prev-next-links";
 import { Prose } from "@/components/common/prose";
 import { TableOfContents } from "@/components/common/table-of-contents";
@@ -13,6 +14,8 @@ type DocsPageTemplateProps = {
   section?: string;
   prev?: Pick<NavLink, "title" | "href">;
   next?: Pick<NavLink, "title" | "href">;
+  /** The page as Markdown and its `.md` URL, for the "Copy page" button. */
+  markdown?: { source: string; href: string };
   /** The content slot: the page body, rendered inside Prose. */
   children: ReactNode;
 };
@@ -22,14 +25,21 @@ type DocsPageTemplateProps = {
  * label, title and description, the content slot, prev/next links, and a
  * sticky table of contents on wide screens. Only `children` differs between pages.
  */
-function DocsPageTemplate({ meta, section, prev, next, children }: DocsPageTemplateProps) {
+function DocsPageTemplate({ meta, section, prev, next, markdown, children }: DocsPageTemplateProps) {
   const toc = meta.toc ?? [];
 
   return (
     <div data-slot="docs-page" className="grid gap-x-12 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <article className="max-w-3xl min-w-0">
         <header className="flex flex-col gap-3">
-          {section && <p className="text-sm font-medium text-primary">{section}</p>}
+          {(section || markdown) && (
+            <div className="flex min-h-7 items-center justify-between gap-4">
+              {section && <p className="text-sm font-medium text-primary">{section}</p>}
+              {markdown && (
+                <CopyPageButton markdown={markdown.source} markdownHref={markdown.href} className="ml-auto" />
+              )}
+            </div>
+          )}
           <H1>{meta.title}</H1>
           {meta.description && <Lead>{meta.description}</Lead>}
         </header>

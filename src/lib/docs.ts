@@ -5,13 +5,19 @@
 import { cacheLife } from "next/cache";
 
 import { docFrontmatter, parseFrontmatter } from "@/lib/mdx/schema";
-import { contentPath, fileToSlug, importContent, listContentFiles } from "@/lib/mdx/load";
+import { contentPath, fileToSlug, importContent, listContentFiles, readContentSource } from "@/lib/mdx/load";
+import { mdxToMarkdown } from "@/lib/mdx/to-markdown";
 import type { DocNavItem, DocPageMeta } from "@/lib/types";
 
 type DocPage = DocPageMeta & { file: string; section: string; order: number };
 
 export function docHref(slug: string) {
   return slug ? `/docs/${slug}` : "/docs";
+}
+
+/** The page as plain Markdown, served by src/app/docs-md via a rewrite in next.config.ts. */
+export function docMarkdownHref(slug: string) {
+  return `${docHref(slug)}.md`;
 }
 
 /** Every page in reading order: by section (lowest `order` first), then `order`, then title. */
@@ -60,6 +66,18 @@ export async function getDoc(segments: string[] = []) {
     prev: link(pages[index - 1]),
     next: link(pages[index + 1]),
   };
+}
+
+/** The page as plain Markdown, for "Copy page" and `/docs/{slug}.md`. */
+export async function getDocMarkdown(segments: string[] = []) {
+  "use cache";
+  cacheLife("max");
+  const slug = segments.join("/");
+  const page = (await getDocPages()).find((p) => p.slug === slug);
+  if (!page) return undefined;
+
+  const file = contentPath("docs", page.file);
+  return mdxToMarkdown(await readContentSource("docs", page.file), page, file);
 }
 
 export async function getDocSlugs() {

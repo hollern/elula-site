@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Copy, Menu, Search, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Copy, Menu, Search, Sparkles } from "lucide-react";
 
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import {
@@ -29,6 +29,12 @@ import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Card,
   CardContent,
@@ -233,6 +239,24 @@ export default function UiPreviewPage() {
               <Button variant="outline" size="icon" aria-label={preview.buttons.copyLabel}>
                 <Copy />
               </Button>
+            </ButtonGroup>
+            <ButtonGroup>
+              <Button variant="outline">
+                <Copy data-icon="inline-start" />
+                {preview.buttons.split}
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="icon" aria-label={preview.buttons.splitMenuLabel}>
+                    <ChevronDown />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-auto">
+                  {preview.buttons.splitMenu.map((label) => (
+                    <DropdownMenuItem key={label}>{label}</DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </ButtonGroup>
           </div>
         </Section>

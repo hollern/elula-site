@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Docs pages as Markdown ("View as Markdown"); the handler is src/app/docs-md.
+  async rewrites() {
+    return [
+      { source: "/docs.md", destination: "/docs-md" },
+      { source: "/docs/:path(.+)\\.md", destination: "/docs-md/:path" },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -367,6 +367,12 @@ export const uiCopy = {
     navLabel: "Docs",
     menuLabel: "Menu",
   },
+  copyPage: {
+    copy: "Copy page",
+    copied: "Copied",
+    moreLabel: "More page options",
+    viewMarkdown: "View as Markdown",
+  },
   prevNext: {
     label: "Pagination",
     previous: "Previous",
