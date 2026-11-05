@@ -1,0 +1,55 @@
+---
+title: Dispose of an asset
+description: Take an asset off the register when you sell, scrap, or retire it, and post the gain or loss.
+section: Assets
+order: 804
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can dispose of assets. Only the **Administrator** role can record proceeds, such as a sale price.
+</Callout>
+
+When you sell, scrap, lose, or retire an asset, record a disposal. You save it as a draft, then finalize it. Finalizing takes the asset off the register and posts the gain or loss.
+
+> [!TIP]
+> [Run depreciation](/docs/assets/run-depreciation) through the disposal month first. Elula works out the gain or loss from the depreciation already posted.
+
+## Create a disposal
+
+1. Open the asset from **Assets** › **Register** and choose **Dispose**. Or choose **Assets** › **Disposals** › **New Disposal**.
+2. Check the **Disposal Date**.
+3. Choose the **Type**: **Sale**, **Scrap**, **Lost**, **Retired**, **Donated**, or **Other**.
+4. Under **Assets**, for each asset you're disposing of:
+   1. Choose the **Asset**. Only capitalized assets are listed.
+   2. For a pooled asset, enter the **Quantity** of units. Leave it blank to dispose of all remaining units.
+   3. If you received money for it, enter the **Proceeds**.
+5. If you entered proceeds, choose the **Proceeds Account** that receives the money, such as Cash.
+6. Optionally, enter a **Description**.
+7. Choose **Save Disposal**.
+
+Elula shows **Disposal saved as a draft** and opens it. Nothing is posted yet.
+
+{/* TODO(screenshot): New Asset Disposal with one Sale line and proceeds */}
+
+## Finalize the disposal
+
+1. Open the draft disposal and check the lines.
+2. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Disposal finalized**. For each line, the **Result** tab shows the **Cost Removed**, **Accum. Depr. Removed**, **Net Book Value**, and **Gain / (Loss)**. The gain or loss is the proceeds minus the net book value. Elula posts it to the class's gain or loss account.
+
+An asset with no units left becomes **Disposed**. A pooled asset with units left stays on the register with a lower quantity and cost.
+
+To stop a draft disposal, choose **Cancel Disposal**, then confirm with **Cancel Disposal**. The assets stay on the register.
+
+## Disposals FAQ
+
+### Why is there a disposal I didn't create?
+
+When you mark kegs lost or retired with a [keg adjustment](/docs/kegs/adjust-kegs), Elula disposes of them from their keg pool for you. These disposals are already **Finalized**, and **Created By** links to the keg adjustment.
+
+**Related tasks**
+
+- [Run depreciation](/docs/assets/run-depreciation)
+- [View asset reports](/docs/assets/view-asset-reports)
+- [Add and capitalize an asset](/docs/assets/add-and-capitalize-an-asset)

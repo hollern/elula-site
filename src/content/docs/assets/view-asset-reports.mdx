@@ -1,0 +1,47 @@
+---
+title: View asset reports
+description: See your fixed asset register, check it against the general ledger, and roll it forward.
+section: Assets
+order: 805
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Accountant**, and **Viewer** roles can view asset reports.
+</Callout>
+
+The asset reports show what's on your register, whether it matches the general ledger, and how it changed over a period. In the sidebar, choose **Assets** › **Reports**. The page has two tabs: **Register** and **Roll-forward**.
+
+## Check the register
+
+1. Choose the **Register** tab.
+2. Optionally, choose an **Asset class**, and turn on **Disposed assets** to include disposed assets.
+
+The register lists each asset with its **Cost**, **Accum. Depr.**, **Net Book Value**, and the month it's depreciated **Through**. Below it:
+
+- **Totals by class** adds up each class's capitalized assets. Draft and disposed assets are listed in the register but left out of the totals.
+- **Reconciliation to the GL** compares the register with the general ledger for each class's asset and accumulated depreciation accounts. Any **Difference** is highlighted, with a warning that the account doesn't match the register.
+
+A difference usually means something was posted to the account outside the fixed asset register, such as a journal entry or a vendor invoice coded to the asset account.
+
+To download the asset list, choose **Export CSV**. The file includes the assets but not the totals or reconciliation.
+
+{/* TODO(screenshot): Register tab with Reconciliation to the GL showing one difference */}
+
+## Roll the register forward
+
+1. Choose the **Roll-forward** tab.
+2. Choose the **From** and **To** dates. They start on January 1 of this year and today.
+
+For each asset class, the roll-forward shows how the register changed over the period:
+
+- Cost: **Opening Cost**, **+ Additions**, **− Disposals**, and **Closing Cost**.
+- Accumulated depreciation: **Opening Accum. Depr.**, **+ Depreciation**, **− Disposals**, and **Closing Accum. Depr.**
+- Net book value: **Opening NBV** and **Closing NBV**.
+
+If **To** is before **From**, Elula shows **Must be on or after the start date**.
+
+**Related tasks**
+
+- [Run depreciation](/docs/assets/run-depreciation)
+- [Dispose of an asset](/docs/assets/dispose-of-an-asset)
+- [Assets overview](/docs/assets)
