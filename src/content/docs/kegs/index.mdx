@@ -1,0 +1,78 @@
+---
+title: Kegs overview
+description: Track every keg from your brewery to your customers and back.
+section: Kegs
+order: 400
+---
+
+Kegs is where you track your keg fleet one keg at a time: where each keg is, what's in it, who has it, and what deposit is owed on it. You scan kegs as they're filled, shipped, delivered, and returned, and Elula keeps each keg's status and history up to date.
+
+A typical keg cycle goes like this:
+
+1. [Set up your keg types](/docs/kegs/set-up-keg-types), such as a 1/2 BBL Sankey, with their deposit and maintenance schedule.
+2. [Register your kegs](/docs/kegs/register-kegs) so each one gets a keg number.
+3. [Fill kegs](/docs/kegs/fill-kegs) with a batch at the [scan station](/docs/kegs/use-the-scan-station).
+4. [Ship the kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order). Elula records a deposit for each keg.
+5. [Return the kegs](/docs/kegs/return-kegs) when they come back empty, and settle their deposits.
+6. [Clean and inspect the kegs](/docs/kegs/clean-inspect-and-maintain-kegs) so they're ready to fill again.
+
+## Kegs terms
+
+| Term | What it means |
+|---|---|
+| **Keg type** | A keg size and style, such as a 1/2 BBL Sankey. It sets the default deposit and when kegs need maintenance. |
+| **Keg number** | The number Elula gives each keg when you register it, such as K-000123. |
+| **Scan station** | The screen where you scan kegs and apply one action, such as **Fill** or **Clean**, to all of them at once. |
+| **Accountable party** | The customer or distributor a keg was shipped to. Deposits and balances are tracked against them. |
+| **Holder** | Whoever physically has the keg right now. Usually the accountable party, but it can change, for example when a distributor passes kegs to a bar. |
+| **Deposit** | The amount charged per keg when it ships, and refunded or kept when it comes back. |
+| **In house** | Kegs at your brewery: **Returned**, **In Cleaning**, **Available**, **Filled**, and **Damaged**. |
+| **In trade** | Kegs out in the market: **In Transit**, **At Distributor**, **At Customer**, **Empty**, and **Awaiting Return**. |
+
+## Keg statuses
+
+| Status | What it means |
+|---|---|
+| **Available** | Clean and ready to fill. |
+| **Filled** | Holding beer at the brewery. |
+| **In Transit** | Shipped, on its way to the customer or distributor. |
+| **At Distributor**, **At Customer** | Delivered and with the holder. |
+| **Empty** | The holder has reported the keg empty. |
+| **Awaiting Return** | Waiting to be picked up. |
+| **Returned** | Back at the brewery and waiting for inspection. |
+| **In Cleaning** | Inspected and waiting to be cleaned. |
+| **Damaged** | Out of service until it's repaired. |
+| **Lost** | Written off as lost. A lost keg can still be returned if it turns up. |
+| **Retired** | Permanently out of the fleet. |
+
+A keg can also be **On hold**, for example during a recall. A held keg can't be filled or shipped.
+
+## Find your way around kegs
+
+1. In the sidebar, expand **Kegs**.
+2. Choose where to go:
+   - **Dashboard**, **Balances**, and **Aging** show where your kegs are and which customers have them.
+   - **Fleet** lists every keg. Choose a **Keg #** to open its record and history.
+   - **Scan** opens the scan station.
+   - **Keg Types**, **Adjustments**, **Returns**, **Deposits**, and **Maintenance Due** open those lists.
+3. To change keg settings, open the user menu at the bottom of the sidebar and choose **Settings**, then **Keg Settings**.
+
+## Who can use kegs
+
+These are the default roles. Your organization's administrator may have changed them.
+
+| Role | What the role can do |
+|---|---|
+| Administrator, Manager | Everything in kegs. |
+| Warehouse Manager | Set up keg types, register kegs, use every scan station action, maintain kegs, and adjust kegs. |
+| Head Brewer | Fill, inspect, clean, move, and dump kegs, and log maintenance. |
+| Sales Manager | Ship kegs, deliver them, record keg returns, and view deposits. |
+| Sales Representative | Record holder transfers, empties, and pickup requests, and view kegs and reports. |
+| Accountant | Change keg settings, record keg returns and adjustments, and view deposits. |
+| Viewer | View everything in kegs. |
+
+**Related tasks**
+
+- [Set up keg types](/docs/kegs/set-up-keg-types)
+- [Register kegs](/docs/kegs/register-kegs)
+- [Use the scan station](/docs/kegs/use-the-scan-station)

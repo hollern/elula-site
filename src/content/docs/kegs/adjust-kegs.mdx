@@ -1,0 +1,60 @@
+---
+title: Adjust kegs
+description: Mark kegs lost, damaged, or retired.
+section: Kegs
+order: 409
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Warehouse Manager**, and **Accountant** roles can adjust kegs.
+</Callout>
+
+Use a keg adjustment to mark kegs lost, damaged, or retired. You save the adjustment as a draft, then finalize it. Nothing changes until you finalize.
+
+## Choose a reason
+
+| Reason | Use it for | Which kegs |
+|---|---|---|
+| **Lost** | Kegs that aren't coming back. | Kegs out in trade |
+| **Damaged** | Kegs that need repair. They stay in the fleet. | Kegs at the brewery that aren't already damaged |
+| **Retired** | Kegs leaving the fleet for good. | **Damaged**, **Available**, **Returned**, **In Cleaning**, or **Lost** kegs |
+
+## Create an adjustment
+
+1. In the sidebar, choose **Kegs** › **Adjustments**.
+2. Choose **New Adjustment**.
+3. Check the **Date** and choose the **Reason**.
+4. Under **Kegs**, scan the kegs or type their codes. Elula marks any keg that doesn't fit the reason in red. Remove those kegs.
+5. For **Lost** and **Retired**, check **Forfeit deposit** on each keg (see below).
+6. Choose **Save Adjustment**.
+
+Elula shows **Adjustment saved as a draft** and opens it.
+
+You can also start an adjustment from a keg: open the keg, choose ⋯, then choose **Mark lost**, **Mark damaged**, or **Retire**.
+
+## Finalize the adjustment
+
+1. Open the draft adjustment.
+2. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Adjustment finalized**. What happens next depends on the reason:
+
+- **Lost** kegs become **Lost**, **Damaged** kegs become **Damaged**, and **Retired** kegs become **Retired**.
+- For **Lost** and **Retired** kegs with **Forfeit deposit** on, Elula keeps a billed deposit. An unbilled deposit is still charged on the order's invoice, then kept.
+- For **Lost** and **Retired** kegs on your asset register, Elula takes them out of their pooled asset. If the pool was capitalized, Elula writes off their value. The adjustment shows the totals under **Deposits Forfeited** and **Asset Write-off**.
+
+> [!WARNING]
+> You can't undo a finalized adjustment. Retired kegs can't be brought back. A lost keg that turns up can be [returned](/docs/kegs/return-kegs), but it isn't put back on the asset register.
+
+To stop a draft adjustment, choose **Cancel Adjustment**, then confirm with **Cancel Adjustment**.
+
+### If the adjustment won't finalize
+
+- **Add at least one keg.**: scan at least one keg.
+- An error that starts with a keg number and "Cannot": that keg's status doesn't fit the reason. Remove it.
+
+**Related tasks**
+
+- [Track kegs in the field](/docs/kegs/track-kegs-in-the-field)
+- [Return kegs](/docs/kegs/return-kegs)
+- [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs)

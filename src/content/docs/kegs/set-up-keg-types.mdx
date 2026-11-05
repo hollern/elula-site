@@ -1,0 +1,55 @@
+---
+title: Set up keg types
+description: Define your keg sizes with their deposit and maintenance schedule.
+section: Kegs
+order: 401
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Warehouse Manager** roles can add and edit keg types.
+</Callout>
+
+A keg type is a keg size and style, such as a 1/2 BBL Sankey. Every keg belongs to a type. The type sets each keg's default deposit and when it needs maintenance. Add your keg types before you register kegs.
+
+## Add a keg type
+
+1. In the sidebar, choose **Kegs** › **Keg Types**.
+2. Choose **New Keg Type**.
+3. Under **Type Details**, enter the **Name**, such as "1/2 BBL Sankey". Optionally, choose the **Package Configuration** this keg is used for, and enter its **Capacity**, **Capacity Unit**, and **Tare Weight**.
+4. Under **Value**, enter the **Deposit** and **Replacement Cost** (see below).
+5. Under **Maintenance**, enter the triggers you use (see below).
+6. Choose **Save Keg Type**.
+
+Elula shows **Keg type created** and opens the new type.
+
+### Value and maintenance fields
+
+| Field | What it's for |
+|---|---|
+| **Deposit** | The deposit charged per keg of this type. You can change it on individual kegs. |
+| **Replacement Cost** | The value Elula uses for kegs that have no recorded cost, for example in the keg reports. |
+| **Inspect Every (days)** | A keg is due for inspection this many days after its last one. Leave it blank for no trigger. |
+| **Inspect Every (fills)** | A keg is due for inspection after this many fills since its last one. |
+| **Pressure Test Every (days)** | A keg is due for a pressure test this many days after its last one. |
+
+A keg that's due for maintenance can't be filled until it's inspected or tested. A keg that has never been inspected counts from the day you registered it. See [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs).
+
+> [!NOTE]
+> Each keg type gets a deposit item, named "Keg Deposit – \<name\>", that Elula uses to bill deposits on invoices. If the type shows **No deposit item**, ask an administrator to set the **Deposit Liability Account** and **Deposit Item Group** in [keg settings](/docs/kegs/set-up-keg-settings). Elula creates the item the next time it bills a deposit for the type.
+
+## Change or deactivate a keg type
+
+1. Open the keg type from **Kegs** › **Keg Types**.
+2. Choose **Edit**.
+3. Update the details. To stop using the type, change its **Status** to **Inactive**.
+4. Choose **Save**.
+
+Elula shows **Keg type saved**. You can't register new kegs of an inactive type. Kegs you already have keep their type.
+
+You can't delete a keg type that has kegs. Elula shows "Kegs of this type exist. Deactivate the type instead."
+
+**Related tasks**
+
+- [Register kegs](/docs/kegs/register-kegs)
+- [Set up keg settings](/docs/kegs/set-up-keg-settings)
+- [Kegs overview](/docs/kegs)

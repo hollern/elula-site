@@ -1,0 +1,81 @@
+---
+title: Clean, inspect, and maintain kegs
+description: Get returned kegs ready to fill again, and keep up with inspections, tests, and repairs.
+section: Kegs
+order: 405
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can inspect, clean, and log maintenance on kegs.
+</Callout>
+
+When a keg comes back, inspect it, then clean it so it's **Available** to fill again. Each keg type can also require inspections and pressure tests on a schedule. Elula tracks when each keg is due.
+
+## Inspect and clean returned kegs
+
+1. In the sidebar, choose **Kegs** › **Scan**.
+2. Under **Mode**, choose **Inspect**.
+3. Set the **Result**:
+   - **Passed — send to cleaning**: the kegs go to **In Cleaning**.
+   - **Failed — mark damaged**: the kegs become **Damaged**. Optionally, choose what's wrong under **Damage**.
+4. If you also pressure tested the kegs, turn on **Pressure Tested**.
+5. Optionally, choose a **Condition**. If you leave it as "Unchanged", passed kegs are set to **Good**.
+6. Scan the kegs and choose **Inspect \<n\>**.
+7. After washing, change the **Mode** to **Clean**, scan the clean kegs, and choose **Clean \<n\>**. They become **Available**.
+
+An inspection resets the keg's inspection clock and its fill count since the last inspection. With **Pressure Tested** on, it also resets the pressure test clock.
+
+{/* TODO(screenshot): Scan Station in Inspect mode with Result set to Passed */}
+
+## See which kegs are due for maintenance
+
+1. In the sidebar, choose **Kegs** › **Maintenance Due**.
+2. Each keg shows why it's due:
+   - **Inspection overdue**: it's been too many days since its last inspection.
+   - **Fill limit since inspection**: it's been filled too many times since its last inspection.
+   - **Pressure test overdue**: it's been too many days since its last pressure test.
+
+The schedule comes from each [keg type](/docs/kegs/set-up-keg-types). A keg that has never been inspected counts from the day it was registered. Kegs that are due can't be filled.
+
+To clear a due keg, inspect or test it:
+
+- For **Returned** or **Damaged** kegs, select them and choose **Inspect \<n\>**, or choose **Inspect All**. The scan station opens in **Inspect** mode with those kegs.
+- For kegs in any other status, such as **Available**, [log an inspection](#log-maintenance-on-a-keg) on each keg instead. The scan station can't inspect them.
+
+## Log maintenance on a keg
+
+Log inspections, pressure tests, and repairs one keg at a time.
+
+1. Open the keg from **Kegs** › **Fleet**.
+2. Choose **Log Maintenance**.
+3. Choose the **Type**, such as **Inspection**, **Pressure Test**, or **Valve Replacement**.
+4. Check **Performed On**. Optionally, choose **Performed By**, and enter the **Vendor** for outside repairs.
+5. Fill in the fields for the type:
+   - For an inspection or pressure test, set the **Result** to **Passed** or **Failed**. For a pressure test, enter the **Pressure (psi)**.
+   - For a repair, turn on **Returns to Service** if the keg is ready to use again.
+6. Optionally, enter the **Cost** and **Notes**.
+7. Choose **Log Maintenance**.
+
+Elula shows **Maintenance logged** and adds the record to the keg's **Maintenance** tab. What happens to the keg depends on the record:
+
+| Record | What happens |
+|---|---|
+| Passed inspection | Resets the inspection clock and the fill count since inspection. |
+| Passed pressure test | Resets the pressure test clock. |
+| Failed inspection or test | A keg at the brewery becomes **Damaged**. |
+| Repair with **Returns to Service** | A **Damaged** keg goes to **In Cleaning**. |
+
+> [!WARNING]
+> **Performed On** sets the keg's last inspection or test date, even if you pick a date earlier than the one already recorded. Use the date the work was actually done.
+
+## Maintenance FAQ
+
+### Why can't I log maintenance on this keg?
+
+You can't log maintenance on a **Retired** keg.
+
+**Related tasks**
+
+- [Use the scan station](/docs/kegs/use-the-scan-station)
+- [Set up keg types](/docs/kegs/set-up-keg-types)
+- [Adjust kegs](/docs/kegs/adjust-kegs)

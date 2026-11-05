@@ -1,0 +1,46 @@
+---
+title: Manage keg deposits
+description: See what deposits you're holding, how they're billed, and how they're settled.
+section: Kegs
+order: 408
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Sales Manager**, **Warehouse Manager**, **Accountant**, and **Viewer** roles can view keg deposits.
+</Callout>
+
+Elula records a deposit for every keg you ship, then follows it until the keg comes back. You don't create or edit deposits directly. They change as you ship, invoice, return, and adjust kegs.
+
+## How a deposit moves
+
+| Status | When it happens |
+|---|---|
+| **Unbilled** | You [finalize a shipment](/docs/kegs/ship-kegs-on-a-sales-order). Each keg with a deposit value gets one deposit, for the order's customer. |
+| **Billed** | You finalize the order's invoice. If **Auto-bill Deposits** is on in keg settings, Elula adds deposit lines to the invoice. |
+| **Refunded** | You [return the keg](/docs/kegs/return-kegs) with **Refund**. |
+| **Forfeited** | You return the keg with **Withhold** or a partial refund, or you [mark it lost or retired](/docs/kegs/adjust-kegs) with **Forfeit deposit** on. |
+| **Waived** | The keg came back before its deposit was billed. |
+
+### Deposits on invoices
+
+When you finalize an invoice for a sales order, Elula adds one line per keg type, such as "Keg Deposit – 1/2 BBL Sankey", with the number of kegs and the deposit. Deposits aren't taxed. Deposits for kegs shipped after the invoice is finalized go on the order's next invoice.
+
+> [!WARNING]
+> If a keg type has no deposit item, the invoice won't finalize. Ask an administrator to set the **Deposit Liability Account** and **Deposit Item Group** in [keg settings](/docs/kegs/set-up-keg-settings).
+
+## View deposits
+
+- **All deposits:** in the sidebar, choose **Kegs** › **Deposits**.
+- **For one customer:** open the customer and choose the **Kegs** tab. It shows the kegs they have and the deposits they've paid.
+- **For one keg:** open the keg and choose the **Deposits** tab.
+- **On an invoice:** open the invoice and choose the **Keg Deposits** tab.
+
+## Reconcile deposits
+
+To check the deposits you're holding against your books, use the **Keg Deposit Reconciliation** report. You'll find it in the sidebar search under **Accounting**.
+
+**Related tasks**
+
+- [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order)
+- [Return kegs](/docs/kegs/return-kegs)
+- [Set up keg settings](/docs/kegs/set-up-keg-settings)
