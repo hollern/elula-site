@@ -1,0 +1,57 @@
+---
+title: Add a customer
+description: Add the businesses you sell to, with their contact details and address.
+section: Sales
+order: 501
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator** and **Manager** roles can add and edit customers.
+</Callout>
+
+Add a customer before you create a sales order or invoice for them. Only the customer's name is required, so you can start with that and fill in the rest later.
+
+## Add a customer
+
+1. In the sidebar, choose **Sales** › **Customers**.
+2. Choose **New Customer**.
+3. Under **Customer Details**, enter the **Customer Name**. Optionally, choose a **Customer Group**.
+4. Under **Contact Details**, optionally enter the customer's **Email**, **Phone**, and **Website**.
+5. Under **Address**, optionally enter the customer's address.
+6. Choose **Save Customer**.
+
+Elula shows **Customer created** and opens the new customer.
+
+> [!WARNING]
+> Leave **Default Location** empty. Choosing a location makes the save fail.
+
+{/* TODO(screenshot): New Customer form with Customer Name and Customer Group filled in */}
+
+### If the customer won't save
+
+- **Customer name is required**: enter a **Customer Name**.
+- **Failed to create customer. Please try again.**: clear **Default Location** and try again. If Elula also shows **You don't have permission to perform this action.**, your role can't add customers.
+
+## Import customers from a file
+
+1. On the **Customers** list, choose **More Actions** › **Import Customers**.
+2. Follow the steps to upload a CSV file.
+
+The file can include **Customer Name** (required), **Tax Exempt**, **Email**, **Phone**, and **Website**. Leave **Customer Group ID** empty. It needs an internal ID that the app doesn't show, and a wrong value fails the row.
+
+## Change a customer's details
+
+1. Open the customer from **Sales** › **Customers**.
+2. Choose **Edit**.
+3. Update the **Customer Name** or **Customer Group**, or the contact details and address on the **Contact & Address** tab.
+4. Choose **Save**.
+
+Elula shows **Customer saved**.
+
+To see a customer's sales orders, open the customer, choose the **Related Records** tab, then choose **Sales Orders**.
+
+**Related tasks**
+
+- [Create a sales order](/docs/sales/create-a-sales-order)
+- [Create an invoice](/docs/sales/create-an-invoice)
+- [Sales overview](/docs/sales)
