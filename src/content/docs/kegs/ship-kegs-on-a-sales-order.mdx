@@ -1,0 +1,90 @@
+---
+title: Ship kegs on a sales order
+description: Create a shipment from a sales order, scan the kegs onto it, and record delivery.
+section: Kegs
+order: 406
+---
+
+{/* SPEC-BASED DRAFT: written from elula-docs/handoffs/shipments-frontend.md, not from shipped code. Verify every label and behavior against frontend main before publishing. See research/kegs.md. */}
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Sales Manager** roles can create, finalize, and deliver shipments. The **Warehouse Manager** role can also scan kegs onto a shipment.
+</Callout>
+
+When filled kegs leave the brewery, ship them on the customer's sales order. You create a shipment, scan the kegs onto it, and finalize it. Finalizing takes the beer out of inventory, sends the kegs out, and records a deposit for each keg.
+
+## Create a shipment
+
+1. Open the sales order. It must be **Approved** or **Partially Fulfilled**.
+2. Choose **Create Shipment**.
+3. Check the **Shipment Date**. Optionally, enter the **Carrier** and **Tracking Number**.
+4. For each line, check the **Ship Qty**. It starts at the quantity still to ship.
+   - To ship less now, lower the number.
+   - To leave a line for later, enter 0.
+5. Check the **Lot** on each line. Leave it empty to let Elula suggest the lot that expires soonest.
+6. Choose **Create Shipment**.
+
+Elula shows **Shipment created** and opens the shipment with the status **Planned**. If any line needs attention, such as a line with no lot available, Elula lists it under **Some lines need attention**.
+
+You can find your shipments under **Sales** › **Shipments**, or on the sales order's **Shipments** tab.
+
+{/* TODO(screenshot): Create shipment dialog with Ship Qty and Lot filled in */}
+
+### If the shipment won't create
+
+- **Can't ship more than remaining.**: lower **Ship Qty** to the quantity still to ship.
+- **Enter a quantity to ship on at least one line.**: enter a **Ship Qty** on at least one line.
+
+## Scan the kegs onto the shipment
+
+1. On the shipment, choose the **Kegs** tab.
+2. Optionally, choose the order line under **Line: match by lot item**. If you leave it empty, Elula matches each keg to the line for the beer it's filled with.
+3. Scan the kegs into **Scan filled kegs**.
+
+**Kegs per line** shows "\<scanned\> / \<shipped\> kegs scanned" for each line. Only filled kegs that aren't on hold or on another planned shipment can be added. If a keg can't be added, Elula shows **Nothing was added:** with the reason for each code.
+
+To take a keg off the shipment, choose the trash icon next to it.
+
+## Change a planned shipment
+
+1. On the shipment, choose **Edit**.
+2. Update the **Shipment Date**, **Carrier**, or **Tracking Number**, or a line's **Ship Qty** or **Lot**.
+3. Choose **Save**.
+
+You can only change a shipment while it's **Planned**.
+
+## Finalize the shipment
+
+1. Check that every lot-tracked line has a **Lot**, and that the kegs scanned match the quantity on each keg line.
+2. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Shipment finalized**, and the shipment becomes **Shipped**. At the same time:
+
+- The beer is taken out of each line's lot.
+- The scanned kegs become **In Transit**.
+- Elula records an **Unbilled** deposit for each keg. It's billed when you finalize the order's invoice. See [Manage keg deposits](/docs/kegs/manage-keg-deposits).
+- The sales order becomes **Partially Fulfilled** or **Fulfilled**.
+
+If **Shipment Scan Mode** is **Strict** in keg settings, you can't finalize until every keg line's scanned count matches. In **Warn** mode, Elula asks you to confirm instead.
+
+## Record delivery
+
+When the shipment arrives:
+
+1. On the shipment, choose **Deliver**.
+2. Check **Delivered On**.
+3. Choose **Mark Delivered**.
+
+Elula shows **Shipment delivered**. The shipment becomes **Delivered**, and its kegs become **At Customer** or **At Distributor**.
+
+You can also deliver kegs with the **Deliver** mode on the [scan station](/docs/kegs/use-the-scan-station). When every keg on a shipment has been delivered there, the shipment becomes **Delivered** too.
+
+## Cancel a planned shipment
+
+If a planned shipment won't go out, choose ⋯, then **Cancel Shipment**, and confirm with **Cancel Shipment**. Nothing has shipped, so no stock or kegs change. You can't cancel or delete a shipment after it's finalized.
+
+**Related tasks**
+
+- [Fill kegs](/docs/kegs/fill-kegs)
+- [Manage keg deposits](/docs/kegs/manage-keg-deposits)
+- [Return kegs](/docs/kegs/return-kegs)
