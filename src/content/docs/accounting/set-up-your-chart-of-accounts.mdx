@@ -1,0 +1,73 @@
+---
+title: Set up your chart of accounts
+description: Review the starting chart, then add the categories and accounts you need.
+section: Accounting
+order: 701
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can add and edit accounts and account categories.
+</Callout>
+
+Your chart of accounts is a tree. Account categories, such as **Assets** › **Current Assets** › **Cash**, are the folders, and accounts are the entries inside them. Every new organization starts with a brewery chart of 117 accounts, so check what's there before you add your own.
+
+## Review your chart of accounts
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Classifications**, expand **Accounting** and choose **Chart of Accounts**.
+
+Accounts are listed by number under their category. Accounts without a category appear under **Uncategorized**, at the bottom. The chart doesn't show balances. To see balances, use your financial reports.
+
+{/* TODO(screenshot): Chart of Accounts tree with Assets expanded */}
+
+## Add an account category
+
+1. On **Chart of Accounts**, hover over the category the new one belongs under, and choose **+ Sub-category**.
+2. Enter the **Category Name**, such as "Taproom Revenue".
+3. Check the **Category Type** and **Report Code**. Elula copies them from the parent category.
+4. Optionally, enter a **Display Order** to set where the category sits among its siblings.
+5. Choose **Save Category**.
+
+Elula shows **Category created** and opens the new category.
+
+> [!WARNING]
+> Keep the **Report Code** that Elula copies from the parent. Categories set to **Other Asset**, **Long-term Liability**, **Other Income**, or **Other Expense** don't appear on the balance sheet or income statement.
+
+You can also add a top-level category with **More Actions** › **New Category**. If you do, leave **Parent Category** empty and choose the **Category Type** and **Report Code** yourself.
+
+## Add an account
+
+1. On **Chart of Accounts**, hover over the account's category and choose **+ Account**. Or choose **New Account** and pick the **Category** yourself.
+2. Enter the **Account Number** and **Account Name**.
+3. Optionally, enter a **Description** of what posts to this account.
+4. To stop the account from being deleted, turn on **System Account**.
+5. Choose **Save Account**.
+
+Elula shows **Account created** and opens the new account.
+
+> [!NOTE]
+> Elula doesn't stop you from reusing an account number. Check the chart before you choose a number.
+
+## Change an account or category
+
+1. Open the account or category from **Chart of Accounts**.
+2. Choose **Edit**.
+3. Update the details. To stop using an account or category, set its **Status** to **Inactive**.
+4. Choose **Save**.
+
+Elula shows **Account saved** or **Category saved**. You can move a category under a different parent by changing its **Parent Category**.
+
+## Chart of accounts FAQ
+
+### Why can't I edit this category?
+
+Some categories, such as **Current Assets** and **Revenue**, are system categories. Elula uses them for its financial statements, so you can't edit or delete them. If you try, Elula shows a message such as: "Revenue" is a system account category and cannot be modified. Add your own sub-categories under them instead.
+
+### Why can't I change a system account's number?
+
+System accounts are part of the starting chart, and Elula posts to them. You can rename them and change their category or description, but not their **Account Number**.
+
+**Related tasks**
+
+- [Set up cost centers](/docs/accounting/set-up-cost-centers)
+- [Accounting overview](/docs/accounting)
