@@ -1,0 +1,74 @@
+---
+title: Transfer inventory
+description: Move lots from one location to another, such as from the warehouse to the taproom.
+section: Inventory
+order: 205
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can create and finalize transfers.
+</Callout>
+
+Use a transfer to move stock between locations. You create the transfer as a draft, then finalize it. The stock moves when you finalize.
+
+## Create a transfer
+
+1. In the sidebar, choose **Inventory** › **Transfers**.
+2. Choose **New Transfer**.
+3. Choose the **Source Location** and the **Destination Location**. They must be different.
+4. Optionally, enter a **Reference**, such as "TAPROOM-RESTOCK-12".
+5. Under **Line Items**, for each lot you're moving:
+   1. Choose the **Item**.
+   2. Choose the **Lot**. The list shows how much of each lot is on hand.
+   3. Enter the **Qty** to move, and check the **Unit**.
+   4. To move the lot to another facility too, choose the **To Facility**.
+6. To add another line, choose **Add Item**.
+7. Choose **Save Draft**.
+
+Elula shows **Transfer order created** and opens the transfer with the status **Draft**.
+
+> [!WARNING]
+> Choose a **Lot** on every line. When you finalize, lines without a lot don't move any stock.
+
+{/* TODO(screenshot): New Transfer form with two lines, each with a lot selected */}
+
+### If the transfer won't save
+
+- **Destination must be different from the source location**: choose another **Destination Location**.
+- **Add at least one line item before saving.**: choose an **Item** on at least one line.
+- **Each line item needs a unit and a quantity greater than 0.**: fill in **Unit** and **Qty** on every line.
+
+## Finalize a transfer
+
+1. Open the transfer. It must be a **Draft**.
+2. Check the line items. To change them, choose **Edit**, update the lines, and choose **Save**.
+3. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Transfer order finalized**, and the transfer's status changes to **In Transit**. At the same moment, each lot on the transfer moves to the **Destination Location**:
+
+- If you moved a lot's whole quantity, the lot itself moves.
+- If you moved part of a lot, that part becomes a new lot at the destination. The rest stays in the original lot.
+
+If any line can't move, nothing moves, and the transfer stays a **Draft**.
+
+> [!NOTE]
+> The transfer keeps the status **In Transit** after you finalize it. The stock has already moved, so there's nothing more to do.
+
+### If the transfer won't finalize
+
+If Elula shows **Failed to finalize transfer order. Please try again.**, check each line's lot:
+
+- The lot must be **Available**. Lots that are on hold, quarantined, recalled, or expired can't be moved.
+- The lot must have at least the **Qty** you're moving on hand.
+
+## Transfers FAQ
+
+### Why don't I see my new transfer in the list?
+
+The **Transfers** list opens on the **Open Transfers** view, which shows only transfers that are **In Transit**. A new transfer is a **Draft**. To see it, choose the **All Transfer Orders** view.
+
+**Related tasks**
+
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)
+- [Set up facilities and locations](/docs/inventory/set-up-facilities-and-locations)
+- [Adjust inventory](/docs/inventory/adjust-inventory)

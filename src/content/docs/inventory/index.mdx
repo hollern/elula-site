@@ -7,10 +7,14 @@ order: 200
 
 Inventory starts with two lists: the **items** you buy, make, and sell, and the **facilities** and **locations** where you keep stock. Set these up first. Purchase orders, packaging runs, and other parts of Elula all draw on them.
 
+Once stock arrives, Elula tracks it in **lots**. You can correct a lot's quantity, move it between locations, or put it on hold.
+
 A typical setup goes like this:
 
 1. [Set up your facilities and locations](/docs/inventory/set-up-facilities-and-locations): your sites, and the tanks, rooms, and bins inside them.
 2. [Add your items](/docs/inventory/add-an-item): ingredients, packaging, services, and other things you track.
+3. [Receive items on a purchase order](/docs/purchasing/receive-items-on-a-purchase-order). Each line you receive becomes a lot.
+4. [Find and view your lots](/docs/inventory/find-and-view-inventory-lots), and [adjust](/docs/inventory/adjust-inventory), [transfer](/docs/inventory/transfer-inventory), or [hold](/docs/inventory/put-inventory-on-hold) them as needed.
 
 ## Inventory terms
 
@@ -21,12 +25,17 @@ A typical setup goes like this:
 | **Item group** | A grouping of similar items, such as **Hops** or **Packaging Materials**. Every item belongs to one. |
 | **Facility** | A physical site, such as a brewery, warehouse, or taproom. |
 | **Location** | A place where stock lives, such as a tank, cold room, or bin. Locations can sit inside other locations. |
+| **Lot** | A quantity of one item tracked together, such as one delivery of a malt. Elula creates lots when you receive stock. |
+| **Adjustment** | A correction to a lot's quantity, such as for breakage or found stock. |
+| **Transfer** | A move of lots from one location to another. |
+| **Hold** | A block that stops lots from being used until you release it. |
 
 ## Find your way around inventory
 
 1. To see your items, choose **Item Management** › **Items** in the sidebar.
 2. To see your facilities and locations, open the user menu at the bottom of the sidebar and choose **Settings**. Then, under **Classifications** › **Locations**, choose **Facilities** or **Locations**.
 3. To see your item groups, go to **Settings** › **Classifications** › **Groups** › **Item Groups**.
+4. To work with stock, choose **Inventory** in the sidebar, then **Lots**, **Adjustments**, **Transfers**, or **Holds**.
 
 ## Who can use inventory
 
@@ -35,9 +44,12 @@ What you can do depends on your role. These are the default roles. Your organiza
 | Role | What the role can do |
 |---|---|
 | Administrator | Everything in inventory, including adding items. |
-| Manager, Head Brewer, Warehouse Manager | View items, and set up facilities and locations. |
-| Sales Manager, Procurement Manager, Viewer | View items, facilities, and locations. |
-| Sales Representative | View items. |
+| Manager, Head Brewer, Warehouse Manager | View items. Set up facilities and locations. Adjust, transfer, and hold stock. |
+| Viewer | View everything in inventory. |
+| Sales Manager | View items, lots, holds, facilities, and locations. |
+| Procurement Manager | View items, lots, facilities, and locations. |
+| Accountant | View lots and holds. |
+| Sales Representative | View items and lots. |
 
 If you need to do something your role doesn't allow, ask your administrator.
 
@@ -45,4 +57,5 @@ If you need to do something your role doesn't allow, ask your administrator.
 
 - [Set up facilities and locations](/docs/inventory/set-up-facilities-and-locations)
 - [Add an item](/docs/inventory/add-an-item)
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)
 - [Create a purchase order](/docs/purchasing/create-a-purchase-order)
