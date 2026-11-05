@@ -5,13 +5,14 @@ section: Sales
 order: 500
 ---
 
-Sales is where you track what you sell. You keep a list of customers, record their orders, and invoice them. Shipping kegs on an order is covered in [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order).
+Sales is where you track what you sell. You keep a list of customers, record their orders, ship them, and invoice them.
 
 A typical sale goes like this:
 
 1. [Add the customer](/docs/sales/add-a-customer).
 2. [Create a sales order](/docs/sales/create-a-sales-order) for what they're buying, then finalize it.
-3. [Create an invoice](/docs/sales/create-an-invoice) linked to the order, then finalize it.
+3. [Ship the order](/docs/sales/ship-a-sales-order), in one shipment or several.
+4. [Create an invoice](/docs/sales/create-an-invoice) linked to the order, then finalize it.
 
 ## Sales terms
 
@@ -19,15 +20,16 @@ A typical sale goes like this:
 |---|---|
 | **Customer** | A business you sell to, such as a bar, shop, or restaurant. |
 | **Customer group** | A grouping of customers, such as **Wholesale** or **Standard**. |
-| **Sales order** | A customer's order. It starts as a **Draft** and becomes **Approved** when you finalize it. |
+| **Sales order** | A customer's order. It starts as a **Draft**, becomes **Approved** when you finalize it, then **Partially Fulfilled** and **Fulfilled** as you ship it. |
+| **Shipment** | Goods leaving for a customer on a sales order. It goes from **Planned** to **Shipped** to **Delivered**. |
 | **Invoice** | The bill you send a customer. It starts as a **Draft** and becomes **Finalized** when you finalize it. |
 | **Distributor** | A wholesaler that carries your beer to the customer. You can name one on a sales order. |
 
 ## Find your way around sales
 
 1. In the sidebar, expand **Sales**.
-2. Choose **Customers**, **Sales Orders**, or **Invoices** to open that list.
-3. Choose a customer's name, an **Order #**, or an **Invoice #** to open the record.
+2. Choose **Customers**, **Sales Orders**, **Shipments**, or **Invoices** to open that list.
+3. Choose a customer's name, an **Order #**, a **Shipment #**, or an **Invoice #** to open the record.
 
 ## Who can use sales
 
@@ -36,10 +38,10 @@ These are the default roles. Your organization's administrator may have changed 
 | Role | What the role can do |
 |---|---|
 | Administrator, Manager | Everything in sales, including adding customers. |
-| Sales Manager | Create sales orders and invoices, and view customers. |
+| Sales Manager | Create sales orders, shipments, and invoices, and view customers. |
 | Sales Representative | Create sales orders, and view customers and invoices. |
 | Accountant | Create invoices, and view customers and sales orders. |
-| Warehouse Manager | View sales orders. |
+| Warehouse Manager | View sales orders, and create and finalize shipments. |
 | Viewer | View everything in sales. |
 
 If you need to do something your role doesn't allow, ask your administrator.
@@ -48,4 +50,5 @@ If you need to do something your role doesn't allow, ask your administrator.
 
 - [Add a customer](/docs/sales/add-a-customer)
 - [Create a sales order](/docs/sales/create-a-sales-order)
+- [Ship a sales order](/docs/sales/ship-a-sales-order)
 - [Create an invoice](/docs/sales/create-an-invoice)

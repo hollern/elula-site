@@ -1,0 +1,83 @@
+---
+title: Ship a sales order
+description: Create a shipment from an approved order, finalize it when it leaves, and record delivery.
+section: Sales
+order: 503
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Sales Manager**, and **Warehouse Manager** roles can create, finalize, and deliver shipments.
+</Callout>
+
+When goods leave the brewery, ship them on the customer's sales order. You create a shipment for what's going now, finalize it when it leaves, and mark it delivered when it arrives. An order can have several shipments, so you can ship it in parts.
+
+## Create a shipment
+
+1. Open the sales order. It must be **Approved** or **Partially Fulfilled**.
+2. Choose **Create Shipment**. You can also find it on the order's **Shipments** tab.
+3. Check the **Shipment Date**. Optionally, enter the **Carrier** and **Tracking Number**.
+4. For each line, check the **Ship Qty**. It starts at the **Remaining** quantity: what's still to ship and not already on another planned shipment.
+   - To ship less now, lower the number.
+   - To leave a line for later, enter 0.
+5. Check the **Lot** on each line. Leave it as **Let Elula suggest** to use the lots that expire first.
+6. Choose **Create Shipment**.
+
+Elula shows **Shipment created** and opens the shipment with the status **Planned**. If one lot can't cover a line, Elula splits it into one shipment line per lot. If there isn't enough stock in lots, the shortfall goes on a line with no lot, and Elula lists it under **Some lines need attention**.
+
+To see all your shipments, choose **Sales** › **Shipments** in the sidebar.
+
+{/* TODO(screenshot): Create shipment dialog with Remaining, Ship Qty, and Lot */}
+
+### If the shipment won't create
+
+- **Can't ship more than remaining.**: lower **Ship Qty** to the **Remaining** quantity.
+- **Enter a quantity to ship on at least one line.**: enter a **Ship Qty** on at least one line.
+- "Every line on this order is already shipped or on a planned shipment.": there's nothing left to ship on this order.
+
+## Change a planned shipment
+
+1. On the shipment, choose **Edit**.
+2. Update the **Shipment Date**, **Carrier**, or **Tracking Number**, or a line's **Ship Qty** or **Lot**. To take a line off, choose its trash icon.
+3. Choose **Save**.
+
+Elula shows **Shipment saved**. You can only change a shipment while it's **Planned**, and you can't add lines to it. To ship more, create another shipment.
+
+## Finalize a shipment
+
+1. Check the **Line Items** tab. A line marked **Lot required** needs a **Lot** before you can finalize.
+2. If you're shipping kegs, scan them onto the shipment first. See [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order).
+3. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Shipment finalized**, and the shipment becomes **Shipped**. At the same time:
+
+- The goods are taken out of each line's lot.
+- The sales order becomes **Partially Fulfilled**, or **Fulfilled** once everything has shipped. The order's **Fulfilled** column updates.
+
+> [!WARNING]
+> You can't change, cancel, or delete a shipment after you finalize it. Check the quantities and lots before you choose **Finalize**.
+
+## Record delivery
+
+1. On a **Shipped** shipment, choose **Deliver**.
+2. Check **Delivered On**. It can't be in the future.
+3. Choose **Mark Delivered**.
+
+Elula shows **Shipment delivered**, and the shipment becomes **Delivered**.
+
+## Cancel or delete a planned shipment
+
+If a planned shipment won't go out, choose ⋯, then **Cancel Shipment**, and confirm with **Cancel Shipment**. Elula shows **Shipment cancelled**. The shipment is kept for reference, and nothing changes in stock.
+
+To remove a planned shipment entirely, choose ⋯, then **Delete**, and confirm with **Delete**.
+
+## Shipping FAQ
+
+### Why doesn't my shipment appear in the list?
+
+The **Shipments** list opens on the **Open Shipments** view, which shows **Planned** and **Shipped** shipments. To see delivered and cancelled ones, choose the **All Shipments** view.
+
+**Related tasks**
+
+- [Create a sales order](/docs/sales/create-a-sales-order)
+- [Create an invoice](/docs/sales/create-an-invoice)
+- [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order)

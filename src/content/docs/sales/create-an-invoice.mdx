@@ -2,7 +2,7 @@
 title: Create an invoice
 description: Bill a customer for an order or a direct sale, then finalize the invoice.
 section: Sales
-order: 503
+order: 504
 ---
 
 <Callout variant="note" title="Who can do this">
@@ -55,10 +55,10 @@ If the invoice is linked to a sales order that shipped kegs, Elula adds the keg 
 
 ### If the invoice won't finalize
 
-If Elula shows **Failed to finalize invoice. Please try again.**, Elula may not know which accounts to post the invoice to. Ask an administrator to:
+If the invoice won't finalize, Elula shows the reason. Common causes:
 
-- choose the accounts under **Accounting** on the invoice, such as the **Revenue Account**,
-- for keg orders, check that each keg type has a deposit item. See [Set up keg settings](/docs/kegs/set-up-keg-settings).
+- A message that includes "no account configured": Elula doesn't know which account to post to. Ask an administrator to choose the accounts under **Accounting** on the invoice, such as the **Revenue Account**.
+- A message that a keg type has no deposit item: see [Set up keg settings](/docs/kegs/set-up-keg-settings).
 
 ## Invoice FAQ
 
@@ -68,6 +68,7 @@ You can't record customer payments in Elula yet, so invoices stay **Finalized** 
 
 **Related tasks**
 
+- [Ship a sales order](/docs/sales/ship-a-sales-order)
 - [Create a sales order](/docs/sales/create-a-sales-order)
 - [Add a customer](/docs/sales/add-a-customer)
 - [Manage keg deposits](/docs/kegs/manage-keg-deposits)
