@@ -1,0 +1,42 @@
+---
+title: Set up excise tax rates
+description: Confirm your federal excise rate and add any state rates the Excise Tax Return uses.
+section: Compliance
+order: 1005
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can manage excise tax rates.
+</Callout>
+
+The Excise Tax Return calculates the tax due from your excise tax rates. Elula sets up the federal rate for a domestic brewer removing under 2 million barrels a year: $3.50 per barrel on the first 60,000 barrels of the calendar year, then $16.00. Check that it applies to you.
+
+## Check your federal rate
+
+1. In the sidebar, choose **Reporting** › **Compliance**.
+2. Choose the **Excise Tax Rates** tab.
+3. Open the federal rate, and check the **Tiers**.
+
+If the rate doesn't apply to you, choose **Edit** and change it, or set its **Status** to **Inactive** and add the right one.
+
+## Add a rate
+
+1. On the **Excise Tax Rates** tab, choose **New Rate**.
+2. Enter the **Jurisdiction**: **federal**, or a state code such as **ca**.
+3. Enter a **Name** and the **Effective Date**. Leave **Expiration Date** blank while the rate is in force.
+4. Under **Tiers**, enter each tier's **Up to (bbl in the calendar year)** and **Rate per bbl ($)**. Leave the last tier's limit blank for "no limit". Choose **Add tier** for more.
+5. Choose **Save Rate**.
+
+## How the rate is applied
+
+The Excise Tax Return uses the active rate in force on the last day of the period. Tiers apply to the barrels removed so far in the calendar year, so the reduced rate runs out once you pass the tier's limit, across periods.
+
+If no rate applies, the report's **Excise tax due** line shows an error, such as "No active federal excise tax rate for 2026-09-30." Add a rate on the **Excise Tax Rates** tab, then recalculate the report.
+
+> [!NOTE]
+> The Excise Tax Return uses the federal rate. To report a state's excise tax, add the state's rate and a template line for it. See [Customize compliance report templates](/docs/compliance/customize-compliance-report-templates).
+
+**Related tasks**
+
+- [Prepare a TTB report](/docs/compliance/prepare-a-ttb-report)
+- [Customize compliance report templates](/docs/compliance/customize-compliance-report-templates)

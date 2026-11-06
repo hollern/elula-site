@@ -1,0 +1,84 @@
+---
+title: Run a recall
+description: Find the affected product, put it on hold, notify customers, and record what happened to it.
+section: Compliance
+order: 1002
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator** and **Manager** roles can create, activate, and close recalls. The **Sales Manager** role can record notifications and returns, and the **Warehouse Manager** role can record returns and dispositions.
+</Callout>
+
+A recall takes you through three steps: find the affected product, activate the recall to put it on hold, then work through notifications and dispositions until you can close it. Everything you record goes into the final recall report.
+
+## Create a recall
+
+1. In the sidebar, choose **Compliance** › **Recalls**.
+2. Choose **New Recall**. You can also start from a lot's **Recall…** button, or from a trace.
+3. Enter the **Title** and **Reason**.
+4. Choose the **Trigger**, such as **Quality Failure** or **Customer Complaint**. To practice, choose **Mock Recall**.
+5. Optionally, choose the **Classification**. Class I is the most serious.
+6. Under **Where it starts**, choose the **Root lots** or **Root batches** with the problem.
+7. Choose **Create Draft**.
+
+The recall opens as a **Draft**.
+
+## Step 1: Find the affected product
+
+Choose **Find affected product**. Elula traces downstream from the roots to every lot made from them and every customer they shipped to.
+
+Review the **Affected Lots** and **Affected Customers** tabs. To add stock the trace missed, choose **Add lot**. To take a lot out, choose **Remove** from its menu. If you change the roots, choose **Find again**.
+
+## Step 2: Activate the recall
+
+1. Choose **Activate recall**, then confirm with **Activate**.
+
+The recall becomes **Active**. Every affected lot with stock goes on a recall hold and becomes **Recalled**, so it can't be used or shipped. Kegs of the affected beer are held too.
+
+> [!WARNING]
+> Activating a mock recall holds real stock. To end a rehearsal, choose **End rehearsal (Cancel)** while it's still a draft.
+
+{/* TODO(screenshot): Recall workflow panel at Step 3 with open items */}
+
+## Step 3: Work the recall
+
+The workflow panel lists what's left: customers to notify and lots that need a disposition.
+
+- **Notify a customer**: on the **Affected Customers** tab, choose **Notify…** on a shipment. Choose the **Outcome**: **Notified**, **Acknowledged**, or **Not required**. Add the **Method**, **Contact**, and **Date**, then choose **Record Notification**. This records the contact. Send the notice yourself.
+- **Record a return**: choose **Record return** on a customer or lot, and enter the quantity recovered. To bring the stock back into inventory, also record a sales return.
+- **Record a disposition**: on the **Affected Lots** tab, choose **Disposition…** and choose what happened:
+  - **Destroyed** or **Returned to Supplier** takes the quantity out of the lot now. Leave **Quantity** empty to take everything on hand.
+  - **Released** keeps the stock. The lot goes back to its previous status when you close the recall.
+  - **Reworked** keeps the stock. If any is left when you close, the lot is quarantined.
+
+> [!WARNING]
+> Recording **Destroyed** or **Returned to Supplier** again takes out more stock. It doesn't replace the earlier disposition, and changing it to **Released** doesn't put stock back.
+
+To add a note to the record, choose **Add note**.
+
+## Close the recall
+
+When every customer is notified and every lot with stock has a disposition:
+
+1. Choose **Close recall**.
+2. Enter the **Closing summary**: what was found, recovered, and destroyed, and any follow-up.
+3. Choose **Close recall**.
+
+The recall becomes **Closed**. Its hold is released. Released lots go back to their previous status, emptied lots become **Destroyed**, and lots with stock left are quarantined for QC. Kegs are released.
+
+> [!WARNING]
+> Closing or cancelling a recall releases its lots and kegs even if another hold also covers them. Check the lots' other holds, and put them back on hold if needed.
+
+## Cancel a recall
+
+To cancel a recall raised in error, choose **Cancel recall**, enter the **Reason**, and confirm. Every affected lot goes back to its previous status. Stock already destroyed or returned to the supplier isn't put back.
+
+## Print the recall report
+
+Choose **Report** to see the recall report, with totals, notifications, dispositions, and the activity log. Choose **Print / Save as PDF** to print it or save a copy.
+
+**Related tasks**
+
+- [Trace a lot or batch](/docs/compliance/trace-a-lot-or-batch)
+- [Hold kegs in a recall](/docs/compliance/hold-kegs-in-a-recall)
+- [Put inventory on hold](/docs/inventory/put-inventory-on-hold)

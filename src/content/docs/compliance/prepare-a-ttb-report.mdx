@@ -1,0 +1,71 @@
+---
+title: Prepare a TTB report
+description: Calculate a TTB report from your records, check it, and record when you file it.
+section: Compliance
+order: 1004
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can prepare and file compliance reports.
+</Callout>
+
+Elula calculates your TTB reports from your batches, packaging runs, shipments, returns, and losses, so nothing is keyed in twice. Two reports are set up for you: the Brewer's Report of Operations (TTB F 5130.9), monthly, and the Excise Tax Return (TTB F 5000.24), quarterly.
+
+Elula doesn't file with TTB. You prepare and check the report in Elula, file it with TTB yourself, then record that you filed it.
+
+## Prepare a report
+
+1. In the sidebar, choose **Reporting** › **Compliance**.
+2. Choose **New Report**. Or choose a period in the **Not started:** banner, which lists finished periods with no report.
+3. Choose the **Template**, such as the Brewer's Report of Operations. Elula fills in the next **Period Start** and **Period End**.
+4. Optionally, choose a **Facility**. Leave it blank to report on every facility.
+5. Choose **Prepare Report**.
+
+Elula calculates every line and opens the report as a **Draft**.
+
+{/* TODO(screenshot): Compliance report with Report Lines and the Inventory Roll-Forward panel */}
+
+## Check the figures
+
+- To see the records behind a figure, choose its value. A panel lists each batch, shipment, or return that contributed.
+- Lines marked **Error** couldn't be fully calculated. Fix the source record, then choose **Recalculate**, or override the line.
+- The **Inventory Roll-Forward** panel checks that beginning inventory, plus increases, minus decreases, equals ending inventory.
+
+Report lines are Elula's summary lines. Map them to the form's line numbers when you file.
+
+## Override a line
+
+When a figure needs correcting, for example for beer poured in your taproom, which Elula doesn't count as a removal:
+
+1. Choose the pencil icon on the line.
+2. Enter the **Figure to file** and a **Reason**, such as "Checked against the cellar log".
+3. Choose **Override**.
+
+The override is filed instead of the calculated figure, and it's kept when you recalculate. The report goes back to **Draft**.
+
+> [!NOTE]
+> Elula doesn't track beer received in bond from other breweries. If you had any, override that line.
+
+## Validate the report
+
+Choose **Validate**. Elula checks that every required line has a value, every error is overridden, and the inventory rolls forward within the tolerance.
+
+- If it passes, the report becomes **Validated** and is ready to file.
+- If not, Elula lists the problems. Fix them and validate again.
+
+## File and record it
+
+1. To get a copy, choose **Export CSV**, or **Print / PDF** to print or save it.
+2. File the report with TTB.
+3. Choose **Mark Submitted**, enter the **Filed Date** and **Confirmation #**, and confirm. The report becomes **Submitted** and read-only. Attach the filed copy on the **Documents** tab.
+4. When TTB accepts it, choose **Mark Accepted**.
+
+## Amend a filed report
+
+To correct a submitted or accepted report, choose **Amend** and enter a **Reason**. Elula marks the original **Amended** and opens a new draft for the same period, recalculated from current records. Overrides from the original aren't copied, so check them again.
+
+**Related tasks**
+
+- [Set up excise tax rates](/docs/compliance/set-up-excise-tax-rates)
+- [Customize compliance report templates](/docs/compliance/customize-compliance-report-templates)
+- [Compliance overview](/docs/compliance)
