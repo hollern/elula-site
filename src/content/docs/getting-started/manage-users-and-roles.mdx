@@ -1,0 +1,81 @@
+---
+title: Manage users and roles
+description: Give people access by assigning roles, change what a role can do, and resend invitations.
+section: Getting started
+order: 7
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can assign roles, change role permissions and resend invitations. Other people can open these pages, but their changes fail with **You don't have permission to perform this action.**
+</Callout>
+
+What each person can see and do in Elula comes from their roles. A user can have more than one role, and gets everything each of their roles allows. Manage users and roles from **Settings**, under **User management**.
+
+## Assign a role to a user
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **User management**, choose **Users**.
+3. Click the user's name.
+4. Choose **Assign Role**.
+5. Pick a role and choose **Assign Role**.
+
+You see **Role assigned successfully.** The role appears under **Assigned Roles**.
+
+{/* TODO(screenshot): User page with Assigned Roles and the Assign Role dialog */}
+
+You can only assign a role whose permissions you have yourself. If you can't, you see **Failed to assign role. Please try again.** If every role is already assigned, the dialog says **All available roles are already assigned to this user.**
+
+> [!NOTE]
+> A role change can take a few minutes to reach the user. If they still don't see their new access, ask them to sign out and sign back in.
+
+## Remove a role from a user
+
+On the user's page, under **Assigned Roles**, choose the **X** on the role. It's removed straight away, with no confirmation, and you see **Role removed.**
+
+> [!WARNING]
+> Take care with the **Administrator** role, including your own. There's no confirmation, and someone without it can't manage users or roles.
+
+## Resend an invitation
+
+If someone's invitation expired or they lost the email:
+
+1. Open the user's page from **Settings** › **Users**.
+2. Choose **Resend invite**.
+
+You see **Invitation sent.** The user gets a new email, and any earlier invitation links stop working. If they've already accepted, you see **This user has already accepted their invitation.** They can [reset their password](/docs/getting-started/reset-your-password) instead.
+
+## Change what a role can do
+
+1. In **Settings**, under **User management**, choose **Roles & Permissions**.
+2. Click the role's name.
+3. Under **Permissions**, tick or untick the boxes. Each row is a type of record, and each column is an action such as **View**, **Create**, **Update** or **Delete**. A dash means the action doesn't apply.
+4. Choose **Save Changes**, or **Discard** to undo your edits.
+
+You see **Permissions saved.** The change applies to everyone with that role. Unsaved changes are lost if you leave the page.
+
+You can only add a permission you have yourself. If you try to add one you don't have, you see **Failed to save permissions. Please try again.**
+
+{/* TODO(screenshot): Role page permissions table with Unsaved changes, Discard and Save Changes */}
+
+## Roles that come with Elula
+
+Your organization starts with these roles. You can change any role's permissions.
+
+| Role | What it's for |
+|---|---|
+| **Administrator** | Everything, including users, roles and settings |
+| **Manager** | Every module, but not users, roles or permissions |
+| **HR Manager** | The People module, including worker records, hiring and onboarding |
+| **Sales Manager** | Sales, customers, invoicing and distribution, with read access to inventory, production and purchasing |
+| **Sales Representative** | Customers and sales orders, with read access to invoices and stock |
+| **Head Brewer** | Production, recipes, tanks, equipment and packaging, plus inventory |
+| **Warehouse Manager** | Inventory, receiving and stock, with read access to production, sales and purchasing |
+| **Procurement Manager** | Vendors, purchase orders, receiving and vendor invoices, with read access to inventory |
+| **Accountant** | Invoicing, payments and vendor finances, with read access to orders and stock |
+| **Viewer** | Read-only access to everything |
+
+**Related tasks**
+
+- [Accept an invitation](/docs/getting-started/accept-an-invitation)
+- [Find your way around Elula](/docs/getting-started/find-your-way-around-elula)
+- [Get started with Elula](/docs)
