@@ -1,0 +1,69 @@
+---
+title: View financial statements
+description: Read your income statement, balance sheet, cash flow, and trial balance, and drill into the entries behind them.
+section: Reporting
+order: 1102
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles can view financial statements.
+</Callout>
+
+Your financial statements are calculated from the general ledger. Choose a period, compare periods or cost centers side by side, and click any amount to see the entries behind it.
+
+## Open a statement
+
+1. In the sidebar, choose **Reporting** › **Financial**.
+2. Under **Financial statements**, choose a report:
+   - **Income Statement**: revenue, cost of goods sold, and expenses over a period.
+   - **Balance Sheet**: assets, liabilities, and equity as of a date.
+   - **Cash Flow Statement**: cash in and out from operating, investing, and financing activities.
+   - **Trial Balance**: the debit and credit balance of every account as of a date.
+
+## Choose the period and columns
+
+1. Set the period:
+   - For the income statement and cash flow, choose the **Date range**, or a preset such as **This quarter** or **Year to date**.
+   - For the balance sheet and trial balance, choose the **As of** date.
+2. Under **Columns**, choose **Total only**, **By period**, or **By cost center**.
+   - **By period** shows one column per **Month**, **Quarter**, or **Year**. Choose it in **Period size**. For the balance sheet and trial balance, also choose **From**: the start of the first period.
+   - **By cost center** shows one column per cost center, plus **Unassigned**.
+3. Under **Options**, turn on **Zero balances** to show accounts with no balance, or turn off the **Total column**.
+
+Periods follow the calendar. **Year to date** starts on January 1.
+
+To narrow the report, choose **Filters**, then **Add filter**, and pick a field such as **Account Category** or **Cost Center**. All filters must match.
+
+{/* TODO(screenshot): Income Statement by quarter with the drill-down panel open */}
+
+## See the entries behind an amount
+
+Click an amount on any account line. A panel lists the general ledger entries behind it, with their **Date**, **Description**, **Source**, **Debit**, and **Credit**, and a total.
+
+Totals and calculated lines, such as **Net Income** and **Retained Earnings**, can't be clicked.
+
+## Check that the statements balance
+
+- The **Balance Sheet** shows **The balance sheet doesn't balance** if assets don't equal liabilities plus equity.
+- The **Cash Flow Statement** shows **Cash flow doesn't reconcile** if the change in cash doesn't match your cash accounts. Check that every bank and cash account is in the **Cash** category.
+- The **Trial Balance** marks each column ✓ or **Unbalanced**.
+
+## Export or print
+
+Choose **Export CSV** to download the statement as shown, or **Print** to print it. To come back to the same report later, bookmark the page. Your settings are kept in its address.
+
+## Financial statements FAQ
+
+### Why is an account missing from my income statement or balance sheet?
+
+Statements place each account by its category's **Report Code**. Accounts in a category with no Report Code, or with **Other Asset**, **Long-term Liability**, **Other Income**, or **Other Expense**, appear only on the trial balance and under **Unclassified Activities** on the cash flow. They can also make the balance sheet not balance. Fix the category's Report Code in your [chart of accounts](/docs/accounting/set-up-your-chart-of-accounts).
+
+### Why isn't my depreciation added back on the cash flow?
+
+The cash flow adds back expense accounts whose name includes "depreciation" or "amortization". Keep those words in your depreciation account names.
+
+**Related tasks**
+
+- [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
+- [Set up your chart of accounts](/docs/accounting/set-up-your-chart-of-accounts)
+- [Create a standard report](/docs/reporting/create-a-standard-report)
