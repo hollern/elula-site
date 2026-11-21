@@ -1,0 +1,74 @@
+---
+title: Create an invoice
+description: Bill a customer for an order or a direct sale, then finalize the invoice.
+section: Sales
+order: 504
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Sales Manager**, and **Accountant** roles can create and finalize invoices.
+</Callout>
+
+Create an invoice to bill a customer. You save it as a draft, check it, then finalize it. Finalizing locks the invoice.
+
+## Create an invoice
+
+1. In the sidebar, choose **Sales** › **Invoices**.
+2. Choose **New Invoice**.
+3. Under **Invoice Details**, choose the **Customer**.
+4. If you're billing a sales order, choose it in **Sales Order**. Choose an order for the same customer.
+5. Optionally, enter your own **Invoice #** and a **Due Date**.
+6. Under **Line Items**, for each item you're billing:
+   1. Choose the **Item**.
+   2. Enter the **Qty**, and choose the **Unit**.
+   3. Enter the **Unit Cost**: the price per unit you're charging.
+7. To add another line, choose **Add Item**.
+8. Choose **Save Draft**.
+
+Elula shows **Invoice created** and opens the invoice with the status **Draft**. Elula gives it a number, such as INV-000001.
+
+> [!WARNING]
+> Add every line before you choose **Save Draft**. You can change existing lines on a draft, but you can't add new ones.
+
+Choosing a **Sales Order** doesn't copy its lines. Enter the lines you're billing.
+
+{/* TODO(screenshot): New Invoice with Customer, Sales Order and two lines */}
+
+### Tax
+
+To charge tax, expand **Accounting** and choose a **Default Tax Rate**. Elula applies it to the whole invoice. The **Tax Rate** on each line doesn't add tax, and the **Grand Total** on screen doesn't include tax.
+
+### If the invoice won't save
+
+- **Customer is required**: choose a **Customer**.
+- **Add at least one line item before saving.**: choose an **Item** on at least one line.
+- **Failed to create invoice. Please try again.**: check that every line has an **Item**, a **Unit**, and a **Qty** greater than 0. **Unit** isn't marked as required, but the invoice won't save without it.
+
+## Finalize an invoice
+
+1. Open the draft invoice and check its details and lines. To change them, choose **Edit**, update the details, and choose **Save**.
+2. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Invoice finalized**, and the invoice's status changes to **Finalized**. You can't edit a finalized invoice.
+
+If the invoice is linked to a sales order that shipped kegs, Elula adds the keg deposits to it when you finalize. See the invoice's **Keg Deposits** tab, and [Manage keg deposits](/docs/kegs/manage-keg-deposits).
+
+### If the invoice won't finalize
+
+If the invoice won't finalize, Elula shows the reason. Common causes:
+
+- A message that includes "no account configured": Elula doesn't know which account to post to. Ask an administrator to choose the accounts under **Accounting** on the invoice, such as the **Revenue Account**.
+- A message that a keg type has no deposit item: see [Set up keg settings](/docs/kegs/set-up-keg-settings).
+
+## Invoice FAQ
+
+### How do I record a customer's payment?
+
+You can't record customer payments in Elula yet, so invoices stay **Finalized** after they're paid.
+
+**Related tasks**
+
+- [Ship a sales order](/docs/sales/ship-a-sales-order)
+- [Create a sales order](/docs/sales/create-a-sales-order)
+- [Add a customer](/docs/sales/add-a-customer)
+- [Manage keg deposits](/docs/kegs/manage-keg-deposits)
