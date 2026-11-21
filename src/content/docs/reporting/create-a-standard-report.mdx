@@ -1,0 +1,83 @@
+---
+title: Create a standard report
+description: Pick a report type, choose the fields and filters you need, and save it to run again.
+section: Reporting
+order: 1101
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles can create and save standard reports. The **Viewer** role can run them but not save them.
+</Callout>
+
+A standard report is a table of your records, such as every invoice with its line items, or every lot on hand. Choose a report type, pick the fields you want as columns, filter and sort them, then save the setup so you can run it again.
+
+## Create a report
+
+1. In the sidebar, choose **Reporting** › **Standard**.
+2. Choose **New Report**.
+3. Under **Select Report Type**, choose a type (see below).
+4. In the **Fields** panel, check each field you want as a column.
+5. Optionally, add **Filters** and **Sort** (see below).
+6. Choose **Run Report** to see the results.
+7. To keep it, enter a name in the header, then choose **Save & Run**.
+
+If you don't name the report, Elula names it after the report type, with the date and time.
+
+{/* TODO(screenshot): Standard report with the Fields panel open and a few fields selected */}
+
+### Report types
+
+| Type | What it lists |
+|---|---|
+| **Purchase Orders with Line Items** | Purchase orders and each line's item, quantity, and cost. |
+| **Purchase Receipts with Line Items** | Receipts and the quantities received. |
+| **Vendor Transactions** | Purchase orders, receipts, vendor invoices, and payments for every vendor. |
+| **Sales Orders with Line Items** | Sales orders, each line's price, and what's been shipped. |
+| **Invoices with Line Items** | Invoices, their lines, and payments. |
+| **Customer Transactions** | Sales orders, invoices, payments, and credit and debit memos for every customer. |
+| **Inventory On Hand** | Each lot's quantity on hand, item, and location. |
+| **Inventory Adjustments** | Inventory adjustments, with their reasons and quantities. |
+| **Batches with Recipe** | Batches, their recipe, and their volumes. |
+| **Batch Ingredient Consumption** | The ingredients recorded on each batch. |
+| **General Ledger Activity** | General ledger entries by account. |
+
+## Choose fields, filters, and sort
+
+The toolbar opens a panel for each part of the setup. **Changes take effect only when you choose Run Report.**
+
+- **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one.
+- **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a value. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, or **is on or after** for dates.
+- **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
+
+> [!WARNING]
+> Choose a field on every filter and sort you add, or remove it. A filter or sort without a field stops the report from loading.
+
+To open a record from the results, choose a name or reference in the table.
+
+## Save your changes
+
+- **Save View** saves the setup you last ran. Choose **Run Report** first, then **Save View**.
+- **Save As** saves a copy of the report under a new name, with all its views.
+- To rename a report, edit its name in the header.
+
+## Use views
+
+A report can have several views, each with its own fields, filters, and sort. Open **Views** in the toolbar to switch between them.
+
+From a view's ⋯ menu, choose **New view**, **Duplicate**, **Rename**, **Set as default**, or **Delete**. A report opens on its default view.
+
+## Organize reports in folders
+
+On **Standard Reports**, choose **New Folder** to group your reports. To move a report, choose its ⋯ menu, then **Move to Folder**. Folders are private to you.
+
+## Standard reports FAQ
+
+### Can I change the Vendor Transactions and Customer Transactions reports?
+
+These two reports come with Elula. They also power the **Transactions** tab on every vendor and customer, so don't change their default view. To change one, open it and choose **Save As** to make a copy. The copy is visible to everyone in your organization.
+
+**Related tasks**
+
+- [View financial statements](/docs/reporting/view-financial-statements)
+- [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
+- [Reporting overview](/docs/reporting)

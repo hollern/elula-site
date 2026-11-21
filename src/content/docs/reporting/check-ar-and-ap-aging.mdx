@@ -1,0 +1,46 @@
+---
+title: Check AR and AP aging
+description: See what customers owe you and what you owe vendors, by how late it is.
+section: Reporting
+order: 1103
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles can view aging reports.
+</Callout>
+
+Aging reports list open invoices by how many days past due they are. **AR Aging** shows what customers owe you. **AP Aging** shows what you owe vendors.
+
+## Open an aging report
+
+1. In the sidebar, choose **Reporting** › **Financial**.
+2. Under **Receivables & payables**, choose **AR Aging** or **AP Aging**.
+3. Check the **As of** date. To see the aging on an earlier date, change it.
+4. Under **Group rows by**, choose **Document** to list each invoice, or **Customer** or **Vendor** to total by party. In party mode, open a party's row to see its documents.
+
+The bar at the top shows the **Total outstanding**, split by bucket.
+
+{/* TODO(screenshot): AR Aging grouped by customer with one customer expanded */}
+
+## Read the report
+
+Each row shows the **Total**, what's been **Paid**, the **Balance**, and which bucket the balance falls in: **Current**, **1–30**, **31–60**, **61–90**, **91–120**, or **120+** days past due. Invoices with no due date count as **Current**.
+
+- On **AR Aging**, **Adjustments** shows linked debit memos, minus linked credit memos and sales returns.
+- A negative balance, such as an overpaid invoice or an unapplied credit, shows in **Current** with a **Credit** badge.
+- To sort, choose a column header. To open an invoice, customer, or vendor, choose its name.
+
+To narrow the report, choose **Filters** and add filters such as **Customer**, **Invoice Status**, or **Due Date**. On **AR Aging**, filtering by anything other than the customer hides unapplied memos, and Elula tells you so.
+
+> [!WARNING]
+> Aging adds up balances in every currency without converting them. If you invoice in more than one currency, filter by **Currency** to see each one separately.
+
+## Export or print
+
+Choose **Export CSV** to download the report, or **Print** to print it.
+
+**Related tasks**
+
+- [View financial statements](/docs/reporting/view-financial-statements)
+- [Create an invoice](/docs/sales/create-an-invoice)
+- [Record a vendor payment](/docs/purchasing/record-a-vendor-payment)
