@@ -1,0 +1,64 @@
+---
+title: Adjust inventory
+description: Correct a lot's quantity for breakage, spoilage, or found stock.
+section: Inventory
+order: 204
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can adjust inventory.
+</Callout>
+
+Adjust inventory when the quantity you have doesn't match Elula, for example after breakage, spoilage, or finding stock you'd missed. Each adjustment changes one lot's **Quantity on Hand** right away.
+
+## Adjust a lot's quantity
+
+1. Open the lot from **Inventory** › **Lots**.
+2. Choose **Adjust Inventory**. The **Item** and **Lot** are filled in for you.
+3. In **Quantity Change**, enter how much to add or remove:
+   - Enter a negative number to remove stock, such as -6 for six broken bottles.
+   - Enter a positive number to add stock, such as 12 for found stock.
+4. Enter a **Reason**, such as "Breakage during transfer".
+5. Choose **Post Adjustment**.
+
+Elula shows **Inventory adjusted**, and the lot's **Quantity on Hand** changes by the amount you entered.
+
+You can also start an adjustment from an item, from the **Lots** list, or with **New Adjustment** on **Inventory** › **Adjustments**. If you do, choose the **Item** first, then the **Lot**.
+
+> [!WARNING]
+> Always choose a **Lot**. An adjustment without a lot is saved, but it doesn't change any quantity.
+
+{/* TODO(screenshot): Adjust Inventory dialog with Quantity Change -6 and a reason */}
+
+### If the adjustment won't save
+
+- **Quantity change cannot be zero**: enter a positive or negative number.
+- **Item is required**, **Quantity is required**, or **Reason is required**: fill in the field.
+- **Failed to adjust inventory. Please try again.**: you may be removing more than the lot has. A lot's quantity can't go below zero. Check its **Quantity on Hand** and enter a smaller amount.
+
+## Reverse an adjustment
+
+To undo an adjustment, post an opposite one.
+
+1. In the sidebar, choose **Inventory** › **Adjustments**, then choose the adjustment's **Reason** to open it.
+2. Choose **Reverse**. The **Item** and **Lot** are filled in for you.
+3. In **Quantity Change**, enter the opposite of the original. For example, enter 6 to reverse -6.
+4. Enter a **Reason**, such as "Reverses breakage entry".
+5. Choose **Post Adjustment**.
+
+Elula opens the new adjustment. The original adjustment stays as it was.
+
+> [!NOTE]
+> Elula doesn't stop you from reversing the same adjustment twice. Check that you haven't already reversed it before you choose **Reverse**.
+
+## Adjustments FAQ
+
+### Can I edit or delete an adjustment?
+
+No. Adjustments are read-only once you post them. To correct one, [reverse it](#reverse-an-adjustment) and post a new one.
+
+**Related tasks**
+
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)
+- [Transfer inventory](/docs/inventory/transfer-inventory)
+- [Inventory overview](/docs/inventory)

@@ -1,0 +1,74 @@
+---
+title: Put inventory on hold
+description: Stop lots from being used while you investigate a quality problem, then release them.
+section: Inventory
+order: 206
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can create, activate, and release holds.
+</Callout>
+
+Put lots on hold when you need to stop them from being used, for example during a quality investigation or after a customer complaint. A held lot can't be transferred, used in production, or shipped until you release the hold.
+
+A hold starts as a draft. The lots go on hold only when you activate it.
+
+## Create a hold
+
+1. In the sidebar, choose **Inventory** › **Holds**.
+2. Choose **New Hold**.
+3. Enter the **Reason**, such as "Off-flavour reported, QC investigating".
+4. Choose the **Source**: **Manual** or **Quality**.
+5. In **Lots to hold**, search for and choose each lot. The lots you choose appear in a table below, with their status and quantity on hand.
+6. Choose **Save Hold**.
+
+Elula shows **Draft hold created — activate it to put the lots on hold** and opens the hold with the status **Draft**. The lots aren't on hold yet.
+
+To start a hold from a lot instead, open the lot and choose **Put on hold**. The lot is already chosen.
+
+You can't put a destroyed lot on hold. Lots that are already on hold or recalled stay as they are, and the new hold covers them too.
+
+{/* TODO(screenshot): New Inventory Hold with two lots selected and the preview table */}
+
+## Activate a hold
+
+1. Open the hold. It must be a **Draft**.
+2. Choose **Activate**, then confirm with **Activate**.
+
+Elula shows **Hold activated — the lots are on hold**. The hold's status changes to **Active**, and each lot's status changes to **On Hold**. The **Lots** tab records each lot's **On Hand at Hold**.
+
+If **Activate** is greyed out, the hold needs a **Reason** and at least one lot. To change a draft, choose **Edit**, update it, and choose **Save**.
+
+## Release a hold
+
+When the investigation is over, release the hold so the lots can be used again.
+
+1. Open the hold. It must be **Active**.
+2. Choose **Release**.
+3. Enter a **Reason**, such as "QC results within spec".
+4. Choose **Release Hold**.
+
+Elula shows **Hold released**. Each lot goes back to the status it had before the hold. If a lot's expiration date has passed, it becomes **Expired** instead.
+
+> [!NOTE]
+> If another active hold also lists a lot, the lot stays on hold until that hold is released too. The **Also Held By** column on the **Lots** tab shows the other holds, and the release dialog warns you before you release.
+
+## Cancel a draft hold
+
+If you won't use a draft hold, choose **Cancel Hold**, then confirm with **Cancel Hold**. Elula shows **Hold cancelled**. The hold is kept for reference, but it can't be activated, and no lots change.
+
+## Holds FAQ
+
+### Why can't I release this hold?
+
+A hold created by a recall shows the message "This hold belongs to a recall" and has no **Release** button. It's released when the recall is closed or cancelled.
+
+### Can I still adjust a lot that's on hold?
+
+Yes. A hold blocks transfers, production, and shipping, but not [inventory adjustments](/docs/inventory/adjust-inventory).
+
+**Related tasks**
+
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)
+- [Transfer inventory](/docs/inventory/transfer-inventory)
+- [Inventory overview](/docs/inventory)

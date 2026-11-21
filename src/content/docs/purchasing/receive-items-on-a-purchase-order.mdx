@@ -25,6 +25,8 @@ Before you start, make sure the purchase order is **Approved**. You can only rec
 
 Elula shows **Purchase receipt created**. The receipt appears in the **Purchase Receipts** list on the **Receiving** tab with the status **Complete**. The **Received** and **Remaining** columns on the order's **Line Items** tab update to match.
 
+Elula also puts each line you received into a new inventory lot, numbered after the receipt and placed at the purchase order's location. To find the lots, choose **Inventory** › **Lots**, or open the item and choose its **Inventory Lots** tab. See [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots).
+
 {/* TODO(screenshot): Receive Inventory table with To Receive filled in for two lines */}
 
 ### What the columns mean
@@ -57,9 +59,14 @@ No. **To Receive** can't be higher than **Remaining**. If you type a larger numb
 
 ### Can I receive a delivery in two parts?
 
-Yes. Save a receipt for what arrived now. When the rest arrives, choose **Receive Inventory** again. Each delivery gets its own receipt in the **Purchase Receipts** list.
+Yes. Save a receipt for what arrived now. When the rest arrives, choose **Receive Inventory** again. Each delivery gets its own receipt in the **Purchase Receipts** list and its own lots.
+
+### Can I delete a receipt?
+
+No. A saved receipt can't be deleted or undone. If you choose **Delete** on a receipt, Elula shows **Failed to delete purchase receipt. Please try again.** If you received the wrong quantity, [adjust the lot](/docs/inventory/adjust-inventory) it created.
 
 **Related tasks**
 
 - [Create a purchase order](/docs/purchasing/create-a-purchase-order)
 - [Enter a vendor invoice](/docs/purchasing/enter-a-vendor-invoice)
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)

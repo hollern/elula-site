@@ -1,0 +1,53 @@
+---
+title: Find and view inventory lots
+description: See which lots you have, how much is on hand, and where they are.
+section: Inventory
+order: 203
+---
+
+A **lot** is a quantity of one item that you track together, such as one delivery of a malt. Elula creates lots for you when stock arrives, so you don't add them by hand. Use the **Lots** list to find a lot and see how much of it is on hand.
+
+## How lots are created
+
+- **Receiving a purchase order.** When you [receive items on a purchase order](/docs/purchasing/receive-items-on-a-purchase-order), Elula puts each line you receive into a new lot. The lot is numbered after the receipt, and it's placed at the purchase order's location.
+- **Transferring part of a lot.** When a transfer moves only part of a lot, the part that moves becomes a new lot at the destination. See [Transfer inventory](/docs/inventory/transfer-inventory).
+
+## Find a lot
+
+1. In the sidebar, choose **Inventory** › **Lots**.
+2. To narrow the list, choose a saved view:
+   - **All Inventory Lots** shows every lot.
+   - **Quarantined Lots** shows lots waiting to be released for use.
+   - **Blocked Lots** shows lots that can't be used right now, such as lots on hold.
+3. Choose a **Lot Number** to open the lot.
+
+You can also see an item's lots on the item's **Inventory Lots** tab. A location's **Inventory Lots** tab shows the lots stored there that still have stock on hand.
+
+{/* TODO(screenshot): Inventory Lots list with the All Inventory Lots view */}
+
+## What a lot shows
+
+The lot's **Lot Details** section shows its **Lot Number**, **Item**, **Quantity on Hand**, **Location**, **Facility**, and **Expiration Date**.
+
+**Quantity on Hand** changes when you adjust or transfer the lot. From the lot, you can also:
+
+- Choose **Adjust Inventory** to correct its quantity. See [Adjust inventory](/docs/inventory/adjust-inventory).
+- Choose **Put on hold** to stop it from being used. See [Put inventory on hold](/docs/inventory/put-inventory-on-hold).
+
+## Lot statuses
+
+A lot's status decides whether it can be used. Only **Available** lots can be transferred, used in production, or shipped. To see a lot's status, use the **Status** column on the **Lots** list.
+
+| Status | What it means |
+|---|---|
+| **Available** | Ready to use. Received lots start here. |
+| **Quarantined** | Waiting to be released for use. |
+| **On Hold** | On an active hold. |
+| **Recalled** | Part of a recall. |
+| **Rejected**, **Expired**, **Destroyed** | Can't be used. |
+
+**Related tasks**
+
+- [Adjust inventory](/docs/inventory/adjust-inventory)
+- [Transfer inventory](/docs/inventory/transfer-inventory)
+- [Receive items on a purchase order](/docs/purchasing/receive-items-on-a-purchase-order)
