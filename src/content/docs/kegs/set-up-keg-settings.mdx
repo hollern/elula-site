@@ -1,0 +1,65 @@
+---
+title: Set up keg settings
+description: Choose your keg numbering, aging limits, scan rules, deposit billing, and accounts.
+section: Kegs
+order: 411
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can change keg settings. Only the **Administrator** role can choose the deposit accounts and **Deposit Item Group**.
+</Callout>
+
+Keg settings apply to your whole organization. Elula fills in sensible defaults, so you may only need to check them. Deposit amounts and maintenance schedules aren't set here. They're set on each [keg type](/docs/kegs/set-up-keg-types).
+
+## Change keg settings
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Kegs**, choose **Keg Settings**.
+3. Update the settings you need (see below).
+4. Choose **Save**.
+
+Elula shows **Keg settings saved**. To undo your changes before saving, choose **Discard**.
+
+## What each setting does
+
+### Aging
+
+| Setting | What it does |
+|---|---|
+| **Aging Buckets (days)** | The columns on the **Aging** report, such as 30, 60, 90, 120. |
+| **Overdue After (days)** | Kegs out longer than this count as overdue. |
+| **Suggest Lost After (days)** | Kegs out longer than this show **Suggest lost** on the reports. |
+| **High Risk: % of Kegs Overdue**, **High Risk: Overdue Value** | A customer is flagged **High risk** when their share of overdue kegs, or the value of their overdue kegs, reaches these limits. |
+
+### Shipping
+
+| Setting | What it does |
+|---|---|
+| **Shipment Scan Mode** | **Strict** stops you from finalizing a shipment until every keg is scanned. **Warn** only asks you to confirm. |
+| **Holder on Distributor Orders** | Who holds the kegs when an order has a distributor: the **Distributor** or the **Customer**. |
+| **Keg Number Prefix** | The start of each new keg number, such as K- for K-000123. Don't leave it empty. |
+
+### Deposits
+
+| Setting | What it does |
+|---|---|
+| **Auto-bill Deposits** | Adds deposit lines when an order's invoice is finalized. |
+| **Default Refund Method** | The refund method new keg returns start with: **Cash Refund** or **AR Credit**. |
+| **Deposit Item Group** | The item group for each keg type's deposit item. |
+| **Deposit Liability Account** | Where billed deposits are held. |
+| **Refund Cash Account** | Where cash refunds are paid from. |
+| **Forfeited Deposits Account** | Where kept deposits go, for lost or withheld kegs. |
+
+Each keg type needs a deposit item before its deposits can be billed, and Elula creates it only once the **Deposit Liability Account** and **Deposit Item Group** are set.
+
+### Assets
+
+| Setting | What it does |
+|---|---|
+| **Keg Asset Class** | The asset class for the pooled assets Elula creates when you [register kegs](/docs/kegs/register-kegs). |
+
+**Related tasks**
+
+- [Set up keg types](/docs/kegs/set-up-keg-types)
+- [Manage keg deposits](/docs/kegs/manage-keg-deposits)
+- [Kegs overview](/docs/kegs)

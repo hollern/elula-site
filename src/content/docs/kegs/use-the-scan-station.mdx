@@ -1,0 +1,80 @@
+---
+title: Use the scan station
+description: Scan a stack of kegs and apply one action to all of them at once.
+section: Kegs
+order: 403
+---
+
+The scan station is where you record what happens to kegs. Choose an action, scan the kegs, check the list, and apply the action to every keg in one step. It works on a phone or tablet, with a barcode scanner, or with your device's camera.
+
+## Scan kegs
+
+1. In the sidebar, choose **Kegs** › **Scan**.
+2. Under **Mode**, choose the action (see [Scan station modes](#scan-station-modes)).
+3. Fill in any **Details** the mode asks for.
+4. Scan the kegs:
+   - With a barcode scanner, scan each label. Each code is added as you scan it.
+   - To type a code, enter the barcode or keg number and press Enter, or choose **Add**.
+   - To add several codes at once, paste them, one per line.
+   - To use your device's camera, choose the camera button, point it at each label, and close the window when you're done.
+5. Check the list. Each keg shows its keg number, type, and status. Fix or remove any keg marked in red.
+6. Choose the button at the bottom, such as **Fill 12**.
+
+Elula shows a message such as "12 kegs filled" and clears the list, ready for the next stack. Your **Details** stay filled in, except **Notes**.
+
+You can also open the scan station from a keg: open the keg, choose ⋯, and choose an action under **Scan Station**.
+
+{/* TODO(screenshot): Scan Station in Fill mode with several kegs scanned and one marked red */}
+
+## Scan station modes
+
+| Mode | What it does |
+|---|---|
+| **Fill** | Fills **Available** kegs with a batch. They become **Filled**. See [Fill kegs](/docs/kegs/fill-kegs). |
+| **Inspect** | Inspects **Returned** or **Damaged** kegs. A pass sends them to **In Cleaning**. A fail marks them **Damaged**. |
+| **Clean** | Kegs out of the washer become **Available**. Works on **In Cleaning** kegs. |
+| **Move** | Records a new **Facility** or **Location** for kegs at the brewery. The status doesn't change. |
+| **Dump Beer** | Empties **Filled** kegs and sends them to **In Cleaning**. |
+| **Deliver** | **In Transit** kegs arrive. They become **At Distributor** or **At Customer**. |
+| **Transfer Holder** | Records kegs moving to a new holder, such as from a distributor to a bar. Choose the **New Holder**. Works on kegs **At Distributor** or **At Customer**. |
+| **Report Empty** | The holder reports the kegs are empty. They become **Empty**. |
+| **Request Pickup** | The kegs are waiting to be collected. They become **Awaiting Return**. |
+
+Modes your role can't use are greyed out. For details on inspecting and cleaning, see [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs).
+
+> [!WARNING]
+> In **Move**, set both **Facility** and **Location**. If you choose only one, Elula clears the other on each keg.
+
+## If a keg is marked in red
+
+A keg marked in red stops the whole stack from being applied. Remove it, or choose **Remove problem kegs** to remove them all. Common reasons:
+
+- **The code isn't found.** No keg has that barcode or keg number. Check the label.
+- **"Same keg as …"**: you scanned the same keg twice under different codes.
+- **The status doesn't fit the mode**, for example "Filled — fill works on Available". Choose another mode, or remove the keg.
+- **"On hold — can't be filled"**: the keg is on hold, for example for a recall.
+
+If Elula refuses the stack after you submit, it shows **Nothing was applied** and marks the kegs that failed. Nothing changes until every keg can be applied.
+
+## Who can use each mode
+
+These are the default roles. Your organization's administrator may have changed them.
+
+| Role | Modes |
+|---|---|
+| Administrator, Manager, Warehouse Manager | All modes |
+| Head Brewer | **Fill**, **Inspect**, **Clean**, **Move**, **Dump Beer** |
+| Sales Manager | **Deliver**, **Transfer Holder**, **Report Empty**, **Request Pickup** |
+| Sales Representative | **Transfer Holder**, **Report Empty**, **Request Pickup** |
+
+## Scan station FAQ
+
+### Why don't I see the camera button?
+
+The camera button appears only in browsers that can read barcodes from the camera, such as Chrome on Android. It doesn't appear in Safari or on iPhone and iPad. Use a barcode scanner or type the codes instead.
+
+**Related tasks**
+
+- [Fill kegs](/docs/kegs/fill-kegs)
+- [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs)
+- [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order)

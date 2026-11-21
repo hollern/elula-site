@@ -1,0 +1,85 @@
+---
+title: Return kegs
+description: Receive kegs back from customers and distributors, and refund or keep their deposits.
+section: Kegs
+order: 407
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Sales Manager**, and **Accountant** roles can record keg returns.
+</Callout>
+
+When kegs come back from a customer or distributor, record a keg return. You start the return, scan the kegs in, check each one, then finalize. Finalizing brings the kegs back to the brewery and settles their deposits.
+
+## Start a return
+
+1. In the sidebar, choose **Kegs** › **Returns**.
+2. Choose **New Return**.
+3. Choose who **Returned By**: the customer or distributor bringing the kegs back.
+4. Check the **Return Date**. Optionally, choose the **Receiving Facility** and **Receiving Location**.
+5. Choose the **Refund Method**:
+   - **Cash Refund**: you pay the customer back. Optionally, enter a **Reference**, such as a check number. Leave **Refund Account** blank to use the account in keg settings.
+   - **AR Credit**: the refund is credited to the customer's account receivable.
+6. Choose **Start Scanning**.
+
+The return opens as a **Draft**. You can't change these details after this step, so check them before you choose **Start Scanning**.
+
+## Scan the kegs in
+
+1. Under **Scan Kegs In**, set the **Default condition** and **Default deposit** for the kegs you're about to scan.
+2. Scan the kegs, type their codes, or paste several codes at once.
+
+Each keg appears as a card. Codes that don't match any keg in your fleet, such as another brewery's keg, appear under **Unknown kegs**. They stay on the return for the record, but Elula doesn't process them.
+
+## Check each keg
+
+On each keg's card, check and update:
+
+| Field | What it's for |
+|---|---|
+| **Condition** | **Good**, **Fair**, **Needs Repair**, or **Damaged**. **Damaged** kegs come back as **Damaged**. |
+| **Deposit** | **Refund** pays the deposit back. **Withhold** keeps it. **Leave Open** leaves it unsettled. |
+| **Refund Amount** | For a partial refund. Leave it blank to refund the full deposit. Elula keeps the rest. |
+| **Beer Came Back In It** | Turn on if the keg still had beer in it, and enter the **Volume Returned**. This is recorded for recalls. |
+| **Damage**, **Missing Components** | What's wrong with the keg, if anything. |
+
+When you've made changes, choose **Save Changes**. Elula shows **Return saved**.
+
+{/* TODO(screenshot): Keg return with two keg cards and Deposit set to Refund */}
+
+## Finalize the return
+
+1. Check that there are no unsaved changes.
+2. Choose **Finalize**, then confirm with **Finalize**.
+
+Elula shows **Return finalized**. Each keg becomes **Returned** (or **Damaged**), and its holder is cleared. Each deposit is settled as you set it. The return shows the totals, such as "Refunded $90 · Forfeited $30".
+
+For cash refunds, the return lists who to pay, such as "Pay $90 to Main Street Tap". Elula doesn't send the payment. Pay it the way you normally would.
+
+> [!NOTE]
+> Refunds go to the customer the deposit was billed to. If a distributor returns kegs you shipped to a customer, the refund still goes to that customer.
+
+### If the return won't finalize
+
+- **No known kegs on this return.**: scan at least one keg from your fleet.
+- **A keg appears more than once on this return.**: remove the duplicate card and choose **Save Changes**.
+- An error that starts with a keg number and "Cannot returned a keg": that keg isn't out in trade, so it can't be returned. Remove it.
+- An error about an account "in keg settings": ask an administrator to finish the deposit accounts in [keg settings](/docs/kegs/set-up-keg-settings).
+
+To stop a draft return without processing it, choose **Cancel Return**, then confirm with **Cancel Return**.
+
+## Returns FAQ
+
+### Can I return a keg that was marked lost?
+
+Yes. A **Lost** keg can be returned like any other.
+
+### Why can't I remove a keg from a return?
+
+Removing a keg needs permission to delete keg return lines, which only the **Administrator** and **Manager** roles have by default. If saving fails with "User does not have keg_return.delete permission.", ask one of them to remove the keg.
+
+**Related tasks**
+
+- [Manage keg deposits](/docs/kegs/manage-keg-deposits)
+- [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs)
+- [Track kegs in the field](/docs/kegs/track-kegs-in-the-field)

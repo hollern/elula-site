@@ -1,0 +1,50 @@
+---
+title: Fill kegs
+description: Record which batch went into each keg, so you can trace it later.
+section: Kegs
+order: 404
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, **Head Brewer**, and **Warehouse Manager** roles can fill kegs.
+</Callout>
+
+When you fill kegs, record the batch they were filled from. Elula keeps the batch on each keg, so you can trace where the beer went if there's ever a recall.
+
+## Fill kegs
+
+1. In the sidebar, choose **Kegs** › **Scan**.
+2. Under **Mode**, choose **Fill**.
+3. Under **Details**, choose the **Batch** the kegs were filled from.
+4. Optionally, choose the **Lot**, and the **Facility** and **Location** where the filled kegs will be stored.
+5. Scan the kegs. Only **Available** kegs can be filled.
+6. Choose **Fill \<n\>**.
+
+Elula shows a message such as "12 kegs filled". Each keg becomes **Filled**, and its record shows the batch under **Contents**.
+
+You can choose a **Packaging Run** instead of a **Batch**. Elula then uses the run's batch. If you choose both, they must match.
+
+## Kegs due for maintenance
+
+Elula won't fill a keg that's due for an inspection or pressure test. If you submit one, Elula marks it in red with "maintenance due". Inspect or test the keg first. See [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs).
+
+If you need to fill due kegs anyway, turn on **Override Maintenance** before you scan them.
+
+> [!TIP]
+> If Elula has already marked kegs in red for maintenance, turning on **Override Maintenance** doesn't clear the red. Remove those kegs, turn on **Override Maintenance**, and scan them again.
+
+## Fill FAQ
+
+### Why can't I fill a keg that's Available?
+
+The keg may be on hold, for example during a recall. The scan station shows "On hold" next to the keg. A held keg can't be filled until the hold is released.
+
+### Does filling kegs change my inventory?
+
+No. Filling records the batch on each keg, but it doesn't change inventory lot quantities.
+
+**Related tasks**
+
+- [Use the scan station](/docs/kegs/use-the-scan-station)
+- [Ship kegs on a sales order](/docs/kegs/ship-kegs-on-a-sales-order)
+- [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs)

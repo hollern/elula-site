@@ -1,0 +1,72 @@
+---
+title: Register kegs
+description: Add a keg purchase to your fleet and give each keg a number.
+section: Kegs
+order: 402
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Warehouse Manager** roles can register kegs. To register leased or customer-owned kegs, you need the **Administrator** or **Manager** role.
+</Callout>
+
+Register kegs when you buy them, so you can track each one. Elula gives every keg a keg number, such as K-000123. Owned kegs with a cost can go on your fixed asset register as one pooled asset.
+
+## Register kegs
+
+1. In the sidebar, choose **Kegs** › **Fleet**.
+2. Choose **Register Kegs**.
+3. Under **Kegs**, choose the **Keg Type**.
+4. Choose how to identify the kegs:
+   - **Quantity**: enter how many kegs you're registering, from 1 to 1000.
+   - **Barcodes**: scan or paste each keg's barcode, one per line. Elula registers one keg per barcode.
+5. Under **Purchase**, enter the **Cost per Keg**, **Purchase Date**, and **Manufacturer**. Leave **Deposit Value** blank to use the type's deposit.
+6. Under **Ownership & Location**:
+   - Choose the **Ownership**: **Owned**, **Leased**, or **Customer Owned**. For leased and customer-owned kegs, also choose the **Owner**.
+   - Choose the **Starting Status**. Most new kegs start as **Available**.
+   - Optionally, choose the **Facility** and **Location** where the kegs are.
+7. For owned kegs with a cost, choose what to do under **Asset Register** (see below).
+8. Choose **Register \<n\> Kegs**.
+
+Elula shows the new keg numbers under **Kegs Registered**. From there, you can choose **Print Labels**, **Register More**, or **Go to Fleet**.
+
+{/* TODO(screenshot): Register Kegs form with Quantity mode and Create pooled asset selected */}
+
+### Asset register options
+
+| Option | What it does |
+|---|---|
+| **Create pooled asset** | Adds the kegs to a new draft pooled asset. You can name it in **Asset Name**. |
+| **Add to existing draft pool** | Adds the kegs to a pooled asset that's still a draft. Choose it in **Draft Pool**. |
+| **Don’t track** | The kegs keep their cost but aren't depreciated. |
+
+Leased and customer-owned kegs aren't company assets, so Elula doesn't create an asset for them. A new pooled asset is a draft. If you can, choose **Capitalize Now** on the result screen. Otherwise, capitalize it later from your fixed assets.
+
+### If the kegs won't register
+
+- **Choose the keg type**: choose a **Keg Type**.
+- **Scan or paste at least one barcode**: add barcodes, or switch to **Quantity**.
+- **Choose who owns these kegs**: choose an **Owner** for leased or customer-owned kegs.
+- **Barcodes already registered: …**: those barcodes belong to other kegs. Remove them from the list.
+- An error that mentions the keg asset class: ask an administrator to set the **Keg Asset Class** in [keg settings](/docs/kegs/set-up-keg-settings), or choose **Don’t track**.
+
+## Print keg labels
+
+On the **Kegs Registered** screen, choose **Print Labels**. Elula prints one label per new keg, with its keg number, barcode, and keg type.
+
+> [!NOTE]
+> You can only print labels on the screen right after you register kegs. The labels show the codes as text, not as scannable barcodes.
+
+## Change a keg's details
+
+1. Open the keg from **Kegs** › **Fleet**.
+2. Choose **Edit**.
+3. Update the **Barcode**, **RFID Tag**, **Serial Number**, **Manufacturer**, **Purchase Date**, **Condition**, **Ownership**, **Owner**, **Notes**, or **Deposit Value**.
+4. Choose **Save**.
+
+Elula shows **Keg saved**. A keg's status and location change only through the scan station, shipments, returns, and adjustments.
+
+**Related tasks**
+
+- [Set up keg types](/docs/kegs/set-up-keg-types)
+- [Fill kegs](/docs/kegs/fill-kegs)
+- [Use the scan station](/docs/kegs/use-the-scan-station)

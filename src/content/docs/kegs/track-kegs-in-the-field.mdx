@@ -1,0 +1,59 @@
+---
+title: Track kegs in the field
+description: See where your kegs are, who has them, and which ones are overdue.
+section: Kegs
+order: 410
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, every role with access to kegs can view the keg reports. That includes the **Viewer** role, but not the **HR Manager** or **Procurement Manager** roles.
+</Callout>
+
+Three reports show where your kegs are: the dashboard for the whole fleet, **Balances** for kegs out per customer, and **Aging** for how long they've been out.
+
+## Check the dashboard
+
+In the sidebar, choose **Kegs** › **Dashboard**. Each tile opens the screen behind it.
+
+| Tile | What it shows |
+|---|---|
+| **Outside the brewery** | The value and number of kegs out in trade. |
+| **Out longer than \<N\> days** | Kegs out longer than the number of days you enter. |
+| **Overdue** | Kegs out longer than **Overdue After (days)** in keg settings. |
+| **Lost** | Kegs marked lost, and their value. |
+| **On hold** | Kegs that can't be filled or shipped. |
+| **Maintenance due** | Kegs due for inspection or testing. |
+| **Deposits held** | Deposits billed and not yet refunded. |
+| **Deposits unbilled** | Deposits on shipped kegs that are waiting for an invoice. |
+
+**Kegs by status** shows how many kegs are in each status. Keg values use each keg's cost, or the type's **Replacement Cost** when the keg has no cost.
+
+## See kegs out per customer
+
+1. In the sidebar, choose **Kegs** › **Balances**.
+2. Under **Group by**, choose **Accountable party** (who the kegs were shipped to) or **Physical holder** (who has them now).
+3. In **Window (days)**, enter the period for the **Shipped**, **Returned**, and **Damaged** columns.
+
+Each row shows a customer's kegs **Out**, how long they've been out, their value, deposits, and **Return Rate**. Customers with too many overdue kegs show a **High risk** badge, based on the limits in keg settings. To download the table, choose **Export CSV**.
+
+## See how long kegs have been out
+
+1. In the sidebar, choose **Kegs** › **Aging**.
+2. Choose how to **Group by**.
+3. Optionally, change the **Buckets (days)**, such as "30, 60, 90, 120", and press Enter.
+
+Each column shows the number of kegs out for that many days, with their value. To download the table, choose **Export CSV**.
+
+## Write off very old kegs
+
+1. On **Balances** or **Aging**, choose a customer's name. A panel lists the kegs they have out.
+2. Kegs out longer than **Suggest Lost After (days)** in keg settings show **Suggest lost**. Select the ones to write off.
+3. Choose **Mark lost (\<n\>)**.
+
+Elula opens a new keg adjustment with those kegs and the reason **Lost**. Finalize it to mark them lost. See [Adjust kegs](/docs/kegs/adjust-kegs).
+
+**Related tasks**
+
+- [Adjust kegs](/docs/kegs/adjust-kegs)
+- [Return kegs](/docs/kegs/return-kegs)
+- [Set up keg settings](/docs/kegs/set-up-keg-settings)
