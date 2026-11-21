@@ -1,0 +1,77 @@
+---
+title: Brew and ferment a batch
+description: Move a batch through brew day and fermentation, and record what you use and measure.
+section: Production
+order: 304
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can move a batch through its statuses and record its details.
+</Callout>
+
+As you brew, move the batch to each new status and record what happens on its tabs. You can add records on any tab until the batch is **Closed** or **Cancelled**.
+
+> [!WARNING]
+> You can't change or remove a record on these tabs after you save it. Check each entry before you save it.
+
+## Move a batch through brew day and fermentation
+
+1. Open the batch from **Production** › **Batches**.
+2. When brewing starts, choose **Start Brew**, then confirm with **Start Brew**. The batch moves to **Brewing**.
+3. When brew day is done, choose **Complete Brew**, then confirm with **Complete Brew**. The batch moves to **Brewed**. If the batch has no **Brew Date** yet, Elula sets it to today.
+4. When fermentation starts, choose **Start Fermentation**, then confirm with **Start Fermentation**. The batch moves to **Fermenting**.
+
+Elula shows **Batch updated** after each step. Only the next step's button appears, so you can't skip a status.
+
+To finish the batch, see [Complete and close a batch](/docs/production/complete-and-close-a-batch).
+
+## Record the ingredients you use
+
+1. On the batch, choose the **Ingredients** tab.
+2. Choose **Record Consumption**.
+3. Choose the **Item**, and enter the **Quantity Used** and its **UOM**.
+4. Choose **Record**.
+
+Elula shows **Ingredient consumption recorded** and adds a row to the **Ingredient Consumptions** table.
+
+## Record fermentation readings
+
+The **Fermentation** tab has three sections: **Fermentation Logs**, **Gravity Readings**, and **Temperature Readings**.
+
+1. On the batch, choose the **Fermentation** tab.
+2. Add the entry you need:
+   - **Log entry:** under **Fermentation Logs**, choose **Add Log**. Choose the **Log Date**, add **Notes**, and choose **Create**.
+   - **Gravity reading:** under **Gravity Readings**, choose **Add Reading**. Enter the **Reading Value** and the **Reading Type**, such as OG, FG, or SG, and choose **Record**.
+   - **Temperature reading:** under **Temperature Readings**, choose **Add Reading**. Enter the **Temperature** and its **Unit**, such as F or C, and choose **Record**.
+
+The **Recorded** column shows when you saved the reading, so record readings as you take them.
+
+## Record a yeast pitch
+
+1. On the batch, choose the **Yeast Pitch** tab.
+2. Choose **Add Yeast Pitch**.
+3. Choose the **Yeast Item**.
+4. Optionally, enter the **Pitch Rate** and choose the **Pitch Date**.
+5. Choose **Record**.
+
+Elula shows **Yeast pitch recorded**.
+
+## Record conditioning
+
+1. On the batch, choose the **Conditioning** tab.
+2. Choose **Add Conditioning Log**.
+3. Choose the **Start Date**. Optionally, choose the **End Date** and add **Notes**.
+4. Choose **Create**.
+
+Elula shows **Conditioning log created**.
+
+### If an entry won't save
+
+- **\<Field\> is required**, such as **Log Date is required**: fill in the field.
+- A message that starts with **Failed to**, such as **Failed to record yeast pitch. Please try again.**: check that you have one of the roles above. If you don't, Elula also shows **You don't have permission to perform this action.**
+
+**Related tasks**
+
+- [Record quality checks and losses](/docs/production/record-quality-checks-and-losses)
+- [Complete and close a batch](/docs/production/complete-and-close-a-batch)
+- [Start a batch](/docs/production/start-a-batch)
