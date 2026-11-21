@@ -1,0 +1,58 @@
+---
+title: Trace a lot or batch
+description: See where a lot, batch, or shipment came from and everywhere it went.
+section: Compliance
+order: 1001
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, every role except **HR Manager** and **Sales Representative** can run a trace.
+</Callout>
+
+A trace follows your records in both directions. Upstream shows the suppliers, ingredient lots, and batches something came from. Downstream shows the batches, finished lots, shipments, and customers it went to. Use it when an ingredient is suspect or a customer reports a problem.
+
+## Run a trace
+
+1. In the sidebar, choose **Compliance** › **Trace Impact**.
+2. Under **Trace a**, choose **Lot**, **Batch**, **Packaging run**, or **Shipment line**.
+3. Choose the record. For a shipment line, choose the **Shipment** first, then the **Line**.
+
+You can also trace from a record: open a lot, batch, or packaging run and choose **Trace Impact**, or its **Trace** tab.
+
+{/* TODO(screenshot): Trace Impact in Columns view with upstream, root and downstream */}
+
+## Read the trace
+
+- **Direction**: choose **Both**, **Upstream**, or **Downstream**.
+- **Layout**: **Columns** groups the records by type. **Graph** draws the links between them.
+- Choose any card to open that record.
+- Badges on a card show when a lot is **On hold** or on a **Recall**, and when a batch had failed QC checks.
+
+If Elula shows **This trace was cut short**, choose **Trace further** to follow the chain deeper.
+
+## Check the summary
+
+Below the trace, the summary shows:
+
+- **Other batches**: batches that used the same ingredient lots but aren't in this trace. Check these first when an ingredient is suspect.
+- Totals for **Suppliers**, **Ingredient lots**, **Batches**, **Finished lots**, **Quantity on hand**, **Quantity shipped**, **Customers**, and **Distributors**.
+- **Finished lots on hand**, **Shipments**, and **Customers & distributors** tables.
+
+To download the shipments or the customer list, choose **Export CSV** on that table.
+
+> [!NOTE]
+> **Quantity on hand** and **Quantity shipped** add up quantities as recorded, without converting between units. If lots use different units, check the tables.
+
+## Start a recall from a trace
+
+When you trace a lot or batch, choose **Recall…** under it to start a recall with that lot or batch filled in. See [Run a recall](/docs/compliance/run-a-recall).
+
+## See a lot's movements
+
+On a lot, batch, or packaging run, the **Movements** tab lists each link in and out, with the date and quantity. Rows marked **Reversal** undo an earlier link, for example when an ingredient record was deleted.
+
+**Related tasks**
+
+- [Run a recall](/docs/compliance/run-a-recall)
+- [Hold kegs in a recall](/docs/compliance/hold-kegs-in-a-recall)
+- [Find and view inventory lots](/docs/inventory/find-and-view-inventory-lots)

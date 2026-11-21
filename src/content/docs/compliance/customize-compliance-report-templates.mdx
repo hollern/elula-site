@@ -1,0 +1,41 @@
+---
+title: Customize compliance report templates
+description: Copy a TTB template to change its lines, period, or roll-forward check.
+section: Compliance
+order: 1006
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can manage report templates.
+</Callout>
+
+A template sets a report's lines, how often it's due, and its inventory roll-forward check. The two TTB templates are system templates. You can turn them on or off, but to change anything else, clone them.
+
+## Clone a template
+
+1. In the sidebar, choose **Reporting** › **Compliance**, then the **Templates** tab.
+2. Open the template, such as **TTB_5000_24**.
+3. Choose **Clone**.
+4. Check the **Code** and **Name**, then choose **Clone**.
+
+The copy opens, ready to edit. Reports you've already prepared keep using the original template.
+
+## Edit a template
+
+1. Open your template and choose **Edit**.
+2. Under **Template Details**, change the **Name** or **Period Type**, such as monthly or quarterly.
+3. Under **Lines**, change a line's **Label** or **Section**, or choose **Add line**. Drag rows to reorder them.
+4. Under **Inventory Roll-Forward**, turn on **Check on validation** to require inventory to balance, and choose the **Beginning line**, **Ending line**, the lines added and subtracted, and the **Tolerance (bbl)**.
+5. Choose **Save**.
+
+> [!WARNING]
+> Editing a template changes every draft report from it the next time it's recalculated. Changing a line's **Code** also drops any override on that line. Finish and file your open reports before you change their template.
+
+## Turn a template on or off
+
+To hide a template from **New Report**, open it, choose **Edit**, and set its **Status** to **Inactive**. To get the TTB templates back if they're missing, choose ⋯ › **Seed default templates** on the **Templates** tab.
+
+**Related tasks**
+
+- [Prepare a TTB report](/docs/compliance/prepare-a-ttb-report)
+- [Set up excise tax rates](/docs/compliance/set-up-excise-tax-rates)
