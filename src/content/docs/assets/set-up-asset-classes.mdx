@@ -1,0 +1,68 @@
+---
+title: Set up asset classes
+description: Set the accounts and depreciation defaults for each kind of asset you own.
+section: Assets
+order: 801
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator** role can add asset classes and set their accounts. The **Manager** and **Accountant** roles can add and edit classes but can't choose accounts.
+</Callout>
+
+An asset class groups similar assets and sets their accounts and depreciation defaults. Every new organization starts with eight classes, so you may only need to check them.
+
+## Starting asset classes
+
+| Class | Useful life |
+|---|---|
+| Brewing Equipment, Packaging Equipment | 120 months |
+| Fermentation Vessels, Bright Beer Tanks, Leasehold Improvements | 180 months |
+| Taproom Furniture & Fixtures | 84 months |
+| Vehicles | 60 months |
+| Kegs & Cooperage (pooled) | 120 months |
+
+They all use straight-line depreciation with no salvage value, and they already have their accounts set.
+
+## Add an asset class
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Classifications**, expand **Accounting** and choose **Asset Classes**.
+3. Choose **New Asset Class**.
+4. Under **Class Details**, enter the **Name** and, optionally, a **Code**. Turn on **Pooled** if assets in this class are usually groups of identical units.
+5. Under **Accounts**, choose the five accounts (see below).
+6. Under **Defaults**, choose the **Depreciation Method** and **Convention**, and enter the **Useful Life (months)** and **Salvage %**.
+7. Choose **Save Asset Class**.
+
+Elula shows **Asset class created** and opens the new class.
+
+> [!WARNING]
+> Set all five accounts before you capitalize, depreciate, or dispose of assets in the class. A class without its accounts stops capitalization from posting, and stops depreciation runs and disposals from posting.
+
+### Class fields
+
+| Field | What it's for |
+|---|---|
+| **Asset Account** | Where the asset's cost is capitalized. |
+| **Accumulated Depreciation** | The contra-asset account each depreciation run credits. |
+| **Depreciation Expense** | The expense account each depreciation run debits. |
+| **Gain on Disposal**, **Loss on Disposal** | Where the gain or loss goes when you dispose of an asset. |
+| **Depreciation Method** | **Straight Line**, **Declining Balance**, or **None**. For **Declining Balance**, also set the **Declining-Balance Factor**, such as 2 for double declining balance. |
+| **Convention** | How the first month counts: **Full Month**, **Mid-Month** (half a month), or **Next Month** (starts the month after). |
+| **Salvage %** | The share of cost left at the end of the asset's life. |
+
+New assets copy these defaults when you choose the class. Changing a class later doesn't change assets you've already added.
+
+## Change or deactivate an asset class
+
+1. Open the class from **Asset Classes**.
+2. Choose **Edit**.
+3. Update the details. To stop using the class, change its **Status** to **Inactive**.
+4. Choose **Save**.
+
+Elula shows **Asset class saved**. You can't choose an inactive class for new assets, and you can't delete a class that still has assets.
+
+**Related tasks**
+
+- [Add and capitalize an asset](/docs/assets/add-and-capitalize-an-asset)
+- [Run depreciation](/docs/assets/run-depreciation)
+- [Assets overview](/docs/assets)

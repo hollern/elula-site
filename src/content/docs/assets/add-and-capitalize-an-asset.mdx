@@ -1,0 +1,72 @@
+---
+title: Add and capitalize an asset
+description: Add an asset to the register, then capitalize it to start depreciation.
+section: Assets
+order: 802
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can add and capitalize assets. Only the **Administrator** role can post a capitalization to the general ledger.
+</Callout>
+
+Adding an asset saves it as a **Draft**. Nothing is posted until you capitalize it. Capitalizing puts the asset on the register at its cost, starts depreciation, and locks its cost and depreciation details.
+
+## Add an asset
+
+1. In the sidebar, choose **Assets** › **Register**.
+2. Choose **New Asset**.
+3. Under **Asset Details**, enter the **Name** and choose the **Asset Class**. Elula fills in the class's depreciation defaults.
+4. Optionally, enter the **Serial Number**, **Acquisition Date**, and **In-Service Date**. Depreciation starts from the in-service month.
+5. For a group of identical units, turn on **Pooled** and enter the **Quantity**.
+6. Under **Cost & Depreciation**, enter the **Cost**. For a pooled asset, enter the total for all units. Check the **Useful Life (months)**, **Depreciation Method**, and **Convention**. Leave **Salvage Value** blank to use the class's salvage %.
+7. Optionally, choose the **Facility**, **Location**, **Vendor**, and other details under **Location & Ownership**.
+8. Choose **Save Asset**.
+
+Elula shows a message such as "Asset FA-000123 created as a draft" and opens the asset.
+
+{/* TODO(screenshot): New Asset form with Asset Class and Cost filled in */}
+
+## Capitalize an asset
+
+1. Open the draft asset.
+2. Choose **Capitalize**.
+3. Check the **Capitalization Date**.
+4. Choose whether to **Post to the GL**:
+   - **Post**: Elula debits the class's asset account and credits the **Offset Account** you choose, usually Accounts Payable or Cash.
+   - **Don't post**: no journal is posted. Use this when a vendor invoice already coded the purchase to the asset account.
+5. Choose **Capitalize**.
+
+Elula shows a message such as "FA-000123 capitalized". The asset becomes **Active**, and it's included in the next [depreciation run](/docs/assets/run-depreciation).
+
+> [!WARNING]
+> After you capitalize an asset, you can't change its cost, useful life, salvage value, or depreciation method. Check them before you choose **Capitalize**. You can still change its name, serial number, location, and notes.
+
+### If the asset won't capitalize
+
+- "Set a cost before capitalizing.": enter a **Cost** greater than 0.
+- "Set a useful life (on the asset or its class) before capitalizing.": enter the **Useful Life (months)**.
+- A message that the class has no asset account: ask an administrator to [set the class's accounts](/docs/assets/set-up-asset-classes), or choose **Don't post**.
+
+## See an asset's schedule and history
+
+On a capitalized asset:
+
+- The **Depreciation Schedule** tab shows the depreciation still to come, month by month.
+- The **History** tab lists the depreciation runs and disposals that included the asset.
+- For a pooled keg asset, the **Kegs** tab lists its kegs.
+
+## Asset register FAQ
+
+### Why don't I see my new asset in the register?
+
+The **Register** opens on the **In-Service Assets** view, which shows only capitalized assets. A new asset is a **Draft**. To see it, choose the **Draft Assets** or **All Assets** view.
+
+### Can I delete an asset?
+
+You can delete a draft asset. To take a capitalized asset off the register, [dispose of it](/docs/assets/dispose-of-an-asset).
+
+**Related tasks**
+
+- [Run depreciation](/docs/assets/run-depreciation)
+- [Set up asset classes](/docs/assets/set-up-asset-classes)
+- [Register kegs](/docs/kegs/register-kegs)

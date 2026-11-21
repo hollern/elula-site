@@ -1,0 +1,59 @@
+---
+title: Run depreciation
+description: Calculate a month's depreciation, review it, and post it to the general ledger.
+section: Assets
+order: 803
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can run depreciation.
+</Callout>
+
+Run depreciation at the end of each month. Elula calculates each active asset's charge, you review it, then you post it. Elula doesn't run depreciation for you automatically.
+
+## Calculate a depreciation run
+
+1. In the sidebar, choose **Assets** › **Depreciation**.
+2. Choose **New Run**.
+3. Choose the **Period**. Any day in the month works. Elula depreciates through the end of that month. It starts on last month.
+4. Optionally, choose an **Asset Class** to depreciate only that class, and enter a **Description**, such as "October close".
+5. Choose **Calculate**.
+
+Elula opens the run as a **Draft**. The **Preview** tab lists each asset with its **Months**, **Previously Through**, **New Through**, and **Amount**. Nothing is posted yet.
+
+If an asset missed earlier months, the run catches them up. If every asset is already depreciated through the period, the run shows **Nothing to depreciate**.
+
+### Which assets are included
+
+A run includes **Active** assets that are in service by the end of the period. It leaves out **Draft**, **Fully Depreciated**, and **Disposed** assets, and assets with the method **None**.
+
+## Post the run
+
+1. Review the amounts on the **Preview** tab.
+2. Choose **Post**, then confirm with **Post**.
+
+Elula shows **Depreciation posted**. It posts the depreciation expense and accumulated depreciation to the general ledger, and moves each asset's **Depreciated Through** to this period. An asset that reaches its salvage value becomes **Fully Depreciated**.
+
+> [!NOTE]
+> If assets changed after you calculated the run, Elula shows **This run can't be changed as requested**. Cancel the run and calculate a new one.
+
+## Reverse a posted run
+
+To undo a posted run, open it and choose **Reverse**, then confirm with **Reverse**. Elula shows **Depreciation run reversed**. It offsets the general ledger postings and moves each asset back to where it was.
+
+You can only reverse the latest run for its assets. To reverse an earlier run, reverse the newer ones first.
+
+## Cancel a draft run
+
+If you don't want to post a draft run, choose **Cancel Run**, then confirm with **Cancel Run**. Elula shows **Depreciation run cancelled**. The run is kept for reference but never posts.
+
+### If the run won't calculate or post
+
+- A message that a class has no accounts: ask an administrator to [set the class's accounts](/docs/assets/set-up-asset-classes). One class without accounts stops the whole run.
+- "This run has nothing to depreciate.": every asset is already depreciated through this period. Cancel the run.
+
+**Related tasks**
+
+- [Add and capitalize an asset](/docs/assets/add-and-capitalize-an-asset)
+- [View asset reports](/docs/assets/view-asset-reports)
+- [Dispose of an asset](/docs/assets/dispose-of-an-asset)
