@@ -1,0 +1,78 @@
+---
+title: Batch statuses and lifecycle
+description: What each batch status means, which button moves a batch on, and what changes at each step.
+section: Production
+order: 309
+---
+
+Every batch moves through the same statuses in a fixed order, from **Planned** to **Closed**. Use this page to look up what a status means, how a batch gets there, and what Elula does at each step.
+
+## The batch lifecycle
+
+**Planned** → **Brewing** → **Brewed** → **Fermenting** → **Packaged** → **Closed**
+
+You can move a batch to **Cancelled** from any status before **Closed**.
+
+| Status | How the batch gets here | What it means |
+|---|---|---|
+| **Planned** | You create the batch with **New Batch**. | The brew is planned but hasn't started. |
+| **Brewing** | **Start Brew** | Brew day is underway. |
+| **Brewed** | **Complete Brew** | Brew day is done. If the batch has no **Brew Date**, Elula sets it to today. |
+| **Fermenting** | **Start Fermentation** | The beer is fermenting. |
+| **Packaged** | **Complete** | The batch is packaged and ready for distribution. If it has no **Packaged Date**, Elula sets it to today. |
+| **Closed** | **Close Batch** | The batch is finished and locked. This can't be undone. |
+| **Cancelled** | **Cancel Batch**, in the **⋯** menu | The batch was stopped. It's locked and can't be resumed. |
+
+{/* TODO(screenshot): Top of a Fermenting batch, showing the status badge, the Complete button, and the ⋯ menu open on Cancel Batch */}
+
+## How a batch moves to the next status
+
+- The buttons are at the top of the batch. Only the button for the next step appears, so you can't skip a status or go back to an earlier one.
+- Each button asks you to confirm. Then Elula shows **Batch updated** and the new status.
+- Each step adds an entry to the batch's **Timeline** tab, such as **Brew Started** or **Fermentation Started**, with the date and time. Elula records these entries itself. You can't add, change, or delete them.
+
+For the steps in order, see [Brew and ferment a batch](/docs/production/brew-and-ferment-a-batch) and [Complete and close a batch](/docs/production/complete-and-close-a-batch).
+
+## Cancelling a batch
+
+You can cancel a batch that's **Planned**, **Brewing**, **Brewed**, **Fermenting**, or **Packaged**. Choose **⋯** at the top of the batch, then **Cancel Batch**. Everything you recorded on the batch stays.
+
+## What's locked after a batch is closed or cancelled
+
+Until a batch is **Closed** or **Cancelled**, you can edit its details and add records on its tabs. After that:
+
+- **Edit** no longer appears, and you can't add records on any tab or add events to the **Timeline**.
+- You can't book a tank for the batch or move it into a tank. Bookings for a cancelled batch disappear from the **Planner** and no longer hold the tank.
+- A closed or cancelled batch can't be reopened.
+
+Closing or cancelling a batch doesn't take it out of its tank. To free the tank, see [How do I free up a tank?](/docs/production/plan-tank-bookings#how-do-i-free-up-a-tank)
+
+## Which batch list views show which statuses
+
+The **Batches** list has these built-in views:
+
+| View | Statuses it shows |
+|---|---|
+| **Active Batches** (opens by default) | Every status except **Planned** and **Closed** |
+| **In Progress** | **Brewing**, **Brewed**, and **Fermenting** |
+| **Fermenting** | **Fermenting** |
+| **All Batches** | Every status |
+
+A new batch is **Planned**, so it doesn't appear in **Active Batches** until you start brewing. Choose **All Batches** to see it.
+
+## Who can change a batch's status
+
+These are the default roles. Your organization's administrator may have changed them.
+
+| Role | What the role can do |
+|---|---|
+| Administrator, Manager, Head Brewer | Every step, including **Close Batch** and **Cancel Batch**. |
+| Sales Manager, Warehouse Manager, Viewer | See batches and their status, but not change it. |
+
+If your role can't do a step, its button doesn't appear.
+
+**Related tasks**
+
+- [Start a batch](/docs/production/start-a-batch)
+- [Brew and ferment a batch](/docs/production/brew-and-ferment-a-batch)
+- [Complete and close a batch](/docs/production/complete-and-close-a-batch)
