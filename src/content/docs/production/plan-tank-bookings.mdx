@@ -1,0 +1,126 @@
+---
+title: Plan tank bookings
+description: Book tanks for upcoming batches on the Planner, then move each batch in when the beer goes into the tank.
+section: Production
+order: 308
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can view the Planner, add, change, and delete bookings, and move batches in. The **Viewer** role can view the Planner but not change it.
+</Callout>
+
+The Planner shows your tanks against a calendar. Book a tank for a batch ahead of time, so you can spot clashes and see which tanks are free. When the beer goes into the tank, use **Move in** on the booking to record that the batch is in the tank.
+
+Booking a tank, then moving the batch in, is how a batch gets into a tank in Elula. You can do both here or on the batch's **Tank** tab. See [Book a tank and move the batch in](/docs/production/start-a-batch#book-a-tank-and-move-the-batch-in).
+
+## Open the Planner
+
+In the sidebar, choose **Production** › **Planner**. You can also search for "Planner" with ⌘K.
+
+## Read the chart
+
+Each row is one active tank, sorted by name. Under the name you see the tank's type and capacity, if they're set. Dates run from left to right.
+
+| What you see | What it means |
+|---|---|
+| Solid bar with a batch name | A planned booking. Hover over it to see the batch's status, recipe, dates, number of days, and notes. |
+| Green bar with a check mark | A booking whose batch has been moved in. |
+| Thin dashed line under the bars | When a batch was really in the tank. A batch that's still in the tank is drawn up to today. |
+| Bar with an amber outline and a warning icon | The booking overlaps a different batch's actual time in that tank. |
+| Highlighted date and vertical line | Today. |
+
+The legend under the chart shows the same styles.
+
+An overlap warning doesn't stop you saving a booking. It tells you the tank may not be free when you planned. A batch that's still in a tank counts as occupying it until it moves to another tank, so every later booking for another batch on that tank gets the warning.
+
+When one booking ends on the day the next one starts, the two bars sit on separate lines in the same row.
+
+{/* TODO(screenshot): Planner in Day view with a planned bar, a green moved-in bar, a dashed actual line, an amber-outlined bar, and the today line. Highlight the legend. */}
+
+## Change the dates and tanks shown
+
+- **View**: choose **Day** to see one column per day, about four weeks starting a week ago, with weekends shaded. Choose **Week** to see one column per week, Monday to Sunday, about three months.
+- **‹** and **›**: move back or forward one week in Day view, or four weeks in Week view. The dates shown appear next to the arrows.
+- **Today**: go back to the current dates.
+- **Facility**: show only the tanks in one facility. Clear it to see all facilities.
+
+The page link keeps your view, dates, and facility, so you can bookmark it or share it with a colleague.
+
+## Book a tank
+
+1. Find the tank's row and click an empty spot on the day the batch should go in. In Week view, click the part of the week where that day falls.
+2. In **New Tank Booking**, choose the **Batch**. Closed and cancelled batches aren't listed.
+3. Check the **Tank** and **Start Date**. They're filled in from where you clicked.
+4. Set the **End Date**: the last day the batch will be in the tank. It starts at 14 days after the start date, counting the start day.
+5. Optionally, add **Notes**, such as "primary fermentation".
+6. Choose **Create Booking**.
+
+Elula shows **Booking created**, and the new bar appears on the chart.
+
+Two bookings on the same tank can't overlap. The one exception is a turnover day: a booking can start on the same day another booking on that tank ends.
+
+{/* TODO(screenshot): New Tank Booking dialog with Batch, Tank, Start Date, End Date and Notes filled in */}
+
+### If the booking won't save
+
+The message appears at the top of the dialog or under the field.
+
+- **This tank is already booked for BATCH-000012 from Dec 1, 2026 to Dec 14, 2026.**: another booking already has the tank on those dates. Change your dates or tank, or change the other booking first. Your booking can start on the day the other one ends.
+- **End date must be on or after the start date**: set an **End Date** that's the same as the **Start Date** or later.
+- **Batch is required**, **Tank is required**, **Start date is required**, or **End date is required**: fill in the field.
+
+## Move a batch into its tank
+
+When the beer goes into the tank:
+
+1. Click the booking's bar.
+2. In **Edit Tank Booking**, choose **Move in**.
+3. Check the confirmation, such as "Move BATCH-000012 into FV-101?", and choose **Move in**.
+
+Elula shows **Batch moved in**. The batch is recorded as in the tank from now. If it was in another tank, Elula releases it from that one. The bar turns green, and the batch's **Tank** tab and the tank's **Assignments** tab show the move.
+
+After you move a batch in, the booking's dialog shows a **Moved in** badge. You can still change its dates and notes, but its **Batch** and **Tank** are locked.
+
+### If the batch won't move in
+
+The message appears at the top of the dialog.
+
+- **FV-101 already holds another batch. Release it first.**: another batch is still in that tank. Move that batch into its next tank first. See [How do I free up a tank?](#how-do-i-free-up-a-tank)
+- **This booking has already been moved in.**: someone else already moved the batch in, so there's nothing more to do.
+
+## Change or delete a booking
+
+1. Click the booking's bar.
+2. In **Edit Tank Booking**, change the **Batch**, **Tank**, dates, or **Notes**.
+3. Choose **Save Booking**.
+
+Elula shows **Booking updated**. The same rules apply as when you book a tank, so a change that makes the booking overlap another one won't save.
+
+To delete the booking, choose **Delete**, then choose **Delete** again to confirm. Elula shows **Booking deleted** and removes the bar. If the batch was already moved in, it stays in the tank.
+
+## Planner FAQ
+
+### Why isn't a tank on the Planner?
+
+The Planner shows only tanks marked **Active**. If you've chosen a **Facility**, it shows only that facility's tanks. To change a tank, see [Set up tanks and equipment](/docs/production/set-up-tanks-and-equipment).
+
+### Why can't I add or change bookings?
+
+Your role lets you view the Planner but not change it. Without permission to add bookings, clicking an empty spot does nothing. Without permission to change them, clicking a bar opens a read-only **Tank Booking** window with only a **Close** button, and there's no **Move in**. Ask your administrator if you need access.
+
+### Why can't I move a booking to another tank?
+
+If the batch has been moved in, the booking's tank is locked. Otherwise, the **Tank** list offers only the tanks shown on the Planner. If you've chosen a **Facility**, clear it first to see every tank.
+
+### How do I free up a tank?
+
+Move the batch that's in it into its next tank: book the next tank for that batch, then choose **Move in** on that booking. Elula doesn't have a separate way to take a batch out of a tank.
+
+### Why did a booking disappear?
+
+The batch was cancelled. Bookings for cancelled batches are hidden from the Planner and no longer block the tank.
+
+**Related tasks**
+
+- [Start a batch](/docs/production/start-a-batch)
+- [Set up tanks and equipment](/docs/production/set-up-tanks-and-equipment)

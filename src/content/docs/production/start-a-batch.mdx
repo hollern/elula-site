@@ -1,6 +1,6 @@
 ---
 title: Start a batch
-description: Plan a brew from a recipe version and assign it to a tank.
+description: Plan a brew from a recipe version, book its tank, and move it in.
 section: Production
 order: 303
 ---
@@ -43,15 +43,30 @@ A batch moves through these statuses in order. Each step has its own button on t
 | **Closed** | The batch is finished and locked. |
 | **Cancelled** | The batch was stopped and can't be resumed. |
 
-## Assign a tank to a batch
+## Book a tank and move the batch in
 
-1. Open the batch.
-2. Choose the **Tank** tab.
-3. Choose **Assign Tank**.
-4. Choose the **Tank**.
-5. Choose **Assign**.
+To put a batch in a tank, book the tank first, then move the batch in when the beer goes in. The batch's **Tank** tab shows its **Tank Bookings** and its **Tank Assignments**: where the batch has actually been.
 
-Elula shows **Tank assigned**, and the tank appears on the tab. To open the tank, choose its name.
+To book a tank:
+
+1. Open the batch and choose the **Tank** tab.
+2. Choose **Book tank**.
+3. In **New Tank Booking**, choose the **Tank**. The batch is already filled in.
+4. Set the **Start Date** and **End Date**: the first and last days in the tank. The dates start at today and 14 days later.
+5. Optionally, add **Notes**, and choose **Create Booking**.
+
+Elula shows **Booking created**, and the booking appears with the status **Planned**.
+
+When the beer goes into the tank:
+
+1. On the **Tank** tab, find the booking and choose **Move in**.
+2. Check the confirmation, such as "Move BATCH-000012 into FV-101?", and choose **Move in**.
+
+Elula shows **Batch moved in**. The booking's status changes to **Moved in**, and the tank appears under **Tank Assignments** from now. If the batch was in another tank, Elula releases it from that one.
+
+To change or delete a booking, choose the pencil button on its row. You can't book a tank or move a closed or cancelled batch in.
+
+By default, the **Administrator**, **Manager**, and **Head Brewer** roles can book tanks and move batches in. To see every tank's bookings on a calendar, and for the messages you may see, see [Plan tank bookings](/docs/production/plan-tank-bookings).
 
 ## Change a batch's details
 

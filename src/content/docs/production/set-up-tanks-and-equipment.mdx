@@ -9,19 +9,23 @@ order: 301
   By default, the **Administrator**, **Manager**, and **Head Brewer** roles can add and edit tanks and equipment.
 </Callout>
 
-Add your tanks before you brew, so you can assign a batch to the tank it's in. Add your other equipment, such as mills and pumps, to keep a list of what's in the brewhouse.
+Add your tanks before you brew, so you can book them for batches and record which tank each batch is in. Add your other equipment, such as mills and pumps, to keep a list of what's in the brewhouse.
 
 ## Add a tank
 
 1. In the sidebar, choose **Production** › **Tanks**.
 2. Choose **New Tank**.
 3. Enter the **Tank Name**, such as "FV-01".
-4. Optionally, enter the tank's **Capacity** and **Tank Type**, such as "Fermenter" or "Brite".
-5. Choose **Save Tank**.
+4. Optionally, enter the tank's **Capacity**.
+5. Optionally, choose the **Tank Type**: **Fermenter**, **Unitank**, **Brite**, **Conditioning**, **Serving**, or **Other**.
+6. Optionally, choose where the tank is in **Facility / Location**. Choose a facility, or a location inside one. Choosing a location also sets its facility.
+7. Choose **Save Tank**.
 
 Elula shows **Tank created** and opens the new tank. If you leave **Tank Name** empty, the form shows **Tank name is required**.
 
-To put a batch in a tank, assign the tank from the batch. See [Assign a tank to a batch](/docs/production/start-a-batch#assign-a-tank-to-a-batch).
+The **Tanks** list shows each tank's type in the **Tank Type** column.
+
+A tank's **Assignments** tab lists the batches that have been in it, with when each was assigned and released. You can't change it there. To put a batch in a tank, book the tank for the batch, then move the batch in. See [Book a tank and move the batch in](/docs/production/start-a-batch#book-a-tank-and-move-the-batch-in).
 
 ## Add equipment
 
@@ -43,7 +47,7 @@ Elula shows **Equipment created** and opens the new equipment.
 1. Open the tank or equipment from its list.
 2. Choose **Edit**.
 3. Update the details:
-   - For a tank, you can change its **Tank Name**, **Capacity**, and **Tank Type**.
+   - For a tank, you can change its **Tank Name**, **Capacity**, **Tank Type**, **Facility / Location**, and whether it's **Active**. Only active tanks appear on the **Planner** and can be booked.
    - For equipment, you can change its **Equipment Name**, **Equipment Type**, and **Serial Number**.
 4. Choose **Save**.
 
@@ -52,4 +56,5 @@ Elula shows **Tank saved** or **Equipment saved**.
 **Related tasks**
 
 - [Start a batch](/docs/production/start-a-batch)
+- [Plan tank bookings](/docs/production/plan-tank-bookings)
 - [Production overview](/docs/production)
