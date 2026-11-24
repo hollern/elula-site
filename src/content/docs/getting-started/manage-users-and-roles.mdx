@@ -23,7 +23,9 @@ You see **Role assigned successfully.** The role appears under **Assigned Roles*
 
 {/* TODO(screenshot): User page with Assigned Roles and the Assign Role dialog */}
 
-You can only assign a role whose permissions you have yourself. If you can't, you see **Failed to assign role. Please try again.** If every role is already assigned, the dialog says **All available roles are already assigned to this user.**
+The list shows only active roles. If every active role is already assigned, the dialog says **All active roles are already assigned to this user.** An assigned role that has been deactivated shows **Inactive** next to its name.
+
+You can only assign a role whose permissions you have yourself. If you can't, you see **You don't have permission to perform this action.** and a message that starts with "You cannot grant a role with permissions you do not have".
 
 > [!NOTE]
 > A role change can take a few minutes to reach the user. If they still don't see their new access, ask them to sign out and sign back in.
@@ -56,6 +58,26 @@ You see **Permissions saved.** The change applies to everyone with that role. Un
 You can only add a permission you have yourself. If you try to add one you don't have, you see **Failed to save permissions. Please try again.**
 
 {/* TODO(screenshot): Role page permissions table with Unsaved changes, Discard and Save Changes */}
+
+## Deactivate or activate a role
+
+Deactivate a role to switch off everything it allows without removing it from each user. Users keep the role, but get none of its permissions until you activate it again.
+
+1. In **Settings**, under **User management**, choose **Roles & Permissions**.
+2. Click the role's name.
+3. Open the ⋯ menu at the top of the page and choose **Deactivate**.
+
+You see **Role deactivated**, and the role shows **Inactive** next to its name. If you didn't mean to, choose **Undo** in that message. To switch the role back on, choose ⋯ › **Activate**. You see **Role activated**.
+
+The change can take up to about 5 minutes to reach everyone who has the role.
+
+While a role is inactive, you can't assign it to anyone.
+
+### If the role won't deactivate or activate
+
+- **The Administrator role can't be deactivated.**: the Administrator role is always active, so its page has no ⋯ menu.
+- **Deactivating this role would remove your own access to manage roles.**: this role is what lets you manage roles, so you can't switch it off yourself. Ask someone else who can manage roles.
+- A message that starts with **You cannot activate a role with permissions you do not have**: you can only activate a role whose permissions you have yourself, so ask someone who has them. Elula also shows **You don't have permission to perform this action.** This can also happen when you choose **Undo**, if deactivating the role took those permissions away from you.
 
 ## Roles that come with Elula
 
