@@ -1,15 +1,15 @@
 ---
 title: Plan tank bookings
-description: Book tanks for upcoming batches on the Planner, then move each batch in when the beer goes into the tank.
+description: Book tanks for upcoming batches on the Planner, move each batch in when the beer goes into the tank, and move it out when the tank is empty.
 section: Production
 order: 308
 ---
 
 <Callout variant="note" title="Who can do this">
-  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can view the Planner, add, change, and delete bookings, and move batches in. The **Viewer** role can view the Planner but not change it.
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can view the Planner, add, change, and delete bookings, and move batches in and out. The **Viewer** role can view the Planner but not change it.
 </Callout>
 
-The Planner shows your tanks against a calendar. Book a tank for a batch ahead of time, so you can spot clashes and see which tanks are free. When the beer goes into the tank, use **Move in** on the booking to record that the batch is in the tank.
+The Planner shows your tanks against a calendar. Book a tank for a batch ahead of time, so you can spot clashes and see which tanks are free. When the beer goes into the tank, use **Move in** on the booking to record that the batch is in the tank. When the tank is empty, use **Move out** to free it.
 
 Booking a tank, then moving the batch in, is how a batch gets into a tank in Elula. You can do both here or on the batch's **Tank** tab. See [Book a tank and move the batch in](/docs/production/start-a-batch#book-a-tank-and-move-the-batch-in).
 
@@ -24,14 +24,14 @@ Each row is one active tank, sorted by name. Under the name you see a coloured b
 | What you see | What it means |
 |---|---|
 | Solid bar with a batch name | A planned booking. Hover over it to see the batch's status, recipe, dates, number of days, and notes. |
-| Green bar with a check mark | A booking whose batch has been moved in. |
+| Green bar with a check mark | A booking whose batch has been moved in. It stays green after the batch is moved out. |
 | Thin dashed line under the bars | When a batch was really in the tank. A batch that's still in the tank is drawn up to today. |
 | Bar with an amber outline and a warning icon | The booking overlaps a different batch's actual time in that tank. |
 | Highlighted date and vertical line | Today. |
 
 The legend under the chart shows the same styles.
 
-An overlap warning doesn't stop you saving a booking. It tells you the tank may not be free when you planned. A batch that's still in a tank counts as occupying it until it moves to another tank, so every later booking for another batch on that tank gets the warning.
+An overlap warning doesn't stop you saving a booking. It tells you the tank may not be free when you planned. A batch that's still in a tank counts as occupying it until it's moved out, so every later booking for another batch on that tank gets the warning. To clear it, [move the batch out](#move-a-batch-out-of-its-tank) when the tank is empty.
 
 When one booking ends on the day the next one starts, the two bars sit on separate lines in the same row.
 
@@ -78,7 +78,7 @@ When the beer goes into the tank:
 2. In **Edit Tank Booking**, choose **Move in**.
 3. Check the confirmation, such as "Move BATCH-000012 into FV-101?", and choose **Move in**.
 
-Elula shows **Batch moved in**. The batch is recorded as in the tank from now. If it was in another tank, Elula releases it from that one. The bar turns green, and the batch's **Tank** tab and the tank's **Assignments** tab show the move.
+Elula shows **Batch moved in**. The batch is recorded as in the tank from now. If it was in another tank, Elula moves it out of that one with the reason **Transferred**. The bar turns green, and the batch's **Tank** tab and the tank's **Assignments** tab show the move.
 
 After you move a batch in, the booking's dialog shows a **Moved in** badge. You can still change its dates and notes, but its **Batch** and **Tank** are locked.
 
@@ -86,8 +86,49 @@ After you move a batch in, the booking's dialog shows a **Moved in** badge. You 
 
 The message appears at the top of the dialog.
 
-- **FV-101 already holds another batch. Release it first.**: another batch is still in that tank. Move that batch into its next tank first. See [How do I free up a tank?](#how-do-i-free-up-a-tank)
+- **FV-101 already holds batch BATCH-000011. Move it out first.**: the batch named in the message is still recorded in that tank. If the tank is empty, [move that batch out](#move-a-batch-out-of-its-tank), then try again.
 - **This booking has already been moved in.**: someone else already moved the batch in, so there's nothing more to do.
+
+## Move a batch out of its tank
+
+When a tank is empty, move the batch out so the tank shows as free. You can do this from the Planner or from the batch.
+
+1. Open the **Move out** form in one of these ways:
+   - On the Planner, click the booking's bar, then choose **Move out** in **Edit Tank Booking**.
+   - On the batch's **Tank** tab, find the tank under **Tank Assignments**. The batch's current tank is listed first. Choose **Move out** on its row.
+2. In **Move out of FV-101**, check **Emptied at**: the date and time the tank was emptied. It starts at now. It can't be in the future or before the batch moved in.
+3. Optionally, choose a **Reason**: **Packaged**, **Dumped**, **Served Out**, or **Other**.
+4. Choose **Move out**.
+
+{/* TODO(screenshot): Move out of FV-101 dialog with Emptied at date and time and the Reason list open */}
+
+Elula shows a message such as **BATCH-000012 moved out of FV-101**, and then:
+
+- The tank is free straight away. You can book it or move another batch in. Elula doesn't check the tank's volume or wait for cleaning.
+- The batch no longer has a **Current Tank**.
+- The booking now ends on the day the tank was emptied, so the Planner shows the tank free from then. A new booking can start that same day. Elula uses the date in UTC, so a tank emptied late in the evening in the Americas can show as emptied the next day. If the tank was emptied after the booking's **End Date**, the booking keeps its dates.
+- The booking shows a **Moved out** badge, and the tank's history shows when the batch was moved out and why.
+
+**Move out** appears only on a booking whose batch is still in that tank. You don't need to move a batch out before moving it into its next tank, or before you close or cancel it: Elula does that for you.
+
+### Reasons in tank history
+
+The batch's **Tank** tab and the tank's **Assignments** tab show a **Reason** for each time a batch left the tank:
+
+| Reason | What it means |
+|---|---|
+| **Packaged**, **Dumped**, **Served Out**, **Other** | Someone chose **Move out** and picked this reason. |
+| **Transferred** | The batch was moved into another tank. |
+| **Batch Closed**, **Batch Cancelled** | The batch was closed or cancelled while it was in the tank. |
+| — | No reason was given, or the batch left the tank before Elula recorded reasons. |
+
+### If the batch won't move out
+
+The message appears under **Emptied at** or at the top of the dialog.
+
+- **Emptied at can't be in the future**: choose a time that has already passed.
+- An error that starts with **Emptied at can't be before the batch moved in**: the message shows when the batch moved in. Choose that time or later.
+- **This batch has already been moved out of the tank.**: someone else moved it out first, or the batch was closed or cancelled. Elula updates the lists behind the dialog, so there's nothing more to do. Choose **Cancel** to close it.
 
 ## Change or delete a booking
 
@@ -107,7 +148,7 @@ The Planner shows only tanks marked **Active**. If you've chosen a **Facility** 
 
 ### Why can't I add or change bookings?
 
-Your role lets you view the Planner but not change it. Without permission to add bookings, clicking an empty spot does nothing. Without permission to change them, clicking a bar opens a read-only **Tank Booking** window with only a **Close** button, and there's no **Move in**. Ask your administrator if you need access.
+Your role lets you view the Planner but not change it. Without permission to add bookings, clicking an empty spot does nothing. Without permission to change them, clicking a bar opens a read-only **Tank Booking** window with only a **Close** button, and there's no **Move in** or **Move out**. Ask your administrator if you need access.
 
 ### Why can't I move a booking to another tank?
 
@@ -115,7 +156,13 @@ If the batch has been moved in, the booking's tank is locked. Otherwise, the **T
 
 ### How do I free up a tank?
 
-Move the batch that's in it into its next tank: book the next tank for that batch, then choose **Move in** on that booking. Elula doesn't have a separate way to take a batch out of a tank.
+Choose **Move out** on the booking or on the batch's **Tank** tab. See [Move a batch out of its tank](#move-a-batch-out-of-its-tank). Elula also frees the tank when you move the batch into another tank, or when you close or cancel the batch.
+
+If a closed or cancelled batch still shows a **Current Tank**, for example one closed before Elula freed tanks automatically, you can still choose **Move out** on its **Tank** tab.
+
+### Why is a closed batch still booked on the Planner?
+
+Closing a batch frees the tank it's in, and that booking ends on the day the batch was closed. Bookings for tanks the batch hadn't been moved into yet stay on the Planner and still hold those tanks. Delete them if you no longer need them.
 
 ### Why did a booking disappear?
 

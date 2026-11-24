@@ -19,9 +19,9 @@ You can move a batch to **Cancelled** from any status before **Closed**.
 | **Brewing** | **Start Brew** | Brew day is underway. |
 | **Brewed** | **Complete Brew** | Brew day is done. If the batch has no **Brew Date**, Elula sets it to today. |
 | **Fermenting** | **Start Fermentation** | The beer is fermenting. |
-| **Packaged** | **Complete** | The batch is packaged and ready for distribution. If it has no **Packaged Date**, Elula sets it to today. |
-| **Closed** | **Close Batch** | The batch is finished and locked. This can't be undone. |
-| **Cancelled** | **Cancel Batch**, in the **⋯** menu | The batch was stopped. It's locked and can't be resumed. |
+| **Packaged** | **Complete** | The batch is packaged and ready for distribution. If it has no **Packaged Date**, Elula sets it to today. The batch stays in its tank until you move it out. |
+| **Closed** | **Close Batch** | The batch is finished and locked. This can't be undone. Elula frees its tank. |
+| **Cancelled** | **Cancel Batch**, in the **⋯** menu | The batch was stopped. It's locked and can't be resumed. Elula frees its tank. |
 
 {/* TODO(screenshot): Top of a Fermenting batch, showing the status badge, the Complete button, and the ⋯ menu open on Cancel Batch */}
 
@@ -45,7 +45,11 @@ Until a batch is **Closed** or **Cancelled**, you can edit its details and add r
 - You can't book a tank for the batch or move it into a tank. Bookings for a cancelled batch disappear from the **Planner** and no longer hold the tank.
 - A closed or cancelled batch can't be reopened.
 
-Closing or cancelling a batch doesn't take it out of its tank. To free the tank, see [How do I free up a tank?](/docs/production/plan-tank-bookings#how-do-i-free-up-a-tank)
+## What happens to the batch's tank
+
+- **Complete** doesn't free the tank, because packaging a batch can take several runs. If the batch is still in a tank, Elula asks whether the tank is empty now, so you can move the batch out straight away or later. See [Complete a batch](/docs/production/complete-and-close-a-batch#complete-a-batch).
+- **Close Batch** and **Cancel Batch** free the batch's tank. Their confirmation names the tank. The tank's history shows the reason **Batch Closed** or **Batch Cancelled**, and the batch's booking for that tank ends on that day.
+- At any status, you can free the tank yourself with **Move out**. See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
 
 ## Which batch list views show which statuses
 

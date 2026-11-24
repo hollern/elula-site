@@ -6,7 +6,7 @@ order: 306
 ---
 
 <Callout variant="note" title="Who can do this">
-  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can complete, close, and cancel batches.
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can complete, close, and cancel batches, and move batches out of tanks.
 </Callout>
 
 When fermentation is done, complete the batch. When you've finished recording everything about it, close it to lock it. For what each status means and what gets locked, see [Batch statuses and lifecycle](/docs/production/batch-statuses-and-lifecycle).
@@ -18,6 +18,15 @@ When fermentation is done, complete the batch. When you've finished recording ev
 
 Elula shows **Batch updated**, and the batch moves to **Packaged**. If the batch has no **Packaged Date** yet, Elula sets it to today.
 
+Completing a batch doesn't free its tank, because packaging can take several runs. If the batch is still in a tank, Elula asks, for example, **Is FV-101 empty now?**
+
+- If the tank is empty, choose **Move out**. The **Move out** form opens with the **Reason** set to **Packaged**. Check **Emptied at** and choose **Move out**.
+- If you're still packaging from the tank, choose **Not yet**. When it's empty, choose **Move out** on the batch's **Tank** tab.
+
+See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank) for what happens next.
+
+{/* TODO(screenshot): "Is FV-101 empty now?" prompt after Complete, with Not yet and Move out */}
+
 You can still add records and edit the batch while it's **Packaged**.
 
 ## Close a batch
@@ -28,7 +37,7 @@ You can still add records and edit the batch while it's **Packaged**.
 1. Open the batch. It must be **Packaged**.
 2. Choose **Close Batch**, then confirm with **Close Batch**.
 
-Elula shows **Batch updated**, and the batch moves to **Closed**.
+Elula shows **Batch updated**, and the batch moves to **Closed**. If the batch was in a tank, the confirmation says, for example, "FV-101 will be released, so the batch is no longer in a tank." Elula frees the tank, and its history shows the reason **Batch Closed**.
 
 ## Cancel a batch
 
@@ -38,10 +47,11 @@ Cancel a batch you won't finish. A cancelled batch can't be resumed, but everyth
 2. Choose the **⋯** button at the top of the batch, then choose **Cancel Batch**.
 3. Confirm with **Cancel Batch**.
 
-Elula shows **Batch updated**, and the batch moves to **Cancelled**. Like a closed batch, a cancelled batch is locked.
+Elula shows **Batch updated**, and the batch moves to **Cancelled**. Like a closed batch, a cancelled batch is locked. If it was in a tank, the confirmation names the tank, and Elula frees it with the reason **Batch Cancelled**.
 
 **Related tasks**
 
+- [Plan tank bookings](/docs/production/plan-tank-bookings)
 - [Record quality checks and losses](/docs/production/record-quality-checks-and-losses)
 - [Start a batch](/docs/production/start-a-batch)
 - [Production overview](/docs/production)
