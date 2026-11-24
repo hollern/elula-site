@@ -1,6 +1,6 @@
 ---
 title: Create a recipe
-description: Add a beer you brew, keep numbered versions of it, and set its target numbers.
+description: Add a beer you brew, then list its ingredients, steps, and target numbers.
 section: Production
 order: 302
 ---
@@ -15,58 +15,78 @@ A recipe describes a beer you brew. Each recipe has numbered versions, and every
 
 1. In the sidebar, choose **Production** › **Recipes**.
 2. Choose **New Recipe**.
-3. Enter the **Recipe Name**, such as "West Coast IPA".
-4. Optionally, enter the **Style**, a **Description**, and the **Default Batch Size**.
-5. Choose **Save Recipe**.
+3. Enter the **Recipe Name**, such as "Hop Harvest".
+4. Optionally, choose the **Style** and enter a **Description**.
+5. Optionally, enter the **Default Batch Size** and choose its **Batch Size Unit**.
+6. Choose **Save Recipe**.
 
-Elula shows **Recipe created** and opens the new recipe. It also creates **Version 1** of the recipe for you.
+Elula shows **Recipe created** and opens the new recipe. It also creates **Version 1** of the recipe for you, already published so you can brew it.
 
 If you leave **Recipe Name** empty, the form shows **Recipe name is required**.
 
-{/* TODO(screenshot): Recipe page with the Version dropdown and Yield Profile tab */}
+| Field | What it's for |
+|---|---|
+| **Style** | Picked from your organization's style list. Choose a family, such as **IPA**, or a style under it, such as **West Coast IPA**. The field then shows "IPA › West Coast IPA". To add or change styles, see [Manage recipe styles](/docs/production/manage-recipe-styles). |
+| **Batch Size Unit** | The volume unit of the batch size. It starts as **bbl** if your organization has that unit. The batch size then shows with its unit, such as "20 bbl". |
+
+## Add ingredients
+
+Ingredients belong to a version, so choose the version first in the **Version** picker at the top of the recipe. See [Work with recipe versions](/docs/production/work-with-recipe-versions).
+
+1. On the **Ingredients** tab, choose **Add Ingredient**.
+2. Search for the **Item** by name or SKU, and choose it. If the item has a default unit, Elula fills in the **Unit of Measure**. You can change it.
+3. Enter the **Quantity**.
+4. Choose the **Addition Stage**: **Mash**, **Boil**, **Whirlpool**, **Fermentation**, **Dry Hop**, **Transfer**, **Conditioning**, **Packaging**, or **Other**.
+5. For **Boil** and **Whirlpool**, optionally enter the **Addition Time (min)**. The field only appears for those two stages.
+6. Choose **Add**.
+
+Elula shows **Ingredient added** and adds the row to the table. Choose an item's name in the table to open the item.
+
+To change an ingredient, open its row's ⋯ menu and choose **Edit**, then **Save**. To take it out, choose **Remove** and confirm. You can do both on any version, including a published one.
+
+{/* TODO(screenshot): Recipe page with the Version picker open and the Ingredients tab */}
+
+## Add steps
+
+1. On the **Steps** tab, choose **Add Step**.
+2. Enter the **Step Name**, such as "Mash In". Optionally, enter the **Step #**, **Instructions**, and **Duration (min)**.
+3. Choose **Add**.
+
+Elula shows **Step added**. Steps have the same **Edit** and **Remove** options in each row's ⋯ menu.
 
 ## Set target numbers for a version
 
 The **Yield Profile** tab holds the numbers you aim for when you brew the selected version.
 
-1. Open the recipe, and choose the version in the **Version** dropdown.
-2. Choose the **Yield Profile** tab.
-3. If the version doesn't have a yield profile yet, choose **Create Yield Profile**.
-4. Choose **Edit**.
-5. Enter the targets you use: **Target OG**, **Target FG**, **Target ABV**, **Target IBU**, **Brewhouse Efficiency**, and **Total Loss %**.
-6. Choose **Save**.
+1. Choose the version in the **Version** picker, then the **Yield Profile** tab.
+2. If the version doesn't have a yield profile yet, choose **Create Yield Profile**.
+3. Choose **Edit**.
+4. Enter the targets you use: **Target OG**, **Target FG**, **Target ABV**, **Target IBU**, **Brewhouse Efficiency**, and **Total Loss %**.
+5. Choose **Save**.
 
 Elula shows **Yield profile saved**. Each version has its own yield profile.
 
-## Add a new version
-
-When you change a recipe, add a new version so earlier batches keep pointing at the version they were brewed from.
-
-1. Open the recipe.
-2. Choose **Actions** › **New Version**.
-
-Elula shows **New version created** and switches to the new version.
-
-> [!NOTE]
-> A new version starts empty. It doesn't copy the previous version's yield profile. Set it up again on the new version.
-
-To stop using a version, choose it in the **Version** dropdown, then choose **Actions** › **Archive Version**. Archived versions show "(archived)" in the dropdown. You can't restore an archived version.
-
-## Copy a recipe
-
-To start a new recipe from an existing one, open it and choose **Actions** › **Clone Recipe**. Elula creates a recipe named "\<name\> (Copy)" with the same **Style**, **Description**, and **Default Batch Size**, and opens it. The copy starts with an empty **Version 1**.
+To plan tank time, also set the version's **Brew Days** and **Fermentation Days**. See [Work with recipe versions](/docs/production/work-with-recipe-versions#change-a-versions-details).
 
 ## Change a recipe's details
 
 1. Open the recipe.
 2. Choose **Edit**.
-3. Update the **Recipe Name**, **Style**, **Description**, or **Default Batch Size**.
+3. Update the **Recipe Name**, **Style**, **Description**, **Default Batch Size**, or **Batch Size Unit**.
 4. Choose **Save**.
 
 Elula shows **Recipe saved**.
 
+**Compare Versions** and **Export PDF** in the **Actions** menu show **Coming soon** and can't be used yet.
+
+## Find recipes by style
+
+On the **Recipes** list, use **Filter** to filter on **Style**, then choose **Apply**. The styles show as a tree. Ticking a family, such as **IPA**, includes every style under it, so you see all your IPA recipes. Those styles show as ticked and "Included with IPA".
+
+A filter on a family, including one in a saved view, also covers styles added under that family later.
+
 **Related tasks**
 
+- [Work with recipe versions](/docs/production/work-with-recipe-versions)
 - [Start a batch](/docs/production/start-a-batch)
-- [Set up package configurations](/docs/production/set-up-package-configurations)
-- [Production overview](/docs/production)
+- [Manage recipe styles](/docs/production/manage-recipe-styles)

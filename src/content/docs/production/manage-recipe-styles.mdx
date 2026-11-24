@@ -1,0 +1,65 @@
+---
+title: Manage recipe styles
+description: Keep the list of beer styles your recipes pick from, such as IPA › West Coast IPA.
+section: Production
+order: 310
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can add, change, and archive recipe styles. The **Viewer**, **Sales Manager**, and **Warehouse Manager** roles can view them.
+</Callout>
+
+A recipe's **Style** is picked from your organization's style list. Styles are grouped into families, such as **IPA** or **Stout**, with styles under them, such as **West Coast IPA**. Your organization starts with a list of common styles. Any style your recipes already used that wasn't on that list was added as its own family.
+
+## Open the style list
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Production**, choose **Recipe Styles**.
+
+The list opens as a tree. To switch between a tree and a flat table, use the **Table** and **Tree** buttons in the toolbar.
+
+## Add a style
+
+1. On **Recipe Styles**, choose **New Style**.
+2. Enter the **Style Name**, such as "Hazy IPA".
+3. To put it under a family, choose the **Parent Style**. Leave it empty to add a new family.
+4. Optionally, enter a **Description**.
+5. Choose **Save Style**.
+
+Elula shows **Recipe style created** and opens the new style. It's available in the **Style** picker on recipes right away.
+
+To add a style under one you already have, hover over the parent in the tree and choose **+ Sub-style**. You can also open the parent, choose the **Sub-styles** tab, and choose **Add Sub-style**.
+
+If you leave **Style Name** empty, the form shows **Style name is required**.
+
+## Rename or move a style
+
+1. Open the style from **Recipe Styles**.
+2. Choose **Edit**.
+3. Change the **Style Name**, or choose a different **Parent Style** to move it under another family. Clear **Parent Style** to make it a family of its own.
+4. Choose **Save**.
+
+Elula shows **Recipe style saved**. Recipes that use the style show the new name.
+
+You can't move a style under itself or under one of its own sub-styles.
+
+## Archive or restore a style
+
+Archive a style you no longer want people to pick. Archived styles don't appear in the **Style** picker, but recipes that already use one keep it.
+
+1. Open the style from **Recipe Styles**.
+2. Open the ⋯ menu at the top of the page and choose **Archive**.
+
+The style's status changes to **Inactive**. To bring it back, choose **Restore** from the same menu.
+
+### If a style won't delete
+
+You can only delete a style that no recipe uses and that has no sub-styles. Otherwise, archive it.
+
+- **This style has sub-styles. Move or delete them first, or archive it instead.**: move its sub-styles under another family, or archive the style.
+- **Recipes use this style. Archive it instead.**: archive the style, or change the **Style** on those recipes first.
+
+**Related tasks**
+
+- [Create a recipe](/docs/production/create-a-recipe)
+- [Production overview](/docs/production)

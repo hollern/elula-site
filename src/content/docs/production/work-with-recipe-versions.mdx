@@ -1,0 +1,78 @@
+---
+title: Work with recipe versions
+description: Draft a change to a recipe, publish it for brewing, retire old versions, and copy a recipe.
+section: Production
+order: 302.5
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Head Brewer** roles can add, publish, and archive versions and clone recipes.
+</Callout>
+
+Every batch is brewed from one version of a recipe. When you change a recipe, make a new version so earlier batches keep pointing at the version they were brewed from. A version is one of three things:
+
+| State | What it means |
+|---|---|
+| **Draft** | A version you're still working on. It can't be brewed yet. |
+| Published | A version you can brew. It has no badge. |
+| **Archived** | A retired version. It can't be used for new batches, but batches already brewed from it keep it. |
+
+**New Batch** only lists published versions.
+
+## Find a version
+
+The **Version** picker at the top of the recipe lists versions newest first. Each shows its number and name, such as "v3 · Summer tweak" (or "Version 3" if it has no name). Underneath is the date it was published, or "Not published yet" for a draft. Type a number or a name to find a version.
+
+The ingredients, steps, and yield profile tabs show the version you pick.
+
+## Draft a new version
+
+1. Open the recipe, and choose the version you want to start from in the **Version** picker.
+2. Choose **Actions** › **New Version**.
+3. Optionally, enter a **Version Name**, such as "Summer tweak".
+4. Choose **Create Version**.
+
+Elula shows **Draft version created** and switches to the draft. It's a copy of the version you were viewing: ingredients, steps, yield profile, **Brew Days**, and **Fermentation Days**. Change what's different, then publish it.
+
+## Publish a version
+
+1. Choose the draft in the **Version** picker.
+2. Choose **Actions** › **Publish Version**. This only appears for a draft.
+3. Choose **Publish** to confirm.
+
+Elula shows **Version published**. The version gets today's date as its published date and can be picked for new batches. Publishing doesn't archive earlier versions, so archive any you no longer want brewed.
+
+## Archive a version
+
+1. Choose the published version in the **Version** picker.
+2. Choose **Actions** › **Archive Version**.
+3. Choose **Archive** to confirm.
+
+Elula shows **Version archived**. The version can no longer be used for new batches. You can't archive a draft, and you can't restore an archived version.
+
+## Change a version's details
+
+1. Choose the version in the **Version** picker.
+2. Choose **Edit**.
+3. Update the details in **Recipe Details**:
+   - **Version Name**: any version.
+   - **Brew Days** and **Fermentation Days**: whole days, 0 or more, on any version. **Fermentation Days** sets how long a tank booking for the batch lasts by default, and when the dashboard counts it as fermenting longer than expected.
+   - **Version Notes**: drafts only. Notes can't be changed after publishing.
+4. Choose **Save**.
+
+If a day count isn't a whole number of 0 or more, Elula shows **Brew and fermentation days must be whole numbers, 0 or more.**
+
+## Copy a recipe
+
+1. Open the recipe you want to copy.
+2. Choose **Actions** › **Clone Recipe**.
+3. Enter the **Recipe Name** for the copy. It starts as "\<name\> (Copy)".
+4. Choose **Clone**.
+
+Elula shows **Recipe cloned** and opens the copy. It has the same **Style**, **Description**, **Default Batch Size**, and unit, and one published **Version 1**. Version 1 is copied from the original's latest published version, whichever version you were viewing. If the original has no published version, it's copied from the latest archived version, or else the latest draft. The copy includes ingredients, steps, yield profile, notes, and day counts, but not the version name.
+
+**Related tasks**
+
+- [Create a recipe](/docs/production/create-a-recipe)
+- [Start a batch](/docs/production/start-a-batch)
+- [Plan tank bookings](/docs/production/plan-tank-bookings)
