@@ -9,7 +9,7 @@ order: 1006
   By default, the **Administrator**, **Manager**, and **Accountant** roles can manage report templates.
 </Callout>
 
-A template sets a report's lines, how often it's due, and its inventory roll-forward check. The two TTB templates are system templates. You can turn them on or off, but to change anything else, clone them.
+A template sets a report's lines, how often it's due, and its inventory roll-forward check. The two TTB templates are system templates. You can deactivate them, but to change anything else, clone them.
 
 ## Clone a template
 
@@ -31,9 +31,13 @@ The copy opens, ready to edit. Reports you've already prepared keep using the or
 > [!WARNING]
 > Editing a template changes every draft report from it the next time it's recalculated. Changing a line's **Code** also drops any override on that line. Finish and file your open reports before you change their template.
 
-## Turn a template on or off
+## Deactivate or activate a template
 
-To hide a template from **New Report**, open it, choose **Edit**, and set its **Status** to **Inactive**. To get the TTB templates back if they're missing, choose ⋯ › **Seed default templates** on the **Templates** tab.
+To hide a template from **New Report**, open it and choose ⋯ › **Deactivate**. Elula shows **Report template deactivated**. If you didn't mean to, choose **Undo** in that message. Reports you've already prepared keep the template. To use it again, choose ⋯ › **Activate**. This works on the TTB system templates too.
+
+You can't delete a template that reports were prepared from. If you try, Elula shows **Template can't be deleted** and offers to deactivate it instead: choose **Deactivate**.
+
+To get the TTB templates back if they're missing, choose ⋯ › **Seed default templates** on the **Templates** tab.
 
 **Related tasks**
 
