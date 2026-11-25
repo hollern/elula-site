@@ -1,0 +1,126 @@
+---
+title: Manage dropdown lists
+description: Change the choices people pick from in the recall trigger, separation type and confidential record type fields.
+section: Getting started
+order: 8
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can change dropdown lists. Everyone else can open them and see the values, but not change them.
+</Callout>
+
+Some fields in Elula offer a set list of choices, shown as coloured chips. A dropdown list is the set of choices for one of those fields. You can add choices, rename them, change their colours and order, and retire the ones your organization no longer uses.
+
+## Which dropdown lists you can change
+
+| List | Where people choose from it |
+|---|---|
+| **Recall Trigger** | The **Trigger** of a recall |
+| **Separation Type** | The **Type** when you separate a worker |
+| **Confidential Document Type** | The **Record Type** of a worker's confidential record |
+
+The choices in other fields are set by Elula and can't be changed.
+
+## Open a dropdown list
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Organization settings**, choose **Dropdown Lists**.
+3. Click the list you want to change.
+
+The list shows each value as a chip, in the order people see it in the dropdown. Next to each value you can see how many records use it (for example, **3 records** or **Not used**). Deactivated values show **Inactive**.
+
+{/* TODO(screenshot): Recall Trigger list with value rows, showing a chip, the record count, the colour button, the ··· menu, the delete button and the lock icon on Mock Recall */}
+
+Each change saves as soon as you make it. There's no **Save** button for the whole list. Other people who already have Elula open see your changes after they reload the page.
+
+## Add a value
+
+1. Choose **Add Value**.
+2. Enter the **Label**, the way people should see it in the dropdown.
+3. Optionally, choose a **Colour**. If you leave it on **Auto**, Elula picks one for you. **Preview** shows how the chip will look.
+4. Choose **Add Value**.
+
+The new value goes at the end of the list. You see a message that starts with "Added".
+
+Two active values in the same list can't have the same label, even with different capitals. If you try, you see a message that starts with "An active value is already labelled". Choose a different label.
+
+## Rename a value
+
+1. Open the value's **···** menu and choose **Rename**.
+2. Type the new label and choose **Save**, or press Enter. To keep the old label, choose **Cancel** or press Escape.
+
+You see **Value renamed**. The new label shows everywhere the value is used, including on existing records, and the chip keeps its colour. As when adding a value, two active values can't share a label.
+
+## Change a value's colour
+
+1. On the value's row, choose the colour button. It shows the current colour, or **Auto**.
+2. Choose a colour:
+   - **Palette**: each row is one colour, from **Lighter** on the left through **Base** in the middle to **Darker** on the right.
+   - **Wheel**: drag around the ring to choose a colour, then adjust **Lightness** and **Saturation**.
+   - **Auto**: Elula picks the colour. An Auto colour stays the same when you rename the value.
+   - To use an exact colour, type its hex code, such as #5B8DEF, and press Enter.
+
+The colour saves on its own, and the chip updates straight away.
+
+Elula keeps colours in a range that stays readable on a chip. If you type a hex code outside that range, Elula uses the closest colour that fits and shows a message that starts with "Adjusted to".
+
+## Change the order of values
+
+The order of the list is the order people see in the dropdown.
+
+- Drag a value by the handle at the left of its row, or
+- Open the value's **···** menu and choose **Move up** or **Move down**.
+
+The new order saves straight away.
+
+## Deactivate or reactivate a value
+
+Deactivate a value when you no longer want people to choose it. It disappears from the dropdown, but records that already use it keep showing it. If someone edits one of those records, the value stays selected.
+
+1. Open the value's **···** menu and choose **Deactivate**.
+
+You see **Value deactivated**, with an **Undo** button. The value shows **Inactive**.
+
+To make it available again, open its **···** menu and choose **Activate**. You see **Value activated**.
+
+If another active value now has the same label, Elula won't reactivate it and shows a message that starts with "An active value is already labelled". Rename one of the two values, then try again.
+
+## Delete a value
+
+You can delete a value only if no record uses it, for example a value added by mistake. If records use it, deactivate it instead.
+
+1. On the value's row, choose the delete button (the bin icon).
+2. In **Delete value?**, choose **Delete**.
+
+You see a message that starts with "Deleted". The value is removed from the list.
+
+### Why the delete button is greyed out
+
+Hover over the button to see why:
+
+- **Used on 3 records. Deactivate it instead.** (with the actual number): records use this value, so you can only deactivate it.
+- **Required by Elula, so it can't be deactivated or deleted.**: the value is locked. See [Locked values](#locked-values).
+
+If someone uses the value after you open the list, Elula won't delete it and tells you how many records use it. The record count on the row updates.
+
+## Locked values
+
+A few values are ones Elula relies on. They show a lock icon next to the chip. Today the only one is **Mock Recall** in **Recall Trigger**: Elula treats a recall with this trigger as a practice run.
+
+You can rename, recolour and reorder a locked value, but you can't deactivate or delete it. Its **···** menu has no **Deactivate**, and its delete button is greyed out.
+
+## Dropdown lists FAQ
+
+### Why can't I change a dropdown list?
+
+Only administrators can change dropdown lists by default. Other people see **You can view this list. Ask an administrator to change its values.** at the top of the list.
+
+### What does "This option is no longer available" mean?
+
+Someone deactivated or deleted the value while the form was open. The field shows **This option is no longer available. Choose another from the list.** Choose another value and save again.
+
+**Related tasks**
+
+- [Run a recall](/docs/compliance/run-a-recall)
+- [Manage a worker's employment](/docs/people/manage-a-workers-employment#separate-a-worker)
+- [Track certifications and documents](/docs/people/track-certifications-and-documents#add-a-confidential-record)
