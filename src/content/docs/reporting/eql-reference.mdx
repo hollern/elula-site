@@ -1,0 +1,250 @@
+---
+title: EQL reference
+description: How to write EQL queries, with every clause, operator, function, and date literal Elula accepts.
+section: Reporting
+order: 1106
+---
+
+EQL is the query language you write in the [Query Console](/docs/reporting/run-a-query-in-the-query-console) and in [query reports](/docs/reporting/save-a-query-as-a-report). It reads like SQL, with shortcuts for dates such as `LAST_MONTH` and for related records. EQL only reads your records. It can't change them.
+
+This page lists what EQL accepts. If you know SQL, start with [What EQL doesn't support](#what-eql-doesnt-support).
+
+## How a query is put together
+
+Clauses go in this order. Only `SELECT` and `FROM` are required.
+
+```sql
+SELECT transaction_name, customer_id.name, total_amount  -- what to show
+FROM sales_order                                          -- which records
+WHERE status = 'approved'                                 -- which rows
+ORDER BY total_amount DESC                                -- in what order
+LIMIT 20                                                  -- how many
+```
+
+The full order is `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET`. Keywords can be in capitals or lower case.
+
+## Choose records and fields
+
+- After `FROM`, name a record type, such as `sales_order`, `sales_order_line_item`, `invoice`, `customer`, `purchase_order`, `vendor`, or `item`. The suggestions list every record type you can view.
+- After `SELECT`, list fields separated by commas. A document's number, such as a sales order's, is `transaction_name`. The suggestions show each field's label, so you can search for "Order Date" and get `order_date`.
+- `SELECT *` shows every field of the record type. You can't combine it with `GROUP BY` or totals.
+- `SELECT DISTINCT` drops repeated rows.
+- To rename a column in the results, add `AS` and a name: `total_amount AS total`.
+- Write text values in single quotes: `'approved'`. Names are read in lower case unless you put them in double quotes.
+
+## Show fields of a related record
+
+Fields that end in `_id` point to another record. Add a dot and a field name to show a field of that record:
+
+```sql
+SELECT transaction_name, customer_id.name, created_by_id.first_name
+FROM sales_order
+```
+
+You can go one step only: `customer_id.name` works, but not a field of a field. If the related record has been deleted, its fields are blank.
+
+## Join record types
+
+Use `JOIN … ON` to combine record types, giving each a short name (an alias):
+
+```sql
+SELECT c.name, so.transaction_name, so.total_amount
+FROM customer c
+LEFT JOIN sales_order so ON so.customer_id = c.id
+```
+
+- `JOIN` (or `INNER JOIN`) keeps only rows that match on both sides. `LEFT JOIN` keeps every row from the first record type, even with no match. `RIGHT JOIN` keeps every row from the joined record type.
+- Every join needs `ON`.
+- When two record types share a field name, such as `name` or `id`, put the alias in front: `c.name`. Two columns with the same name in the results need different `AS` names.
+- An alias can't be the same as a field ending in `_id`, such as `customer_id`.
+- With joins, write `so.*` instead of `*`.
+
+## Filter rows with WHERE
+
+| Operator | What it matches |
+|---|---|
+| `=`, `!=` (or `<>`), `<`, `<=`, `>`, `>=` | Compares a field with a value or another field of the same kind. |
+| `IN ('draft', 'approved')`, `NOT IN (…)` | Any of the listed values (up to 1,000). |
+| `BETWEEN a AND b`, `NOT BETWEEN` | From `a` to `b`, both included. |
+| `LIKE`, `ILIKE`, `NOT LIKE`, `NOT ILIKE` | Text patterns: `%` stands for any text, `_` for one character. `LIKE` is case-sensitive; `ILIKE` isn't. |
+| `IS NULL`, `IS NOT NULL` | Empty or filled-in fields. `= NULL` works too. |
+| `IS TRUE`, `IS FALSE` | Yes/no fields. `WHERE is_active` on its own also works. |
+| `AND`, `OR`, `NOT`, parentheses | Combines conditions. |
+
+Write values the way the field expects them:
+
+| Field kind | How to write the value |
+|---|---|
+| Text, number | `'Acme'`, `100`, `12.5` |
+| Date | `'2026-11-28'`, or a [date literal](#date-literals) such as `THIS_MONTH` |
+| Date and time | `'2026-11-28T14:30'`. Without a timezone, this is read as UTC, so prefer date literals. |
+| Status | The status value, such as `'approved'` or `'partially_paid'`. Capitals don't matter. A wrong value gets an error that lists the valid ones. |
+| Yes/no | `true` or `false` |
+
+```sql
+SELECT transaction_name, customer_id.name, due_date, grand_total
+FROM invoice
+WHERE status IN ('finalized', 'partially_paid') AND due_date < TODAY
+ORDER BY due_date
+```
+
+## Use placeholders
+
+Write `:` and a name where a value goes, such as `WHERE status = :status`. Each placeholder gets a box under the query to fill in before running. You can use a placeholder anywhere a value goes, including after `LIMIT` and `OFFSET`. A query can have up to 100.
+
+## Label values with CASE
+
+`CASE` returns a value that depends on a condition:
+
+```sql
+SELECT transaction_name,
+  CASE WHEN total_amount > 10000 THEN 'Large'
+       WHEN total_amount > 1000 THEN 'Medium'
+       ELSE 'Small' END AS size
+FROM sales_order
+```
+
+The short form compares one field: `CASE status WHEN 'draft' THEN 1 WHEN 'approved' THEN 2 END`. Every `THEN` and `ELSE` must be the same kind of value, such as all text or all numbers. `CASE` works in any clause, including inside totals.
+
+## Count and total with GROUP BY
+
+| Aggregate | What it returns |
+|---|---|
+| `COUNT(*)` | The number of rows. `COUNT(field)` counts filled-in values; `COUNT(DISTINCT field)` counts each value once. |
+| `SUM`, `AVG` | The total or average of a number field. |
+| `MIN`, `MAX` | The smallest or largest number, text, or date. |
+
+```sql
+SELECT c.name, COUNT(so.id) AS orders, SUM(so.total_amount) AS revenue
+FROM customer c
+LEFT JOIN sales_order so ON so.customer_id = c.id
+GROUP BY c.name
+HAVING COUNT(so.id) > 0
+ORDER BY revenue DESC
+```
+
+- Every column in `SELECT` that isn't inside an aggregate must be in `GROUP BY`. You can write `GROUP BY 1` for the first column.
+- To filter on a total, use `HAVING`, not `WHERE`.
+- Aggregates can't be put inside each other. To count only some rows, put a `CASE` inside: `SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END)`.
+
+## Sort and limit the results
+
+- `ORDER BY` takes fields, column names from `AS`, or column positions (`ORDER BY 2`). Add `DESC` for largest or latest first, and `NULLS FIRST` or `NULLS LAST` to place empty values.
+- `LIMIT 50` returns the first 50 rows. `OFFSET 50` skips the first 50.
+- Use `ORDER BY` with `LIMIT` so you get the rows you expect.
+
+## List related lines
+
+A sub-select in parentheses lists, for each row, the records that belong to it, such as each order's lines:
+
+```sql
+SELECT transaction_name,
+  (SELECT item_id.name, quantity AS qty FROM sales_order_line_item
+   WHERE quantity > 1 ORDER BY qty DESC LIMIT 5) AS lines
+FROM sales_order
+```
+
+- The sub-select must be a whole item in the `SELECT` list. Name it with `AS`.
+- It can only name a record type that belongs to the outer one. The suggestions after `(SELECT … FROM` list exactly those.
+- Inside it, use `WHERE`, `ORDER BY`, and `LIMIT` (up to 200), on the related record's own fields.
+- Each row returns up to 200 related lines. Results show them as a count, such as **5 lines**, that opens a side panel.
+- Not allowed: more than 3 sub-selects, a sub-select inside another, totals, `GROUP BY`, `DISTINCT`, or `JOIN` inside one. The outer query can't use `GROUP BY`, `DISTINCT`, or totals, and can't sort by the sub-select.
+
+## Add comments
+
+Text after `--` up to the end of the line is a comment, as is anything between `/*` and `*/`. Comments don't affect the query. In the Query Console, **⌘/** (**Ctrl+/**) turns a line into a comment and back.
+
+## Functions
+
+| Function | What it does |
+|---|---|
+| `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` | Aggregates. See [Count and total with GROUP BY](#count-and-total-with-group-by). |
+| `COALESCE(a, b, …)` | The first value that isn't empty: `COALESCE(requested_delivery_date, order_date)`. |
+| `LOWER(text)`, `UPPER(text)` | The text in lower or upper case. |
+| `TRIM(text)` | The text without spaces at the start and end. |
+| `LENGTH(text)` | The number of characters. |
+| `ROUND(number, decimals)` | Rounds to a whole number, or to 0 to 10 decimal places: `ROUND(total_amount, 2)`. |
+| `ABS(number)` | The number without its sign. |
+| `DATE_TRUNC('unit', date)` | The start of the period that contains the date: `DATE_TRUNC('month', order_date)`. Units: `year`, `quarter`, `month`, `week` (starts Monday), `day`, `hour`, `minute`. |
+| `EXTRACT(unit FROM date)` | One part of a date as a number: `EXTRACT(year FROM order_date)`. Units: `year`, `quarter`, `month`, `week`, `day`, `doy` (day of the year), `dow` (0 for Sunday to 6), `isodow` (1 for Monday to 7), `hour`, `minute`, `epoch`. |
+| `CAST(value AS type)` | Converts a value. Types: `text`, `varchar`, `char`, `int`, `smallint`, `bigint`, `decimal`, `numeric`, `float`, `double`, `date`, `timestamp`, `boolean`. You can also write `value::type`. |
+
+Date-and-time fields, such as `created_at`, are stored in UTC. `DATE_TRUNC` and `EXTRACT` on them use UTC days, not your organization's timezone. For grouping by day or month, prefer date fields such as `order_date`.
+
+No other functions are available.
+
+```sql
+SELECT DATE_TRUNC('month', order_date) AS month, SUM(total_amount) AS revenue
+FROM sales_order
+WHERE order_date = THIS_YEAR
+GROUP BY 1
+ORDER BY month
+```
+
+## Date literals
+
+Date literals are words that stand for a range of days, counted in your organization's timezone. In the Query Console, point to one to see the exact dates it covers today.
+
+| Literal | Covers |
+|---|---|
+| `TODAY`, `YESTERDAY` | One day. |
+| `THIS_WEEK`, `LAST_WEEK`, `NEXT_WEEK` | Monday to Sunday. |
+| `THIS_MONTH`, `LAST_MONTH`, `NEXT_MONTH` | A calendar month. |
+| `THIS_QUARTER`, `LAST_QUARTER`, `NEXT_QUARTER` | A calendar quarter: January–March, April–June, July–September, or October–December. |
+| `THIS_YEAR`, `LAST_YEAR`, `NEXT_YEAR` | A calendar year. |
+| `LAST_N_DAYS:n` | The `n` days before today, plus today: `LAST_N_DAYS:30`. |
+| `NEXT_N_DAYS:n` | The `n` days after today, not including today: `NEXT_N_DAYS:7`. |
+
+`n` is a whole number from 1 to 36,500. How a literal compares:
+
+- `=` means within the range: `order_date = LAST_MONTH`. `!=` means outside it.
+- `<` means before its first day, and `<=` up to and including its last day.
+- `>` means after its last day, and `>=` from its first day onward: `due_date >= TODAY`.
+- `BETWEEN LAST_MONTH AND THIS_MONTH` runs from the first day of last month to the last day of this month.
+
+Date literals work only in comparisons with date or date-and-time fields. You can't select one as a column or use one in `IN`. On date-and-time fields, they still follow your organization's timezone: `created_at = TODAY` finds records created today, your time.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Record types per query, counting joins, related fields, and related lines | 6 |
+| Related-line sub-selects per query | 3 |
+| Related lines per row | 200 |
+| Columns | 200 |
+| Values in one `IN` list | 1,000 |
+| Placeholders | 100 |
+| Query length | 20 KB |
+| Rows per page of results | 1,000 |
+| Rows in a CSV export | 10,000 |
+| Running time | 10 seconds |
+
+## What EQL doesn't support
+
+- Changing records: `INSERT`, `UPDATE`, `DELETE`, or more than one statement.
+- Arithmetic and joining text: `+`, `-`, `*`, `/`, and `||`.
+- `UNION`, `INTERSECT`, and `EXCEPT`.
+- `WITH` (common table expressions).
+- Subqueries other than [related lines](#list-related-lines), such as `IN (SELECT …)`, `EXISTS`, or a subquery in `FROM`.
+- Window functions (`OVER`), `FILTER`, `ROLLUP`, `CUBE`, `GROUPING SETS`, and `DISTINCT ON`.
+- `CROSS`, `FULL`, and `NATURAL` joins, `USING`, and joins written with commas.
+- Any function not listed under [Functions](#functions).
+- `?` or `$1` placeholders. Use named ones, such as `:status`.
+
+## If Elula says your query isn't valid
+
+| Message | What to do |
+|---|---|
+| "Unknown resource" or "Unknown field" | Check the spelling, or pick the name from the suggestions. It also appears for records your role can't view. |
+| "… must be in GROUP BY or inside an aggregate function." | Add the field to `GROUP BY`, or put it inside an aggregate such as `MAX`. |
+| "… is a field of …; qualify it" | Put the alias in front of the field, as the message suggests. |
+| "No value given for" | Fill in the placeholder's box. |
+| "… is not a valid …" | Write the value the way the field expects. See [Filter rows with WHERE](#filter-rows-with-where). |
+| "Cannot compare" | Compare a field only with a value or field of the same kind. |
+| "Arithmetic and" | EQL can't calculate between fields. Select them as separate columns. |
+| "Subqueries are only allowed" | Use a sub-select only to [list related lines](#list-related-lines). |
+
+**Related tasks**
+
+- [Run a query in the Query Console](/docs/reporting/run-a-query-in-the-query-console)
+- [Save a query as a report](/docs/reporting/save-a-query-as-a-report)

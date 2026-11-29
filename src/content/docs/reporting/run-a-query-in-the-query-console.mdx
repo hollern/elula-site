@@ -1,0 +1,100 @@
+---
+title: Run a query in the Query Console
+description: Answer a one-off question about your records by writing a query, then read, page through, and export the results.
+section: Reporting
+order: 1104
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can use the Query Console. Your administrator can give other roles query access. Without it, **Query Console** isn't in the sidebar, and the page says **You don't have access to the Query Console**.
+</Callout>
+
+The Query Console answers questions no standard report covers, such as your top customers by revenue this quarter, or open sales orders with their lines. You write the question in EQL, a read-only query language that reads like SQL, and the results appear in a table below it. A query can't change your records.
+
+For the full language, see the [EQL reference](/docs/reporting/eql-reference).
+
+## Write and run a query
+
+1. In the sidebar, choose **Reporting** › **Query Console**.
+2. The first time, choose **Use this query** under **Start with an example** to start from a ready-made query. It lists your 50 most recent sales orders with their customer and total.
+3. Type your query in the bar at the top. As you type, suggestions offer record types, fields, functions, and date ranges such as `LAST_MONTH`. You can search fields by their label: typing "customer name" finds `customer_id.name`. Press **Enter** to accept a suggestion, or **Ctrl+Space** to open the list.
+4. Press **⌘Enter** (**Ctrl+Enter** on Windows), or choose **Run**.
+
+{/* TODO(screenshot): Query Console with a query in the bar, the suggestions list open, and results below */}
+
+```sql
+SELECT transaction_name, customer_id.name, total_amount
+FROM sales_order
+WHERE status = 'approved' AND order_date = THIS_MONTH
+ORDER BY total_amount DESC
+```
+
+Elula checks the query before running it. Mistakes are underlined, and the first one is shown in a red line under the bar with its line and column. Choose that line to jump to the mistake.
+
+To see what a function or date range means, point to it in the bar. A date range such as `THIS_MONTH` shows the exact dates it covers today, in your organization's timezone.
+
+The page remembers your last query in this browser, so it's still there when you come back. It doesn't keep a history of earlier queries. To keep a query, [save it as a report](/docs/reporting/save-a-query-as-a-report).
+
+## Read the results
+
+- The line above the table shows how many rows the query returned and how long it took, in milliseconds.
+- Amounts, dates, and statuses are formatted as they are elsewhere in Elula. Columns are in the order you selected them, sorted by your query's `ORDER BY`. You can't sort by clicking a column header.
+- Results come in pages of 100 rows. Use the controls under the table to move between pages, or change **Page Size** to show from 50 to 1,000 rows a page.
+- If nothing matches, the table says **No rows match this query.**
+
+## See related lines
+
+A query can list each record's related lines, such as the line items on each sales order:
+
+```sql
+SELECT transaction_name, customer_id.name,
+  (SELECT item_id.name, quantity FROM sales_order_line_item) AS lines
+FROM sales_order
+```
+
+Each row then shows a count such as **3 lines**. Choose it to open the lines in a side panel.
+
+Elula returns at most 200 related lines for each row. When a row has more, its count reads **first 200 lines** and the side panel says so. To see the lines you need, add a `WHERE` or `LIMIT` inside the parentheses.
+
+## Fill in placeholders
+
+To run the same query with different values, write a placeholder, a name that starts with a colon, where the value goes:
+
+```sql
+SELECT transaction_name, customer_id.name, total_amount
+FROM sales_order
+WHERE status = :status
+```
+
+A box labelled **:status** appears under the bar. Type a value, such as `draft`, then run the query. A placeholder compared with a date field, such as `order_date`, usually gets a date picker. Placeholders after `LIMIT` or `OFFSET` take a number.
+
+If you leave a box empty, the query stops with an error that starts with "No value given for".
+
+## Tidy up a long query
+
+Choose **…** in the bar, then **Prettify**, or press **⌘.** (**Ctrl+.** on Windows). Elula lays the query out one clause per line, with keywords in capitals. Prettify never changes what the query does. To undo it, press **⌘Z** (**Ctrl+Z**).
+
+If Elula can't read the query, Prettify leaves it as it is and shows the problem under the bar.
+
+To make the bar taller for a long query, choose the arrow at the right end of the bar, or press **⌘⇧E** (**Ctrl+Shift+E**).
+
+## Export the results
+
+Choose **Export CSV**. The file includes up to 10,000 rows, whatever page you're on. Related lines export as their count. When a query returns more than 10,000 rows, the line above the table says **CSV export includes the first 10,000 rows.**
+
+## If the query won't run
+
+Problems in the query itself are shown in the red line under the bar. Other problems appear in a red box above the results:
+
+- **The query couldn't run**: the message says what's wrong.
+- **The query took too long**: queries stop after 10 seconds. Add a `WHERE` filter or a `LIMIT`, or ask for fewer related lines, and run it again.
+- **You don't have access to run this query**: your role doesn't have query access. Ask your administrator.
+- An error that starts with "Unknown resource" or "Unknown field": the name is misspelled, or it's a kind of record your role can't view. Pick the name from the suggestions to be sure it's right.
+
+For the rules behind other messages, such as what has to be in `GROUP BY`, see the [EQL reference](/docs/reporting/eql-reference#if-elula-says-your-query-isnt-valid).
+
+**Related tasks**
+
+- [EQL reference](/docs/reporting/eql-reference)
+- [Save a query as a report](/docs/reporting/save-a-query-as-a-report)
+- [Create a standard report](/docs/reporting/create-a-standard-report)
