@@ -6,7 +6,7 @@ order: 1101
 ---
 
 <Callout variant="note" title="Who can do this">
-  By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles can create and save standard reports. The **Viewer** role can run them but not save them.
+  By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles can create and save standard reports. The **Viewer** role can run them but not save them. Only the person who created a report, or an administrator, can change it. The reports that come with Elula can be changed by anyone who can save reports.
 </Callout>
 
 A standard report is a table of your records, such as every invoice with its line items, or every lot on hand. Choose a report type, pick the fields you want as columns, filter and sort them, then save the setup so you can run it again.
@@ -56,21 +56,25 @@ To open a record from the results, choose a name or reference in the table.
 
 ## Save your changes
 
+You can save changes to a report you created, and an administrator can change any shared report. Reports you create are visible only to you, and copies of a shared report are shared too.
+
 - **Save View** saves the setup you last ran. Choose **Run Report** first, then **Save View**.
 - **Save As** saves a copy of the report under a new name, with all its views.
 - To rename a report, edit its name in the header.
+
+On someone else's shared report, you can still change the fields, filters, and sort and run it, but only for yourself. The name can't be edited and **Save View** is unavailable. Choose **Save As** to keep your setup as your own copy.
 
 ## Use views
 
 A report can have several views, each with its own fields, filters, and sort. Open **Views** in the toolbar to switch between them.
 
-From a view's ⋯ menu, choose **New view**, **Duplicate**, **Rename**, **Set as default**, or **Delete**. A report opens on its default view.
+From a view's ⋯ menu, choose **New view**, **Duplicate**, **Rename**, **Set as default**, or **Delete**. A report opens on its default view. On someone else's report, you can switch views but not change them.
 
 ## Organize reports in folders
 
 **Standard Reports** also lists queries saved from the Query Console, marked **EQL query**. They open as query results, without views. See [Save a query as a report](/docs/reporting/save-a-query-as-a-report).
 
-On **Standard Reports**, choose **New Folder** to group your reports. To move a report, choose its ⋯ menu, then **Move to Folder**. Folders are private to you.
+On **Standard Reports**, choose **New Folder** to group your reports. To move a report, choose its ⋯ menu, then **Move to Folder**. The menu appears only on reports you can change. Folders are private to you.
 
 ## Standard reports FAQ
 
