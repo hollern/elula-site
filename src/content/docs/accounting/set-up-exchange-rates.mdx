@@ -1,0 +1,63 @@
+---
+title: Set up exchange rates
+description: Record what your other currencies are worth in your base currency, so aging reports can total them.
+section: Accounting
+order: 703
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator**, **Manager**, and **Accountant** roles can add, change, and delete exchange rates. The **Sales Manager**, **Sales Representative**, **Head Brewer**, **Procurement Manager**, and **Viewer** roles can see them. The **HR Manager** and **Warehouse Manager** roles can't open the page.
+</Callout>
+
+If you invoice customers or buy from vendors in a currency other than your base currency, add exchange rates for it. AR and AP aging use them to show everything you're owed, or owe, in your base currency. Rates are entered by hand; Elula doesn't fetch them for you.
+
+## Add an exchange rate
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Organization settings**, choose **Exchange Rates**.
+3. Choose **New Exchange Rate**.
+4. Choose the **Currency**. The list shows your organization's currencies other than your base currency, including inactive ones, which are marked **(inactive)**.
+5. Enter the **Rate**: what 1 unit of the currency is worth in your base currency. For example, if 1 EUR is worth 1.0825 USD, enter 1.0825.
+6. Check the **Effective date**. It starts as today.
+7. Choose **Add Exchange Rate**.
+
+Elula shows **Exchange rate added**, and the rate appears in the list.
+
+{/* TODO(screenshot): New Exchange Rate dialog with Currency EUR, Rate 1.0825 and an Effective date */}
+
+## How effective dates work
+
+A rate applies to documents dated on or after its effective date, until the next rate for that currency starts. Aging converts each invoice at the rate in force on the invoice's own date.
+
+For example, with a EUR rate effective January 1 and another effective April 1, a March invoice uses the January rate and a May invoice uses the April rate. An invoice dated before your first EUR rate has no rate, and aging marks it **No rate**. To cover older invoices, add a rate with an earlier effective date.
+
+You can have one rate per currency per day.
+
+### If the rate won't save
+
+The dialog shows each problem next to the field it's about:
+
+- **Currency is required**, **Rate is required**, or **Effective date is required**: fill in the field.
+- **Rate must be greater than 0**: enter a positive rate.
+- A message that starts **There is already a**, such as "There is already a EUR to USD rate effective 2026-01-01. Edit that one instead.": a currency can have only one rate per day. Close the dialog, open the existing rate from the list, and change it.
+- A message that ends **is the base currency; it needs no exchange rate.**: choose another currency. Your base currency is always worth 1.
+- A message that ends **is not one of your currencies. Add it under Currencies first.**: the currency is no longer one of your organization's currencies, for example because someone deleted it. Choose another currency.
+
+If the dialog says **Your organization only has its base currency**, there's no other currency to add a rate for. You can see your currencies under **Settings** › **Currencies**, but you can't add one in the app yet.
+
+## Change or delete a rate
+
+1. On **Exchange Rates**, click the rate's currency.
+2. Change the **Currency**, **Rate**, or **Effective date**, and choose **Save Exchange Rate**. Elula shows **Exchange rate saved**.
+3. To delete the rate instead, choose **Delete**, then **Delete** again to confirm. Elula shows **Exchange rate deleted**.
+
+After you delete a rate, aging uses the previous rate for that currency, or marks the invoices **No rate** if there isn't one.
+
+To delete several rates at once, tick them in the list and choose **Delete**. See [Act on several records at once](/docs/using-elula/act-on-several-records-at-once).
+
+If your role can only see rates, clicking a currency opens the rate read-only, with just **Close**.
+
+**Related tasks**
+
+- [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
+- [Accounting overview](/docs/accounting)

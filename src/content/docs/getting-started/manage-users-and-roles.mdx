@@ -50,14 +50,26 @@ You see **Invitation sent.** The user gets a new email, and any earlier invitati
 
 1. In **Settings**, under **User management**, choose **Roles & Permissions**.
 2. Click the role's name.
-3. Under **Permissions**, tick or untick the boxes. Each row is a type of record, and each column is an action such as **View**, **Create**, **Update** or **Delete**. A dash means the action doesn't apply.
-4. Choose **Save Changes**, or **Discard** to undo your edits.
+3. Under **Permissions**, each row is a type of record the role can use. Change a row's **Access** to **View**, **Create**, **Edit** or **Full**, or choose **Custom** to pick individual actions. The **Actions** column shows what the level includes.
+4. To give the role access to another type of record, choose **Add permission**, pick one or more **Resources** and an **Access level**, and choose **Add**. To take a type of record away, choose the trash icon on its row.
+5. Choose **Save Changes**, or **Discard** to undo your edits.
 
 You see **Permissions saved.** The change applies to everyone with that role. Unsaved changes are lost if you leave the page.
 
-You can only add a permission you have yourself. If you try to add one you don't have, you see **Failed to save permissions. Please try again.**
+You can only grant a permission you have yourself. Levels and actions you can't grant are greyed out. If the save fails, you see **Failed to save permissions. Please try again.**
 
 {/* TODO(screenshot): Role page permissions table with Unsaved changes, Discard and Save Changes */}
+
+### Let a role reveal tax IDs
+
+Tax IDs and your organization's EIN are hidden unless a role has **Reveal Tax ID**. The **Administrator** and **Accountant** roles have it by default. No access level includes it, not even **Full**, so you grant it on purpose:
+
+1. Open the role, as above.
+2. Find the **Vendor** row to let the role reveal vendors' tax IDs, or the **Organization Settings** row for your organization's EIN. If the row isn't there, add it with **Add permission**.
+3. In the **Actions** column, choose **Reveal Tax ID**. It's highlighted when granted. Choose it again to take it away.
+4. Choose **Save Changes**.
+
+The row's **Access** still shows its level, such as **Full**, whether or not the role can reveal tax IDs. See [Reveal or change a tax ID](/docs/using-elula/reveal-or-change-a-tax-id).
 
 ## Deactivate or activate a role
 

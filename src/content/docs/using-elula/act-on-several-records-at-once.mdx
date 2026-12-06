@@ -10,7 +10,7 @@ Most lists in Elula let you tick rows and act on them together. For example, you
 ## Select rows and run an action
 
 1. Open the list, for example **Sales** › **Sales Orders**.
-2. Tick the box at the start of each row you want. To tick every row in the list, including rows on other pages, tick the box in the column header.
+2. Tick the box at the start of each row you want. To tick every row on the page you're looking at, tick the box in the column header. To select more than one page, see [Select every record that matches](#select-every-record-that-matches).
 
    The toolbar above the list changes to the selection bar. It shows how many rows are selected (for example "4 selected"), the actions you can run, and **Clear selection** on the right.
 
@@ -23,6 +23,22 @@ Most lists in Elula let you tick rows and act on them together. For example, you
 When it finishes, a message sums up what happened, such as "4 finalized, 1 skipped: not a draft, 1 failed:" followed by the reason. The list refreshes. Records that were done are unticked; skipped and failed records stay ticked so you can deal with them.
 
 To stop selecting, choose **Clear selection**. In a narrow window it shows as an **X**.
+
+## Select every record that matches
+
+Use this to act on a whole filtered list, for example every draft purchase order from last month, even when it runs to several pages.
+
+1. Filter the list down to the records you want. See [Find your way around Elula](/docs/getting-started/find-your-way-around-elula#use-a-list-page).
+2. Tick the box in the column header. Every row on the current page is ticked, and a line above the list says, for example, "All 50 records on this page are selected."
+3. Choose **Select all 2,500 matching** on that line. The number is how many records match your filters and search.
+
+   The line changes to "All 2,500 matching records are selected." and the selection bar shows the same count. Any action you run now, including **Export selected (CSV)**, applies to all of them.
+
+You can select up to 5,000 records at a time. If more match, Elula selects the first 5,000 and the line says "The first 5,000 of 12,000 matching records are selected. Bulk actions work on up to 5,000 records at a time; narrow the filters to reach the rest." Add a filter to split the list into smaller sets and run the action on each.
+
+{/* TODO(screenshot): Purchase Orders list with the header box ticked and the line "All 50 records on this page are selected. Select all 2,500 matching" above the rows */}
+
+Unticking any row takes you back to an ordinary selection of the rows you've ticked.
 
 ## How actions are applied
 
@@ -44,11 +60,9 @@ On every list that can export to CSV, the selection bar has **Export selected (C
 
 ## Keeping or losing your selection
 
-- Ticks stay when you move between pages of the list or re-sort it.
-- Changing the filters or search keeps the ticked rows that are still in the list and unticks the rest.
-- Switching to another saved view, or between **Table** and **Tree**, clears the selection.
+- Ticks stay when you move between pages of the list, re-sort it, or change **Page Size**.
+- Changing the filters or search clears the selection, as does switching to another saved view or between **Table** and **Tree**. Set your filters first, then tick rows.
 - Lists shown as a tree have no checkboxes. Switch to **Table** to select rows. **Chart of Accounts** is always a tree: use **Settings** › **Accounts** instead.
-- A list shows at most 1,000 records, so ticking the header box selects at most 1,000. Narrow the list with a filter first if you need a specific set.
 
 ## Actions on each list
 

@@ -1,0 +1,58 @@
+---
+title: See who changed a record
+description: Use the History tab to see who changed a record, when, why, and what each field was before and after.
+section: Using Elula
+order: 57
+---
+
+Every record page, such as a purchase order, invoice, vendor, item, or batch, has a **History** tab that lists every change made to the record. Use it to answer questions like "who changed the delivery date on this order?" or "what was this vendor's payment terms before?" without asking an administrator.
+
+## Open a record's history
+
+1. Open the record, for example from **Purchasing** › **Purchase Orders**.
+2. Choose the **History** tab. It's just before **System Info**.
+
+On the **Excise Tax Rates** and compliance report template pages, which have no tabs, **History** is a section at the bottom of the page.
+
+{/* TODO(screenshot): Purchase order History tab with an "Updated" entry showing Expected Delivery old date struck through and the new date, and a "Line item" entry below it */}
+
+## What each entry shows
+
+Changes are listed newest first. Each entry shows:
+
+- **What happened**: **Created**, **Updated**, **Deleted**, or an action such as **Finalized**.
+- **Who** made the change and **when**.
+- **Reason**, if one was given with the change.
+- **Each field that changed**, with the old value crossed out and the new value after it. A new record shows the values it started with, and a deleted record shows the values it had.
+
+An entry that changed more than six fields shows the first six. Choose **Show all 9 fields** (the number varies) to see the rest.
+
+Changes to a record's lines and other parts appear in the same list, with a label saying what they belong to. For example, changing the quantity on a purchase order line adds an entry marked **Line item** with the old and new quantity, and changing a vendor's contact adds one marked **Contact**.
+
+The tab shows 50 changes at a time, with "Showing 50 of 120 changes" at the bottom. Choose **Show older changes** to load more.
+
+## Sensitive fields show only that they changed
+
+When a vendor's tax ID changes, the entry shows **Tax Id** as **changed** but never the old or new number. Each time someone reveals the full tax ID, the vendor's history also gets a **Reveal tax id** entry showing who and when. See [Reveal or change a tax ID](/docs/using-elula/reveal-or-change-a-tax-id).
+
+On a worker's record, **History** covers the directory details, such as name, pronouns, work contact details, and position. Changes to private HR details, such as personal, employment, and pay information, aren't listed there.
+
+## Record history FAQ
+
+### Why don't I see a History tab?
+
+You see **History** only on records you're allowed to view. A few pages don't have it yet: kegs, users, roles, dropdown lists, and saved reports. A keg's **Events** tab shows what happened to the keg, such as fills, shipments, and returns.
+
+### Why does an older change say "No field details recorded."?
+
+Elula started recording field-by-field changes with this release. Changes made before then show who made them and when, but not the old and new values.
+
+### Why doesn't a line change show up?
+
+Line changes are listed only for the kinds of lines your role can view. If you expect to see them, ask your administrator to check your role.
+
+**Related tasks**
+
+- [Act on several records at once](/docs/using-elula/act-on-several-records-at-once)
+- [Reveal or change a tax ID](/docs/using-elula/reveal-or-change-a-tax-id)
+- [Find your way around Elula](/docs/getting-started/find-your-way-around-elula)
