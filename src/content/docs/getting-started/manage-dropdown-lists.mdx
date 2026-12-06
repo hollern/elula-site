@@ -1,6 +1,6 @@
 ---
 title: Manage dropdown lists
-description: Change the choices people pick from in the recall trigger, separation type and confidential record type fields.
+description: Change the choices people pick from in dropdowns such as Employment Type, Candidate Source, Interview Type and Keg Maintenance Type.
 section: Getting started
 order: 8
 ---
@@ -15,11 +15,32 @@ Some fields in Elula offer a set list of choices, shown as coloured chips. A dro
 
 | List | Where people choose from it |
 |---|---|
-| **Recall Trigger** | The **Trigger** of a recall |
+| **Employment Type** | How a worker is employed: **Default Employment Type** on a job position, and **Employment Type** on job openings, offers, a worker's employment and onboarding templates |
+| **Candidate Source** | The **Source** of a candidate or an application: where they came from |
+| **Rejection Reason** | The **Reason** when you reject an application |
+| **Interview Type** | The **Interview Type** when you schedule an interview, ask for availability or send a booking link |
+| **Interview Recommendation** | The **Recommendation** in an interviewer's feedback |
+| **Assignment Change Reason** | The **Reason** when you change a worker's job |
 | **Separation Type** | The **Type** when you separate a worker |
+| **Worker Document Type** | The **Document Type** of a worker document |
 | **Confidential Document Type** | The **Record Type** of a worker's confidential record |
+| **Keg Maintenance Type** | The **Type** when you log maintenance on a keg |
+| **Inventory Hold Source** | The **Source** of an inventory hold: why it was placed |
+| **Asset Disposal Type** | The **Type** of an asset disposal: how the asset left the business |
+| **Recall Trigger** | The **Trigger** of a recall: what prompted it |
+| **Compliance Report Category** | The **Category** of a compliance report template |
+| **Compliance Report Period** | The **Period Type** of a compliance report template: how often you file the report |
 
-The choices in other fields are set by Elula and can't be changed.
+The choices in all other fields, such as statuses, are set by Elula and can't be changed.
+
+### Lists used in several places
+
+**Employment Type** and **Candidate Source** are each one list shared by several forms, because Elula copies these values from one record to the next (for example, from a job position to its job openings). A change to either list shows up everywhere it's used:
+
+- **Employment Type**: job positions, job openings, offers, a worker's employment and onboarding templates. If you add **Harvest Crew**, you can choose it on all of them. Your careers page also shows your label for each opening's employment type.
+- **Candidate Source**: candidates and their applications.
+
+The record count next to each value includes every place the list is used.
 
 ## Open a dropdown list
 
@@ -105,9 +126,26 @@ If someone uses the value after you open the list, Elula won't delete it and tel
 
 ## Locked values
 
-A few values are ones Elula relies on. They show a lock icon next to the chip. Today the only one is **Mock Recall** in **Recall Trigger**: Elula treats a recall with this trigger as a practice run.
+Some values are ones Elula fills in for you or acts on when they're chosen, so they must always be available. They show a lock icon next to the chip.
 
-You can rename, recolour and reorder a locked value, but you can't deactivate or delete it. Its **···** menu has no **Deactivate**, and its delete button is greyed out.
+You can rename, recolour and reorder a locked value, but you can't deactivate or delete it. Its **···** menu has no **Deactivate**, and its delete button is greyed out. If you rename one, Elula keeps treating it the same way.
+
+| List | Locked values | Why they're locked |
+|---|---|---|
+| **Employment Type** | **Full-Time** | New job positions start with it. |
+| **Employment Type** | **Seasonal**, **Temporary**, **Intern** | Workers and offers with these types need an expected end date. Types you add never do. |
+| **Candidate Source** | **Careers Page** | Elula sets it on everyone who applies through your careers page. |
+| **Candidate Source** | **Referral** | Choosing it shows the **Referred By** field. |
+| **Candidate Source** | **Walk-In**, **Other** | New candidates start with **Walk-In**. Elula uses **Other** when no source is given. |
+| **Rejection Reason** | **Position Filled** | Elula sets it when closing a job opening rejects its open applications. |
+| **Interview Type** | **Phone Screen** | Booking links start with it, and Elula uses it for a booked interview with no type. |
+| **Assignment Change Reason** | **Hire** | Elula sets it on a worker's first job when they're hired. |
+| **Worker Document Type** | **Offer Letter** | Elula sets it when it files an accepted offer's letter on the new worker. |
+| **Keg Maintenance Type** | **Inspection**, **Pressure Test** | A passed one resets the keg's inspection or pressure test clock. |
+| **Inventory Hold Source** | **Manual**, **Recall** | New holds start with **Manual**. Elula sets **Recall** on holds a recall places. |
+| **Asset Disposal Type** | **Lost**, **Retired**, **Scrap** | Elula fills these in itself, for example when you write off a keg as lost or retired. |
+| **Recall Trigger** | **Mock Recall** | Elula treats a recall with this trigger as a practice run. |
+| **Compliance Report Period** | **Monthly** | New report templates start with it. |
 
 ## Dropdown lists FAQ
 
@@ -121,6 +159,7 @@ Someone deactivated or deleted the value while the form was open. The field show
 
 **Related tasks**
 
+- [Set up departments and job positions](/docs/people/set-up-departments-and-job-positions)
+- [Move candidates through the hiring pipeline](/docs/people/move-candidates-through-the-hiring-pipeline)
+- [Clean, inspect, and maintain kegs](/docs/kegs/clean-inspect-and-maintain-kegs)
 - [Run a recall](/docs/compliance/run-a-recall)
-- [Manage a worker's employment](/docs/people/manage-a-workers-employment#separate-a-worker)
-- [Track certifications and documents](/docs/people/track-certifications-and-documents#add-a-confidential-record)
