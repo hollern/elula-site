@@ -1,15 +1,30 @@
 ---
 title: Manage dropdown lists
-description: Change the choices people pick from in dropdowns such as Employment Type, Candidate Source, Interview Type and Keg Maintenance Type.
+description: See every set of choices Elula's dropdowns offer, and change the ones your organization can edit, such as Employment Type, Candidate Source, Interview Type and Keg Maintenance Type.
 section: Getting started
 order: 8
 ---
 
 <Callout variant="note" title="Who can do this">
-  By default, only the **Administrator** role can change dropdown lists. Everyone else can open them and see the values, but not change them.
+  By default, only the **Administrator** role can change editable dropdown lists. Everyone else can open any list and see its values, but not change them. Nobody can change a **System Managed** list.
 </Callout>
 
-Some fields in Elula offer a set list of choices, shown as coloured chips. A dropdown list is the set of choices for one of those fields. You can add choices, rename them, change their colours and order, and retire the ones your organization no longer uses.
+Some fields in Elula offer a set list of choices, shown as coloured chips. A dropdown list is the set of choices for one of those fields. **Settings** › **Dropdown Lists** shows every dropdown list in Elula. In the editable ones, you can add choices, rename them, change their colours and order, and retire the ones your organization no longer uses.
+
+## Editable and System Managed lists
+
+There are two kinds of dropdown list:
+
+- **Editable** lists belong to your organization. Administrators can change their values, as described on this page.
+- **System Managed** lists are defined by Elula, because Elula relies on their values to work. You can see their values, but nobody can add, rename, recolour, reorder, deactivate or delete them, including administrators. Examples are **Pay Basis**, **Keg Condition** and **Depreciation Method**.
+
+To tell them apart on the **Dropdown Lists** page:
+
+- The tabs at the top split the lists: **All**, **Editable** and **System Managed**. Each tab shows how many lists it holds.
+- In the **All** tab, System Managed lists show a **System Managed** badge next to their name.
+- The **Module** column shows which area of Elula each list belongs to, such as **HRIS**, **Kegs** or **Fixed assets**.
+
+A record's status, such as a purchase order's, isn't a dropdown list. Elula sets it as the record moves through its steps.
 
 ## Which dropdown lists you can change
 
@@ -31,7 +46,7 @@ Some fields in Elula offer a set list of choices, shown as coloured chips. A dro
 | **Compliance Report Category** | The **Category** of a compliance report template |
 | **Compliance Report Period** | The **Period Type** of a compliance report template: how often you file the report |
 
-The choices in all other fields, such as statuses, are set by Elula and can't be changed.
+Every other list in **Dropdown Lists** is **System Managed**.
 
 ### Lists used in several places
 
@@ -46,13 +61,21 @@ The record count next to each value includes every place the list is used.
 
 1. Open the user menu at the bottom of the sidebar and choose **Settings**.
 2. Under **Organization settings**, choose **Dropdown Lists**.
-3. Click the list you want to change.
+3. To see only editable lists, choose the **Editable** tab.
+
+   {/* TODO(screenshot): Dropdown Lists page on the All tab, showing the All / Editable / System Managed tabs with their counts, the Module column and the System Managed badge on a system list such as Keg Condition */}
+
+4. Click the list you want to open.
 
 The list shows each value as a chip, in the order people see it in the dropdown. Next to each value you can see how many records use it (for example, **3 records** or **Not used**). Deactivated values show **Inactive**.
 
 {/* TODO(screenshot): Recall Trigger list with value rows, showing a chip, the record count, the colour button, the ··· menu, the delete button and the lock icon on Mock Recall */}
 
 Each change saves as soon as you make it. There's no **Save** button for the whole list. Other people who already have Elula open see your changes after they reload the page.
+
+### View a System Managed list
+
+A System Managed list opens the same way. It shows the **System Managed** badge next to its name and the note **This list is managed by the system and can't be changed. Elula relies on these values.** You see each value's chip, in its colour, and how many records use it. There are no buttons to change anything.
 
 ## Add a value
 
@@ -151,7 +174,10 @@ You can rename, recolour and reorder a locked value, but you can't deactivate or
 
 ### Why can't I change a dropdown list?
 
-Only administrators can change dropdown lists by default. Other people see **You can view this list. Ask an administrator to change its values.** at the top of the list.
+There are two reasons:
+
+- **The list is System Managed.** It shows the **System Managed** badge and the note **This list is managed by the system and can't be changed.** Nobody can change it, including administrators.
+- **Your role can't change dropdown lists.** Only administrators can change editable lists by default. Other people see **You can view this list. Ask an administrator to change its values.** at the top of the list.
 
 ### What does "This option is no longer available" mean?
 
