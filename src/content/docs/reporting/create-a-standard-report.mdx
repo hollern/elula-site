@@ -45,9 +45,10 @@ If you don't name the report, Elula names it after the report type, with the dat
 
 The toolbar opens a panel for each part of the setup. **Changes take effect only when you choose Run Report.**
 
-- **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one.
+- **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
 - **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a value. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, or **is on or after** for dates.
 - **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
+- **Group & summarize** (Σ): group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
 
 > [!WARNING]
 > Choose a field on every filter and sort you add, or remove it. A filter or sort without a field stops the report from loading.
@@ -59,14 +60,14 @@ To open a record from the results, choose a name or reference in the table.
 You can save changes to a report you created, and an administrator can change any shared report. Reports you create are visible only to you, and copies of a shared report are shared too.
 
 - **Save View** saves the setup you last ran. Choose **Run Report** first, then **Save View**.
-- **Save As** saves a copy of the report under a new name, with all its views.
+- **Save As** saves a copy of the report under a new name, with all its views and their grouping.
 - To rename a report, edit its name in the header.
 
-On someone else's shared report, you can still change the fields, filters, and sort and run it, but only for yourself. The name can't be edited and **Save View** is unavailable. Choose **Save As** to keep your setup as your own copy.
+On someone else's shared report, you can still change the fields, filters, sort, and grouping and run it, but only for yourself. The name can't be edited and **Save View** is unavailable. Choose **Save As** to keep your setup as your own copy.
 
 ## Use views
 
-A report can have several views, each with its own fields, filters, and sort. Open **Views** in the toolbar to switch between them.
+A report can have several views, each with its own fields, filters, sort, and grouping. Open **Views** in the toolbar to switch between them. For example, keep a detailed view and a "Revenue by customer" view in the same report.
 
 From a view's ⋯ menu, choose **New view**, **Duplicate**, **Rename**, **Set as default**, or **Delete**. A report opens on its default view. On someone else's report, you can switch views but not change them.
 
@@ -84,6 +85,7 @@ These two reports come with Elula. They also power the **Transactions** tab on e
 
 **Related tasks**
 
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
 - [View financial statements](/docs/reporting/view-financial-statements)
 - [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
 - [Reporting overview](/docs/reporting)

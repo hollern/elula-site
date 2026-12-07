@@ -1,0 +1,74 @@
+---
+title: Group and summarize a standard report
+description: Total, count, or average a report's rows by customer, item, month, or any other field, and save the result as a view.
+section: Reporting
+order: 1101.5
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can group and summarize it. To save the grouping in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
+</Callout>
+
+Group & summarize turns a report's rows into one row per value, with totals. For example, group **Invoices with Line Items** by **Customer Name** and add the **Sum** of **Line Total** to see revenue by customer, or group by **Invoice Date** by **Month** to see revenue per month.
+
+## Group and summarize a report
+
+1. Open a standard report, or create one (see [Create a standard report](/docs/reporting/create-a-standard-report)).
+2. In the toolbar, choose **Group & summarize** (the Σ button).
+3. Under **Group by**, choose **Add group**, then pick a field. The report shows one row for each value of that field. Add more groups to break the rows down further, such as by customer, then by item.
+4. For a date field, choose how to group it under **By**: **Exact date**, **Day**, **Week**, **Month**, **Quarter**, or **Year**.
+5. Under **Summaries**, choose **Add summary**, pick a summary such as **Sum**, then pick a field.
+6. Choose **Run Report**.
+
+{/* TODO(screenshot): Group & summarize panel with Customer Name under Group by and Sum of Line Total under Summaries, next to the grouped results */}
+
+The results show your groups first, then one column per summary, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. Months read like "Mar 2026", quarters like "Q1 2026", and weeks like "Week of Mar 2, 2026". Weeks start on Monday.
+
+The Σ button shows how many groups and summaries the report is using. To remove one, choose **X** next to it, then **Run Report**.
+
+To get a single row of totals for the whole report, add summaries without a group.
+
+### Which summaries you can use
+
+| Summary | What it gives you | Fields it works on |
+|---|---|---|
+| **Count** | The number of rows in each group that have a value in the field. | Any field |
+| **Sum** | The values added up. | Numbers and amounts |
+| **Average** | The average of the values. | Numbers and amounts |
+| **Min**, **Max** | The smallest or largest value, or the earliest or latest date. | Numbers, amounts, and dates |
+
+Elula offers only the summaries that suit the field. If you change a summary's field to one that doesn't support it, the summary switches to **Count**.
+
+> [!WARNING]
+> In reports with line items, each row is one line, so details from the order or invoice itself repeat on every line. The **Sum** of **Grand Total** in **Invoices with Line Items** adds each invoice's total once per line, and a **Count** counts lines, not invoices. Sum a line field, such as **Line Total**, instead.
+
+## How filters and sort work with grouping
+
+- **Filters apply first**, then the remaining rows are grouped. For example, filter **Invoice Date** to this year, then group by **Customer Name** to see this year's revenue by customer.
+- **Sort uses the grouped columns.** Once you group, the **Sort** panel lists the group and summary columns, such as **Sum of Line Total**. Sort it descending to see your biggest customers first. When you run the report, sorts on other fields are removed.
+- **Fields don't apply while grouped.** The grouped columns replace the fields you picked, so the **Fields** panel is greyed out. To choose fields again, clear the grouping.
+- Grouped rows don't open records, because each row stands for several.
+
+## Go back to the detailed rows
+
+In **Group & summarize**, choose **Clear grouping**. The report goes back to its normal rows straight away, without **Run Report**, and sorts on the grouped columns are removed. To keep the view ungrouped, choose **Save View**.
+
+## Keep a detail view and a summary view
+
+The grouping is saved with the view, so one report can have its detailed view and a summary view, such as "Revenue by customer".
+
+1. Open **Views** in the toolbar.
+2. From a view's ⋯ menu, choose **Duplicate** to start from that view as last saved, or **New view** to start from scratch. Elula switches to the new view.
+3. Set up **Group & summarize**, then choose **Run Report**.
+4. Choose **Save View**.
+5. From the new view's ⋯ menu, choose **Rename** and give it a name such as "Revenue by customer".
+
+Selecting a view in **Views** brings back its grouping. **Duplicate** and **Save As** keep the grouping, and so does **Save & Run** when you save a new report.
+
+If the report shows **Couldn't run this report**, read the reason below it. Change or clear the grouping, then choose **Run Report**, or choose **Try again**.
+
+**Related tasks**
+
+- [Create a standard report](/docs/reporting/create-a-standard-report)
+- [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
+- [Reporting overview](/docs/reporting)
