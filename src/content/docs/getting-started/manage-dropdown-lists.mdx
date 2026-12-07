@@ -16,7 +16,7 @@ Some fields in Elula offer a set list of choices, shown as coloured chips. A dro
 There are two kinds of dropdown list:
 
 - **Editable** lists belong to your organization. Administrators can change their values, as described on this page.
-- **System Managed** lists are defined by Elula, because Elula relies on their values to work. You can see their values, but nobody can add, rename, recolour, reorder, deactivate or delete them, including administrators. Examples are **Pay Basis**, **Keg Condition** and **Depreciation Method**.
+- **System Managed** lists are defined by the system, which relies on their values to work. You can see their values, but nobody can add, rename, recolour, reorder, deactivate or delete them, including administrators. Examples are **Pay Basis**, **Keg Condition** and **Depreciation Method**.
 
 To tell them apart on the **Dropdown Lists** page:
 
@@ -75,7 +75,7 @@ Each change saves as soon as you make it. There's no **Save** button for the who
 
 ### View a System Managed list
 
-A System Managed list opens the same way. It shows the **System Managed** badge next to its name and the note **This list is managed by the system and can't be changed. Elula relies on these values.** You see each value's chip, in its colour, and how many records use it. There are no buttons to change anything.
+A System Managed list opens the same way. It shows the **System Managed** badge next to its name and the note **This list is managed by the system and can't be changed.** You see each value's chip, in its colour, and how many records use it. There are no buttons to change anything.
 
 ## Add a value
 
@@ -143,7 +143,7 @@ You see a message that starts with "Deleted". The value is removed from the list
 Hover over the button to see why:
 
 - **Used on 3 records. Deactivate it instead.** (with the actual number): records use this value, so you can only deactivate it.
-- **Required by Elula, so it can't be deactivated or deleted.**: the value is locked. See [Locked values](#locked-values).
+- **System Required**: the value is locked. See [Locked values](#locked-values).
 
 If someone uses the value after you open the list, Elula won't delete it and tells you how many records use it. The record count on the row updates.
 
