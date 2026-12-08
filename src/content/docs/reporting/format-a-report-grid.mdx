@@ -47,22 +47,19 @@ With only one group, there's nothing to nest, so Tree mode looks the same as Tab
 
 ## Add a totals row
 
-Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary rolled up across every group in the report.
+Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary worked out over every row in the report.
 
-## How subtotals and totals add up
+## What subtotals and totals show
 
-Tree group rows and the **Total** row work out each summary from the rows under them:
+A tree group row works out each summary from every report row in that group. The **Total** row works it out from every row in the report. Nothing is combined from the group rows:
 
 | Summary | Subtotal or total shows |
 |---|---|
-| **Count**, **Sum** | The values added up. |
-| **Min**, **Max** | The lowest or highest value, or the earliest or latest date. |
-| **Average** | Nothing. The cell shows a dash (—). |
+| **Count**, **Sum** | The count or sum over all the rows. |
+| **Average** | The average of all the rows, which can differ from an average of the group averages. |
+| **Min**, **Max** | The lowest or highest value, or the earliest or latest date, across all the rows. |
 
-An average can't be worked out from the averages of each group, so tree group rows and the **Total** row leave it blank. Point to the dash to see "Averages can't be combined across groups". The rows for each group still show their own average.
-
-> [!TIP]
-> To get the overall average, add a **Sum** and a **Count** of the same field. Divide the **Sum** on the **Total** row by its **Count**.
+For example, if one customer has 10 rows averaging $100 and another has 1 row of $1,000, the **Total** row's **Average** is $181.82, not $550.
 
 **Related tasks**
 
