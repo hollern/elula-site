@@ -43,7 +43,7 @@ If you don't name the report, Elula names it after the report type, with the dat
 
 ## Choose fields, filters, and sort
 
-The toolbar opens a panel for each part of the setup. **Changes take effect only when you choose Run Report.**
+The toolbar opens a panel for each part of the setup. Changes in **Fields**, **Filters**, **Sort**, and **Group & summarize** show in the results only after you run the report: see [Run your changes](#run-your-changes).
 
 - **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
 - **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a value. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, or **is on or after** for dates.
@@ -55,6 +55,22 @@ The toolbar opens a panel for each part of the setup. **Changes take effect only
 > Choose a field on every filter and sort you add, or remove it. A filter or sort without a field stops the report from loading.
 
 To open a record from the results, choose a name or reference in the table. To take the results into a spreadsheet, choose the download button next to **Run Report**: see [Export a standard report](/docs/reporting/export-a-standard-report).
+
+### Run your changes
+
+To show your changes to **Fields**, **Filters**, **Sort**, or **Group & summarize** in the results, choose **Run Report**, or press ⌘+Enter on a Mac or Ctrl+Enter on Windows. The shortcut works even while you're typing in a panel.
+
+Until you run them, the report shows that its results are out of date:
+
+- The results fade to grey. They're from your last run, and you can still scroll and read them.
+- A yellow bar above the results names what you've changed, such as "These results don't include your changes to fields and sort." The bar calls **Group & summarize** "grouping".
+- Each toolbar button with changes you haven't run has a small dot, and **Run Report** turns solid blue with a dot.
+
+To apply your changes, choose **Run Report** in the bar or the toolbar. To undo them, choose **Discard changes** in the bar: the panels go back to how they were at your last run, and the results stay as they are, without reloading.
+
+{/* TODO(screenshot): Standard report with an un-run sort change: faded results, the yellow bar with Discard changes and Run Report, a dot on the Sort button, and Run Report solid blue with a dot */}
+
+Changes to **Grid**, **Chart**, **KPI**, and **Format** show straight away, so they never make the results out of date.
 
 ## Save your changes
 
