@@ -1,0 +1,71 @@
+---
+title: Select and copy cells in a report
+description: Select cells in a standard report's grid, paste them into a spreadsheet, or check their count, sum, and average without exporting.
+section: Reporting
+order: 1101.65
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report. By default, that's the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles.
+</Callout>
+
+In a standard report's **Grid** view, you can select cells the way you would in a spreadsheet. Use it to paste part of a report into Excel or Google Sheets, such as one customer's monthly revenue, or to check a total without exporting the whole report. It works in both the **Tabular** and **Tree** layouts.
+
+## Select cells
+
+1. In the sidebar, choose **Reporting** › **Standard**, open a report, and choose **Run Report**.
+2. In the toolbar, make sure **Grid** (the table button) is selected.
+3. Click the first cell you want, then Shift+click the last one, or drag from one to the other. The cells in between are highlighted.
+
+{/* TODO(screenshot): Report grid with a block of cells highlighted across two amount columns, and the summary bar under the grid showing Count, Sum, Average, Min, and Max */}
+
+To change what's selected:
+
+| To | Do this |
+|---|---|
+| Add another block | Hold Ctrl (⌘ on a Mac) while you click or drag. |
+| Select whole rows | Click a row number. Shift+click another row number, or drag down the numbers, to select several rows. |
+| Select whole columns | Click a column heading. Shift+click another heading to select several columns. |
+| Select every cell | Press Ctrl+A (⌘+A on a Mac). |
+| Make the selection bigger or smaller | Press Shift and an arrow key to move the selection's edge one cell. Add Ctrl (⌘ on a Mac) to go to the edge of the grid. |
+| Go back to one cell | Press Escape, or click a cell. |
+
+- Row numbers show when **Show row headers** is on in the **Layout** panel, which it is unless someone turned it off. See [Format a report's grid](/docs/reporting/format-a-report-grid).
+- In the **Tree** layout, Shift+→ and Shift+← make the selection bigger or smaller. They don't open or close a group.
+- The **Total** row can't be selected.
+- The selection clears when you run the report again. It isn't saved with the view.
+
+## Copy cells into a spreadsheet
+
+1. Select the cells.
+2. Press Ctrl+C (⌘+C on a Mac). To add the column headings as the first row, press Ctrl+Shift+C (⌘+Shift+C on a Mac) instead.
+3. Paste into Excel or Google Sheets. Each value goes into its own cell, in the same rows and columns as in the grid.
+
+What gets copied:
+
+- **Values as the grid shows them**, such as $1,250.00 or Mar 2026.
+- **Rows you've scrolled past.** Everything selected is copied, not only the rows on screen.
+- **Several blocks as one.** Elula copies one rectangle that covers every block, and leaves the cells between the blocks empty.
+- **No row numbers.**
+- **In the Tree layout, only the rows you can see.** Rows inside a closed group aren't copied. Open the groups first, with the arrow next to each group or, if it's shown, **Expand all**. Group rows are copied with their subtotals.
+
+To get every row that matches the report's filters, with amounts as numbers and dates as dates, export the report instead. See [Export a standard report](/docs/reporting/export-a-standard-report).
+
+## Check a count, sum, and average
+
+With two or more cells selected, a bar under the grid shows:
+
+| Item | What it shows |
+|---|---|
+| **Count** | How many selected cells aren't empty. |
+| **Sum**, **Average**, **Min**, **Max** | Worked out from the amounts, numbers, and percentages in the selection. Text and dates are only counted. Shown only when the selection holds at least one of these values. |
+
+If all the values share a format, such as the same currency, the bar uses that format. Otherwise it shows plain numbers, such as 1,234.57.
+
+The bar leaves out the **Total** row and, in the **Tree** layout, the group rows, so subtotals aren't added in twice. For example, select a whole **Sum of Line Total** column in a tree grouped by customer, and **Sum** adds up the rows inside the groups, not those rows plus each customer's subtotal.
+
+**Related tasks**
+
+- [Format a report's grid](/docs/reporting/format-a-report-grid)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
