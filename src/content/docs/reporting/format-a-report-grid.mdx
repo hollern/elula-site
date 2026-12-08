@@ -1,0 +1,71 @@
+---
+title: Format a report's grid
+description: Nest grouped rows in a tree with subtotals, add a totals row, and set the row height, gridlines, and row numbers for a view.
+section: Reporting
+order: 1101.6
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can change its layout. To save the layout in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
+</Callout>
+
+The **Layout** panel changes how a report's grid reads: row height, gridlines, and row numbers. On a grouped report, it can also nest the groups in a tree with subtotals, or add a totals row. The layout is saved with the view.
+
+## Change the layout
+
+1. Open a standard report.
+2. In the toolbar, next to **Views**, make sure **Grid** (the table button) is selected.
+3. Choose the paintbrush button next to it. Its tooltip reads **Layout**.
+4. Change the settings below. The grid updates straight away, without **Run Report**.
+5. To keep the layout, choose **Save View**.
+
+| Setting | What it does |
+|---|---|
+| **Mode** | **Tabular** shows one row per group. **Tree** nests the groups (see below). Shown only on a grouped report. |
+| **Row height** | From **XS** to **XL**. **S** is the standard height. |
+| **Densify headers** | Makes the column headings shorter, with smaller text. |
+| **Vertical**, **Horizontal** | Under **Gridlines**: show or hide the lines between columns and between rows. |
+| **Show row headers** | Shows the row numbers down the left side. |
+| **Show expand/collapse buttons** | In **Tree** mode, adds **Expand all** and **Collapse all** above the grid. |
+| **Show totals on first row** | Adds a **Total** row under the column headings. Shown only on a grouped report with at least one summary. |
+
+**Mode** and **Show totals on first row** appear once you've grouped the report and chosen **Run Report**. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+
+## Nest grouped rows in a tree
+
+Tree mode shows each top-level group as a bold row with its subtotals, and the rows that make it up underneath. For example, group **Invoices with Line Items** by **Customer Name**, then by **Invoice Date** by **Month**, with the **Sum** of **Line Total**. In Tree mode, each customer's row shows their total revenue, and opens to show their revenue month by month.
+
+1. In **Group & summarize**, add two or more groups, add your summaries, then choose **Run Report**.
+2. Open **Layout** and, under **Mode**, choose **Tree**.
+3. Choose the arrow next to a group to open or close it, or use **Expand all** and **Collapse all**.
+
+{/* TODO(screenshot): Grid in Tree mode, grouped by Customer Name then Invoice Date (Month), one customer expanded, with the Layout panel open */}
+
+Groups nest in the order they're listed under **Group by**. Top-level groups start open. The rows inside a group show only their own group's value, such as the month, because the customer is on the row above.
+
+With only one group, there's nothing to nest, so Tree mode looks the same as Tabular.
+
+## Add a totals row
+
+Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary rolled up across every group in the report.
+
+## How subtotals and totals add up
+
+Tree group rows and the **Total** row work out each summary from the rows under them:
+
+| Summary | Subtotal or total shows |
+|---|---|
+| **Count**, **Sum** | The values added up. |
+| **Min**, **Max** | The lowest or highest value, or the earliest or latest date. |
+| **Average** | Nothing. The cell shows a dash (—). |
+
+An average can't be worked out from the averages of each group, so tree group rows and the **Total** row leave it blank. Point to the dash to see "Averages can't be combined across groups". The rows for each group still show their own average.
+
+> [!TIP]
+> To get the overall average, add a **Sum** and a **Count** of the same field. Divide the **Sum** on the **Total** row by its **Count**.
+
+**Related tasks**
+
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
+- [Create a standard report](/docs/reporting/create-a-standard-report)

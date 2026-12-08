@@ -1,0 +1,92 @@
+---
+title: Show a report as a chart or KPIs
+description: Turn a report's summaries into a column, bar, line, combo, pie, or donut chart, or into KPI cards, and save it with the view.
+section: Reporting
+order: 1101.7
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can show it as a chart or KPIs. To save the chart or KPIs in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
+</Callout>
+
+A report view can show its summaries as a chart, such as revenue by month in columns, or as KPI cards, such as this month's revenue as a headline number. The chart or KPI setup is saved with the view, so the view opens the same way next time.
+
+## Before you start
+
+Charts and KPIs show a report's summaries, so the view needs at least one. In **Group & summarize**, add a summary, such as the **Sum** of **Line Total**, then choose **Run Report**. Until then, **Chart** and **KPI** are greyed out, with the tooltip "Add a summary in Group & summarize to use charts and KPIs". See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+
+Only number summaries can be shown: a **Count**, or a **Sum**, **Average**, **Min**, or **Max** of a number or amount. A **Min** or **Max** of a date is left out of charts and KPIs.
+
+## Show a report as a chart
+
+1. Open a standard report that has a summary. For example, group **Invoices with Line Items** by **Invoice Date** by **Month**, add the **Sum** of **Line Total**, and choose **Run Report**.
+2. In the toolbar, next to **Views**, choose **Chart**.
+3. To change the chart, choose the paintbrush button next to it. Its tooltip reads **Format chart**.
+4. To keep the chart, choose **Save View**.
+
+{/* TODO(screenshot): Revenue by month shown as a column chart, with the Format chart panel open */}
+
+Each group is one point along the chart, and each summary is one series. Without a group, the chart shows a single **Total**. The chart follows the report's sort, so to read months from left to right, sort by **Invoice Date (Month)** ascending.
+
+Format changes show straight away. Changes to **Group & summarize**, filters, or sort show in the chart after you choose **Run Report**.
+
+### Format chart settings
+
+| Setting | What it does |
+|---|---|
+| **Chart type** | **Column**, **Bar**, **Line**, **Combo**, **Pie**, or **Donut**. |
+| **Category** | The group shown along the chart. Shown only when the report is grouped by more than one field. Each point is labelled with the other groups' values too, such as "Acme · Mar 2026". |
+| **Series** | One line per summary. Choose the eye button to hide or show it, and the colour square to pick one of eight colours. |
+| **Stacked** | Stacks the series on top of each other instead of side by side. For **Column**, **Bar**, and **Combo** charts. |
+| **Show legend** | Shows the series names. |
+| **Show labels** | Shows each value on the chart. |
+
+**Pie** and **Donut** charts show only the first visible series. To chart a different summary, hide the series above it.
+
+On a **Combo** chart, each visible series has two more choices: draw it as a column or a line, and put it on the **Left** or **Right** axis. The first series starts as columns and the rest as lines. A series in a different format from the first, such as a count next to an amount, starts on the right axis.
+
+If you hide every series, the chart shows **Every series is hidden** until you show one again.
+
+## Show a report as KPIs
+
+1. Open a standard report that has a summary.
+2. In the toolbar, next to **Views**, choose **KPI**.
+3. To change the cards, choose the paintbrush button next to it. Its tooltip reads **Format KPI**.
+4. To keep the KPIs, choose **Save View**.
+
+{/* TODO(screenshot): KPI view of revenue by month, sorted newest first, with a trend line and the Format KPI panel open */}
+
+There's one card for each summary, named after it, such as **Sum of Line Total**. What the card shows depends on the grouping:
+
+- **No group:** the summary for the whole report.
+- **Grouped:** the first row in the report's current sort, with that row's group under the value.
+
+To show the latest month, sort by the month column descending, such as **Invoice Date (Month)**, then choose **Run Report**. To show your biggest customer, group by **Customer Name** and sort by **Sum of Line Total** descending.
+
+A KPI card shows one row's own value, so averages show as normal. They're only blank on the grid's tree and total rows (see [Format a report's grid](/docs/reporting/format-a-report-grid#how-subtotals-and-totals-add-up)).
+
+### Format KPI settings
+
+| Setting | What it does |
+|---|---|
+| **Layout** | **Single value** shows one value per card. **Multiple lines** also lists every group's value under it. |
+| **Orientation** | **Horizontal** places the cards side by side. **Vertical** stacks them. |
+| **Show multiple values as a trend** | Adds a small trend line across the groups, and the change from the next row, such as "vs Feb 2026". |
+| **Description** | Text shown under the cards, up to 500 characters. |
+
+**Multiple lines** and trends need a group, because each group becomes a line or a point on the trend. The trend line always ends on the right at the value shown on the card, so when you sort newest first, it reads from oldest to newest.
+
+## Save a chart or KPI view
+
+- **Save View** saves the view as a chart or KPIs, with its format settings. Format changes don't highlight **Run Report**, so remember to save them.
+- Choose **Save View** before you switch to another view, or your format changes are lost.
+- **Duplicate** keeps the chart or KPI setup as last saved. **New view** starts as a grid. On a new report, **Save & Run** keeps them too.
+- **Save As** copies the report with its views as they were last saved. On someone else's report, where **Save View** isn't available, choose **Save As** first, then set up the chart or KPIs in your copy.
+- If you remove every summary, the view shows the grid. Add a summary back and choose **Run Report** to see the chart or KPIs again.
+- Reports shown on record pages, such as the **Transactions** tab on a vendor or customer, always show the grid.
+
+**Related tasks**
+
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Format a report's grid](/docs/reporting/format-a-report-grid)
+- [Create a standard report](/docs/reporting/create-a-standard-report)
