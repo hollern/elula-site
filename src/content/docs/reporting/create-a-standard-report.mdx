@@ -43,49 +43,74 @@ If you don't name the report, Elula names it after the report type, with the dat
 
 ## Choose fields, filters, and sort
 
-The toolbar opens a panel for each part of the setup. **Changes take effect only when you choose Run Report.**
+The toolbar opens a panel for each part of the setup. Changes in **Fields**, **Filters**, **Sort**, and **Group & summarize** show in the results only after you run the report: see [Run your changes](#run-your-changes).
 
 - **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
 - **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a value. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, or **is on or after** for dates.
 - **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
-- **Group & summarize** (Σ): group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+- **Group & summarize**: group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+- **Grid**, **Chart**, **KPI**, and **Format**: show the view as a table, a chart, or KPI cards, and format it. These changes show straight away. See [Format a report's grid](/docs/reporting/format-a-report-grid) and [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis).
 
 > [!WARNING]
 > Choose a field on every filter and sort you add, or remove it. A filter or sort without a field stops the report from loading.
 
-To open a record from the results, choose a name or reference in the table.
+To open a record from the results, choose a name or reference in the table. To take the results into a spreadsheet, choose the download button next to **Run Report**: see [Export a standard report](/docs/reporting/export-a-standard-report).
+
+### Run your changes
+
+To show your changes to **Fields**, **Filters**, **Sort**, or **Group & summarize** in the results, choose **Run Report**, or press ⌘+Enter on a Mac or Ctrl+Enter on Windows. The shortcut works even while you're typing in a panel.
+
+Until you run them, the report shows that its results are out of date:
+
+- The results fade to grey. They're from your last run, and you can still scroll and read them.
+- A yellow bar above the results names what you've changed, such as "These results don't include your changes to fields and sort." The bar calls **Group & summarize** "grouping".
+- Each toolbar button with changes you haven't run has a small dot, and **Run Report** is highlighted, with a dot.
+
+To apply your changes, choose **Run Report** in the bar or the toolbar. To undo them, choose **Discard changes** in the bar: the panels go back to how they were at your last run, and the results stay as they are, without reloading.
+
+{/* TODO(screenshot): Standard report with an un-run sort change: faded results, the yellow bar with Discard changes and Run Report, a dot on the Sort button, and Run Report highlighted (filled) with a dot */}
+
+Changes to **Grid**, **Chart**, **KPI**, and **Format** show straight away, so they never make the results out of date.
 
 ## Save your changes
 
 You can save changes to a report you created, and an administrator can change any shared report. Reports you create are visible only to you, and copies of a shared report are shared too.
 
-- **Save View** saves the setup you last ran. Choose **Run Report** first, then **Save View**.
-- **Save As** saves a copy of the report under a new name, with all its views and their grouping.
+- **Save view** saves the open view as the report shows it after your last **Run Report**, with its format settings. Changes in a side panel that you haven't run aren't saved, so choose **Run Report** first.
+- To save a copy, choose the arrow next to **Save view**, then **Save as new report…**. Enter a **Report name** and choose **Save Report**. The copy gets all the report's views. The view you have open keeps what you see now, including changes you haven't saved, and the copy opens on that view.
 - To rename a report, edit its name in the header.
 
-On someone else's shared report, you can still change the fields, filters, sort, and grouping and run it, but only for yourself. The name can't be edited and **Save View** is unavailable. Choose **Save As** to keep your setup as your own copy.
+On a report you can change, while the open view has changes you haven't saved, **Save view** is highlighted and the views button at the start of the toolbar shows a dot.
+
+{/* TODO(screenshot): Report header and toolbar with unsaved changes: Save view highlighted, the dot on the views button, and the Save view menu open showing Save as new report… */}
+
+On someone else's shared report, you can still change the fields, filters, sort, grouping, and format and run it, but only for yourself. The name can't be edited and **Save view** is greyed out. To keep your setup, choose **Save as new report…** from the **Save view** menu: your copy keeps the setup the report shows now.
 
 ## Use views
 
-A report can have several views, each with its own fields, filters, sort, and grouping. Open **Views** in the toolbar to switch between them. For example, keep a detailed view and a "Revenue by customer" view in the same report.
+A report can have several views, each with its own fields, filters, sort, grouping, and display as a grid, chart, or KPIs. To switch between them, choose the views button at the start of the toolbar. It shows the open view's name. For example, keep a detailed view and a "Revenue by customer" view in the same report.
 
 From a view's ⋯ menu, choose **New view**, **Duplicate**, **Rename**, **Set as default**, or **Delete**. A report opens on its default view. On someone else's report, you can switch views but not change them.
+
+If the open view has changes you haven't saved, switching views, **New view**, and **Duplicate** first ask **Discard changes to "…"?**, naming the view. Choose **Cancel** to go back and save them, or **Discard changes** to go ahead without them.
 
 ## Organize reports in folders
 
 **Standard Reports** also lists queries saved from the Query Console, marked **EQL query**. They open as query results, without views. See [Save a query as a report](/docs/reporting/save-a-query-as-a-report).
 
-On **Standard Reports**, choose **New Folder** to group your reports. To create a report in a folder, open the folder, then choose **New Report**: **Save & Run** saves it there. If the folder was deleted or made private in the meantime, choose **Save to top level**. To move a report, choose its ⋯ menu, then **Move to Folder**. The menu appears only on reports you can change. Folders are private to you.
+On **Standard Reports**, choose **New Folder** to group your reports. To create a report in a folder, open the folder, then choose **New Report**: **Save & Run** saves it there. If the folder was deleted or made private in the meantime, choose **Save to top level**. On a report, the line above its name shows its folder, or **Standard Reports** at the top level, and the report type. Choose the folder to go back to it. To move a report, choose its ⋯ menu, then **Move to Folder**. The menu appears only on reports you can change. Folders are private to you.
 
 ## Standard reports FAQ
 
 ### Can I change the Vendor Transactions and Customer Transactions reports?
 
-These two reports come with Elula. They also power the **Transactions** tab on every vendor and customer, so don't change their default view. To change one, open it and choose **Save As** to make a copy. The copy is visible to everyone in your organization.
+These two reports come with Elula. They also power the **Transactions** tab on every vendor and customer, so don't change their default view. To change one, open it, choose the arrow next to **Save view**, then **Save as new report…** to make a copy. The copy is visible to everyone in your organization.
 
 **Related tasks**
 
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
 - [View financial statements](/docs/reporting/view-financial-statements)
 - [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
 - [Reporting overview](/docs/reporting)

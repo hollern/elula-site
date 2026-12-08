@@ -14,7 +14,7 @@ Group & summarize turns a report's rows into one row per value, with totals. For
 ## Group and summarize a report
 
 1. Open a standard report, or create one (see [Create a standard report](/docs/reporting/create-a-standard-report)).
-2. In the toolbar, choose **Group & summarize** (the Σ button).
+2. In the toolbar, choose **Group & summarize**.
 3. Under **Group by**, choose **Add group**, then pick a field. The report shows one row for each value of that field. Add more groups to break the rows down further, such as by customer, then by item.
 4. For a date field, choose how to group it under **By**: **Exact date**, **Day**, **Week**, **Month**, **Quarter**, or **Year**.
 5. Under **Summaries**, choose **Add summary**, pick a summary such as **Sum**, then pick a field.
@@ -24,7 +24,7 @@ Group & summarize turns a report's rows into one row per value, with totals. For
 
 The results show your groups first, then one column per summary, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. Months read like "Mar 2026", quarters like "Q1 2026", and weeks like "Week of Mar 2, 2026". Weeks start on Monday.
 
-The Σ button shows how many groups and summaries the report is using. To remove one, choose **X** next to it, then **Run Report**.
+**Group & summarize** shows how many groups and summaries the report is using. To remove one, choose **X** next to it, then **Run Report**.
 
 To get a single row of totals for the whole report, add summaries without a group.
 
@@ -42,6 +42,10 @@ Elula offers only the summaries that suit the field. If you change a summary's f
 > [!WARNING]
 > In reports with line items, each row is one line, so details from the order or invoice itself repeat on every line. The **Sum** of **Grand Total** in **Invoices with Line Items** adds each invoice's total once per line, and a **Count** counts lines, not invoices. Sum a line field, such as **Line Total**, instead.
 
+## Show the results as a chart, KPIs, or a tree
+
+Once a report has a summary, you can show the view as a chart or as KPI cards: see [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis). To nest groups with subtotals, or add a **Total** row, see [Format a report's grid](/docs/reporting/format-a-report-grid).
+
 ## How filters and sort work with grouping
 
 - **Filters apply first**, then the remaining rows are grouped. For example, filter **Invoice Date** to this year, then group by **Customer Name** to see this year's revenue by customer.
@@ -51,24 +55,27 @@ Elula offers only the summaries that suit the field. If you change a summary's f
 
 ## Go back to the detailed rows
 
-In **Group & summarize**, choose **Clear grouping**. The report goes back to its normal rows straight away, without **Run Report**, and sorts on the grouped columns are removed. To keep the view ungrouped, choose **Save View**.
+In **Group & summarize**, choose **Clear grouping**. The report goes back to its normal rows straight away, without **Run Report**, and sorts on the grouped columns are removed. To keep the view ungrouped, choose **Save view**.
 
 ## Keep a detail view and a summary view
 
 The grouping is saved with the view, so one report can have its detailed view and a summary view, such as "Revenue by customer".
 
-1. Open **Views** in the toolbar.
+1. Choose the views button at the start of the toolbar. It shows the open view's name.
 2. From a view's ⋯ menu, choose **Duplicate** to start from that view as last saved, or **New view** to start from scratch. Elula switches to the new view.
 3. Set up **Group & summarize**, then choose **Run Report**.
-4. Choose **Save View**.
+4. Choose **Save view**.
 5. From the new view's ⋯ menu, choose **Rename** and give it a name such as "Revenue by customer".
 
-Selecting a view in **Views** brings back its grouping. **Duplicate** and **Save As** keep the grouping, and so does **Save & Run** when you save a new report.
+Selecting a view in the **Views** panel brings back its grouping, and its chart, KPI, or grid layout. **Duplicate** and **Save as new report…** keep the grouping, and so does **Save & Run** when you save a new report.
 
 If the report shows **Couldn't run this report**, read the reason below it. Change or clear the grouping, then choose **Run Report**, or choose **Try again**.
 
 **Related tasks**
 
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
+- [Format a report's grid](/docs/reporting/format-a-report-grid)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
 - [Create a standard report](/docs/reporting/create-a-standard-report)
 - [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
 - [Reporting overview](/docs/reporting)

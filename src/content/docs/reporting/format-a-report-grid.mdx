@@ -1,0 +1,72 @@
+---
+title: Format a report's grid
+description: Nest grouped rows in a tree with subtotals, add a totals row, and set the row height, gridlines, and row numbers for a view.
+section: Reporting
+order: 1101.6
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can change its layout. To save the layout in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
+</Callout>
+
+The **Layout** panel changes how a report's grid reads: row height, gridlines, and row numbers. On a grouped report, it can also nest the groups in a tree with subtotals, or add a totals row. The layout is saved with the view.
+
+## Change the layout
+
+1. Open a standard report.
+2. In the toolbar, make sure **Grid** (the table button) is selected.
+3. Choose **Format** next to it. The **Layout** panel opens.
+4. Change the settings below. The grid updates straight away, without **Run Report**.
+5. To keep the layout, choose **Save view**.
+
+| Setting | What it does |
+|---|---|
+| **Mode** | **Tabular** shows one row per group. **Tree** nests the groups (see below). Shown only on a grouped report. |
+| **Row height** | From **XS** to **XL**. **S** is the standard height. |
+| **Densify headers** | Makes the column headings shorter, with smaller text. |
+| **Vertical**, **Horizontal** | Under **Gridlines**: show or hide the lines between columns and between rows. |
+| **Show row headers** | Shows the row numbers down the left side. |
+| **Show expand/collapse buttons** | In **Tree** mode, adds **Expand all** and **Collapse all** above the grid. |
+| **Show totals on first row** | Adds a **Total** row under the column headings. Shown only on a grouped report with at least one summary. |
+
+**Mode** and **Show totals on first row** appear once you've grouped the report and chosen **Run Report**. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+
+## Nest grouped rows in a tree
+
+Tree mode shows each top-level group as a bold row with its subtotals, and the rows that make it up underneath. For example, group **Invoices with Line Items** by **Customer Name**, then by **Invoice Date** by **Month**, with the **Sum** of **Line Total**. In Tree mode, each customer's row shows their total revenue, and opens to show their revenue month by month.
+
+1. In **Group & summarize**, add two or more groups, add your summaries, then choose **Run Report**.
+2. Choose **Format** and, in the **Layout** panel under **Mode**, choose **Tree**.
+3. Choose the arrow next to a group to open or close it, or use **Expand all** and **Collapse all**.
+
+{/* TODO(screenshot): Grid in Tree mode, grouped by Customer Name then Invoice Date (Month), one customer expanded, with the Layout panel open */}
+
+Groups nest in the order they're listed under **Group by**. Top-level groups start open. The rows inside a group show only their own group's value, such as the month, because the customer is on the row above.
+
+With only one group, there's nothing to nest, so Tree mode looks the same as Tabular.
+
+## Add a totals row
+
+Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary worked out over every row in the report.
+
+## What subtotals and totals show
+
+A tree group row works out each summary from every report row in that group. The **Total** row works it out from every row in the report. Nothing is combined from the group rows:
+
+| Summary | Subtotal or total shows |
+|---|---|
+| **Count**, **Sum** | The count or sum over all the rows. |
+| **Average** | The average of all the rows, which can differ from an average of the group averages. |
+| **Min**, **Max** | The lowest or highest value, or the earliest or latest date, across all the rows. |
+
+For example, if one customer has 10 rows averaging $100 and another has 1 row of $1,000, the **Total** row's **Average** is $181.82, not $550.
+
+Exports don't include subtotal or **Total** rows: see [Export a standard report](/docs/reporting/export-a-standard-report).
+
+**Related tasks**
+
+- [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells)
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Create a standard report](/docs/reporting/create-a-standard-report)
