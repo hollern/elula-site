@@ -56,6 +56,8 @@ Use an import when you have many vendors to add at once.
 
 The result tells you how many vendors were created. If some rows failed, it lists each one by row number. For example, a row with no name shows "Row 4: Vendor Name is required". Fix those rows in your file and import them again.
 
+If your role can't edit some vendor fields, the template leaves them out, and a file with a column for one of them is refused with a message naming the column. Remove that column and choose the file again. See [Hide fields or make them read only](/docs/getting-started/manage-users-and-roles#hide-fields-or-make-them-read-only).
+
 > [!TIP]
 > Import only the rows that failed. Every row you import creates a new vendor, so importing the whole file again can add vendors twice.
 
