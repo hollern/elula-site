@@ -58,3 +58,10 @@ Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui.
 - `docs/mdx.md`: read before changing `next.config.ts` MDX options, `src/mdx-components.tsx` or `src/lib/mdx/`. Covers the `@next/mdx` pipeline, local plugins (callouts, code blocks, TOC), the MDX → Markdown export (`src/lib/mdx/to-markdown.ts`), Turbopack plugin rules, caching and front matter validation.
 - `docs/content-authoring.md`: the contract for writing blog and docs MDX (file paths, front matter, callouts, code, allowed components, MDX syntax rules). Update it whenever the schema or the components map changes.
 - `docs/ui-primitives-plan.md`: the original plan for the baseline primitives, now implemented.
+
+## Cross-Project Coordination
+This repository is coordinated by the overseer at `/Users/conor/Overseer/elula-overseer`. When working as the `documentation` (product docs) or `marketing` (marketing pages, blog) agent, follow `/Users/conor/Overseer/elula-overseer/coordination/messaging-protocol.md`:
+- At session start, read your inbox: `/Users/conor/Overseer/elula-overseer/coordination/messages/<documentation|marketing>/`.
+- Need something from another codebase? Message its owning agent (`/Users/conor/Overseer/elula-overseer/coordination/agent-registry.md`) instead of editing that repository.
+- Before finishing, resolve handled messages, write a handoff (`/Users/conor/Overseer/elula-overseer/templates/agent-handoff.md`) for work another agent depends on, and update your task in `/Users/conor/Overseer/elula-overseer/coordination/work-assignments.md`.
+- Changes to an API or shared data shape another codebase consumes must also update `/Users/conor/Overseer/elula-overseer/coordination/integration-contracts.md`.
