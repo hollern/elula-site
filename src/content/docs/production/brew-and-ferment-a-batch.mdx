@@ -16,12 +16,85 @@ As you brew, move the batch to each new status and record what happens on its ta
 
 ## Move a batch through brew day and fermentation
 
-1. Open the batch from **Production** › **Batches**.
-2. When brewing starts, choose **Start Brew**, then confirm with **Start Brew**. The batch moves to **Brewing**.
-3. When brew day is done, choose **Complete Brew**, then confirm with **Complete Brew**. The batch moves to **Brewed**. If the batch has no **Brew Date** yet, Elula sets it to today.
-4. When fermentation starts, choose **Start Fermentation**, then confirm with **Start Fermentation**. The batch moves to **Fermenting**.
+Each step has a button at the top of the batch. The button opens a short form, already filled in with suggested values, that records what you know at that moment. Only the next step's button appears, so you can't skip a status. For what each status means, see [Batch statuses and lifecycle](/docs/production/batch-statuses-and-lifecycle).
 
-Elula shows **Batch updated** after each step. Only the next step's button appears, so you can't skip a status. For what each status means, see [Batch statuses and lifecycle](/docs/production/batch-statuses-and-lifecycle).
+Every form has a date and time for when the step happened, such as **Started at**. It starts at now. If you're recording the step later, change it: it can't be in the future or before the batch's previous step.
+
+### Start brewing
+
+1. Open the batch from **Production** › **Batches**. It must be **Planned**.
+2. Choose **Start Brew**.
+3. Check the **Brewer**. It starts with the batch's brewer, or with you.
+4. Check the **Planned volume** and its unit. It starts with the batch's planned volume, or the recipe's batch size.
+5. Choose **Start Brew**.
+
+Elula shows **Brew started**, and the batch moves to **Brewing**.
+
+### Complete brew day
+
+1. When brew day is done, choose **Complete Brew**.
+2. Check the **Brew date**. It starts at the day you started the brew, or the batch's brew date, or today.
+3. Enter the **Volume into fermenter**: the knockout volume. It starts at the planned volume. It's required unless the batch already has one, and it's where the batch's volume balance starts.
+4. Optionally, enter the **Original gravity (OG)**. If the recipe has a target, the field shows it, such as "Target OG 1.056".
+5. If you lost volume in the brewhouse, switch on **Record a brewhouse loss**. Choose the **Stage** (it starts at **Boil**), enter the **Volume lost**, and optionally a **Loss reason**. Elula adds it to the batch's **Losses** tab.
+6. If you knock out straight into the fermenter, switch on **Transfer to fermenter now** and choose the **Tank**. See [Choose the fermenter](#choose-the-fermenter).
+7. Optionally, add **Notes**. They appear on the batch's **Timeline**.
+8. Choose **Complete Brew**.
+
+Elula shows **Brew completed**, and the batch moves to **Brewed**. With **Transfer to fermenter now** on, Elula also moves the batch into the tank, and **Start Fermentation** keeps it there.
+
+**Record a brewhouse loss** appears only if your role can record losses, and **Transfer to fermenter now** only if it can move batches into tanks.
+
+{/* TODO(screenshot): Complete brew form with Volume into fermenter, OG with its target hint, and Transfer to fermenter now switched on */}
+
+### Start fermentation
+
+1. When fermentation starts, choose **Start Fermentation**.
+2. Check the **Fermenter**. The tank booked for the batch is already picked and labelled **Booked**. Choose another tank if the beer is going somewhere else. See [Choose the fermenter](#choose-the-fermenter).
+3. Check **Moved in at**: when the beer went into the tank and fermentation started.
+4. Optionally, enter the **Starting temperature** and choose **°F** or **°C**.
+5. Choose **Start Fermentation**.
+
+Elula shows **Fermentation started**. The batch moves to **Fermenting** and into the tank, and the move shows on the batch's **Tank** tab and on the **Planner**.
+
+If the batch is already in a tank, for example because you used **Transfer to fermenter now**, the form shows **Stays in** and the tank's name instead. To use a different tank, choose **Choose another tank**.
+
+{/* TODO(screenshot): Start fermentation form with the booked tank picked and labelled Booked, and a tank greyed out as Occupied */}
+
+### Choose the fermenter
+
+The tank list in **Start Fermentation**, and in **Complete Brew** with **Transfer to fermenter now** on, shows every active tank with a label:
+
+| Label | What it means |
+|---|---|
+| **Booked** | This batch's booking. Picking it uses that booking. |
+| **Free** | No batch is in the tank or booked for it. |
+| **Booked by BATCH-000012 from Dec 1, 2026** | Another batch is booked from that date. If the date is later than today, you can still pick it. |
+| **Occupied by BATCH-000009** | Another batch is still in the tank. You can't pick it. |
+| **Current tank** | The batch is already in this tank. |
+| **Booked · occupied by BATCH-000009** | This batch's booking, but the earlier batch hasn't been moved out yet. You can't pick it until it is. |
+
+- Tanks you can't pick are greyed out: occupied tanks, and tanks another batch has booked from today or earlier.
+- The list shows fermenters and unitanks. To see your other tanks, switch on **Show all tank types**.
+- If your role can move batches in but can't book tanks, tanks that would need a new booking are greyed out with "You can't book tanks, so this one can't be picked." You can still pick the batch's own booked tank.
+- If your role can't move batches into tanks, the form says "You don't have permission to move batches into tanks. Ask an administrator." If the batch isn't in a tank yet, you can't start fermentation until someone who can does it.
+- If you pick a tank the batch isn't booked for, Elula books it for you, starting on the move-in date and lasting the recipe's **Fermentation Days** (14 days if the recipe doesn't set them). The tank's second line shows the end date, such as "Booked until Dec 8, 2026". If another batch is booked on that tank later, the new booking ends on the day theirs starts.
+
+**If the booked tank still holds an earlier batch**, the form says, for example, "FV-3 is still occupied by BATCH-000009. Move it out to use this booking, or choose another tank." If the tank is empty, choose **Move BATCH-000009 out**, fill in the **Move out** form, and choose **Move out**. The booked tank then becomes available, and it's picked for you unless you've already picked another tank. If your role can't move batches out of tanks, ask someone who can, or choose another tank. For the **Move out** form, see [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
+
+### If a step won't save
+
+The form stays open, the message appears next to the field or at the top of the form, and nothing on the batch changes.
+
+- **Volume into fermenter is required**: enter the knockout volume.
+- **Choose a tank**: pick a tank in the list.
+- **Enter the volume lost**: enter the brewhouse loss, or switch off **Record a brewhouse loss**.
+- **Started at can't be in the future**, or the same for **Completed at** or **Moved in at**: choose a time that has already passed.
+- A message such as **Moved in at can't be before the previous step**, followed by a date and time: choose that time or later.
+- A message such as **FV-3 already holds batch BATCH-000009. Move it out first.**: another batch is still recorded in that tank. Move it out if the tank is empty, or choose another tank. The tank list refreshes.
+- A message such as **FV-3 is booked for BATCH-000012 from 2026-12-01 to 2026-12-14.**: another batch's booking covers the move-in date. Choose another tank, or change the other booking on the **Planner**.
+- **This booking has already been moved in.**: someone else moved the batch in first. The tank list refreshes.
+- A message such as **You don't have permission to book tanks or move batches into them, so nothing was saved. Ask an administrator, or leave that part out.**: your role can't do part of this step. Leave that part out, such as the brewhouse loss, or ask your administrator.
 
 To finish the batch, see [Complete and close a batch](/docs/production/complete-and-close-a-batch).
 
@@ -65,7 +138,7 @@ Elula shows **Yeast pitch recorded**.
 
 Elula shows **Conditioning log created**.
 
-### If an entry won't save
+### If a tab entry won't save
 
 - **\<Field\> is required**, such as **Log Date is required**: fill in the field.
 - A message that starts with **Failed to**, such as **Failed to record yeast pitch. Please try again.**: check that you have one of the roles above. If you don't, Elula also shows **You don't have permission to perform this action.**

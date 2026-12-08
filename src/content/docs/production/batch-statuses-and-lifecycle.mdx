@@ -1,6 +1,6 @@
 ---
 title: Batch statuses and lifecycle
-description: What each batch status means, which button moves a batch on, and what changes at each step.
+description: What each batch status means, which button moves a batch on, and what each step records.
 section: Production
 order: 309
 ---
@@ -17,9 +17,9 @@ You can move a batch to **Cancelled** from any status before **Closed**.
 |---|---|---|
 | **Planned** | You create the batch with **New Batch**. | The brew is planned but hasn't started. |
 | **Brewing** | **Start Brew** | Brew day is underway. |
-| **Brewed** | **Complete Brew** | Brew day is done. If the batch has no **Brew Date**, Elula sets it to today. |
-| **Fermenting** | **Start Fermentation** | The beer is fermenting. |
-| **Packaged** | **Complete** | The batch is packaged and ready for distribution. If it has no **Packaged Date**, Elula sets it to today. The batch stays in its tank until you move it out. |
+| **Brewed** | **Complete Brew** | Brew day is done. The batch has its brew date and the volume that went into the fermenter. |
+| **Fermenting** | **Start Fermentation** | The beer is fermenting, and the batch is in its fermenter. |
+| **Packaged** | **Complete** | The batch is packaged and ready for distribution. It stays in its tank unless you said the tank is empty. |
 | **Closed** | **Close Batch** | The batch is finished and locked. This can't be undone. Elula frees its tank. |
 | **Cancelled** | **Cancel Batch**, in the **⋯** menu | The batch was stopped. It's locked and can't be resumed. Elula frees its tank. |
 
@@ -28,27 +28,42 @@ You can move a batch to **Cancelled** from any status before **Closed**.
 ## How a batch moves to the next status
 
 - The buttons are at the top of the batch. Only the button for the next step appears, so you can't skip a status or go back to an earlier one.
-- Each button asks you to confirm. Then Elula shows **Batch updated** and the new status.
-- Each step adds an entry to the batch's **Timeline** tab, such as **Brew Started** or **Fermentation Started**, with the date and time. Elula records these entries itself. You can't add, change, or delete them.
+- Each button opens a short form, already filled in with suggested values, for what you know at that moment. Elula saves the new status and everything in the form together. If something can't be saved, the form stays open, says what's wrong, and nothing on the batch changes.
+- After each step, Elula shows a message such as **Brew started** or **Batch closed**.
+- Each step adds an entry to the batch's **Timeline** tab, such as **Brew Started** or **Fermentation Started**, with the date and time. The entry also shows what the step recorded, such as "OG 1.056 · 15 bbl · Tank FV-3 · Booking created", then any notes or reason. Elula records these entries itself. You can't add, change, or delete them.
+
+| Step | What its form records |
+|---|---|
+| **Start Brew** | The brewer and the planned volume. |
+| **Complete Brew** | The brew date, the volume into the fermenter (required), the OG, an optional brewhouse loss, and optionally a move into the fermenter. |
+| **Start Fermentation** | The fermenter (required unless the batch is already in a tank) and the starting temperature. |
+| **Complete** | The packaged date, the FG, the ending volume, and whether the tank is empty now. |
+| **Close Batch** | Any remaining volume as a loss, a reason (required when the volume balance is out of tolerance), and whether to delete unstarted bookings. |
+| **Cancel Batch** | A reason (required), the volume dumped, and whether to delete unstarted bookings. |
 
 For the steps in order, see [Brew and ferment a batch](/docs/production/brew-and-ferment-a-batch) and [Complete and close a batch](/docs/production/complete-and-close-a-batch).
 
+### Record a step after it happened
+
+Every form has a date and time for when the step happened, such as **Started at**, **Moved in at**, or **Closed at**. It starts at now. If you're catching up on a step that happened earlier, change it. It can't be in the future or before the batch's previous step. If you leave it alone, Elula uses the time you save the form.
+
 ## Cancelling a batch
 
-You can cancel a batch that's **Planned**, **Brewing**, **Brewed**, **Fermenting**, or **Packaged**. Choose **⋯** at the top of the batch, then **Cancel Batch**. Everything you recorded on the batch stays.
+You can cancel a batch that's **Planned**, **Brewing**, **Brewed**, **Fermenting**, or **Packaged**. Choose **⋯** at the top of the batch, then **Cancel Batch**, and give a reason. Everything you recorded on the batch stays. See [Cancel a batch](/docs/production/complete-and-close-a-batch#cancel-a-batch).
 
 ## What's locked after a batch is closed or cancelled
 
 Until a batch is **Closed** or **Cancelled**, you can edit its details and add records on its tabs. After that:
 
 - **Edit** no longer appears, and you can't add records on any tab or add events to the **Timeline**.
-- You can't book a tank for the batch or move it into a tank. Bookings for a cancelled batch disappear from the **Planner** and no longer hold the tank.
+- You can't book a tank for the batch or move it into a tank. Any bookings you kept for a cancelled batch disappear from the **Planner** and no longer hold the tank.
 - A closed or cancelled batch can't be reopened.
 
 ## What happens to the batch's tank
 
-- **Complete** doesn't free the tank, because packaging a batch can take several runs. If the batch is still in a tank, Elula asks whether the tank is empty now, so you can move the batch out straight away or later. See [Complete a batch](/docs/production/complete-and-close-a-batch#complete-a-batch).
-- **Close Batch** and **Cancel Batch** free the batch's tank. Their confirmation names the tank. The tank's history shows the reason **Batch Closed** or **Batch Cancelled**, and the batch's booking for that tank ends on that day.
+- **Start Fermentation** moves the batch into the tank you choose, which starts as the tank booked for it. **Complete Brew** can move it in earlier, if you knock out straight into the fermenter. If the batch has no booking for that tank, Elula creates one. See [Choose the fermenter](/docs/production/brew-and-ferment-a-batch#choose-the-fermenter).
+- **Complete** frees the tank only if you tick the box that says it's empty, such as **FV-3 is empty now**, because packaging a batch can take several runs. Otherwise the batch stays in the tank until you move it out. See [Complete a batch](/docs/production/complete-and-close-a-batch#complete-a-batch).
+- **Close Batch** and **Cancel Batch** free the batch's tank. Their form names the tank. The tank's history shows the reason **Batch Closed** or **Batch Cancelled**, and the batch's booking for that tank ends on that day. By default, they also delete the batch's bookings it was never moved into.
 - At any status, you can free the tank yourself with **Move out**. See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
 
 ## Which batch list views show which statuses
@@ -71,10 +86,10 @@ These are the default roles. Your organization's administrator may have changed 
 
 | Role | What the role can do |
 |---|---|
-| Administrator, Manager, Head Brewer | Every step, including **Close Batch** and **Cancel Batch**. |
+| Administrator, Manager, Head Brewer | Every step, including **Close Batch** and **Cancel Batch**, and the tank moves, losses, and booking changes the forms make. |
 | Sales Manager, Warehouse Manager, Viewer | See batches and their status, but not change it. |
 
-If your role can't do a step, its button doesn't appear.
+If your role can't do a step, its button doesn't appear. If your role can do the step but not everything its form offers, some options are hidden or greyed out, such as recording a loss or deleting bookings.
 
 **Related tasks**
 
