@@ -1,6 +1,6 @@
 ---
 title: Complete and close a batch
-description: Mark a batch as packaged, close it when you're done, or cancel it.
+description: Mark a batch as packaged, close it when you're done, or cancel it, and record its final numbers as you go.
 section: Production
 order: 306
 ---
@@ -14,18 +14,20 @@ When fermentation is done, complete the batch. When you've finished recording ev
 ## Complete a batch
 
 1. Open the batch from **Production** › **Batches**. It must be **Fermenting**.
-2. Choose **Complete**, then confirm with **Complete**.
+2. Choose **Complete**.
+3. Check the **Packaged date**. It starts at the batch's packaged date, or today.
+4. Check the **Final gravity (FG)**. It starts with the batch's latest FG reading, if it has one. Under the field, Elula shows the ABV worked out from the batch's OG, such as "ABV 5.78% (from OG 1.056)". If the batch has no OG yet, it says the ABV is worked out once it has one.
+5. Check the **Ending volume**: the volume the batch finished with. It starts with the volume your packaging runs drew, if there is any. For reference, the **Packaging runs** box shows how many runs the batch has and how much they drew, such as "2 runs · 14 bbl drawn". If the volume drawn is hidden from your role, it shows only the number of runs, such as "2 runs".
+6. If the tank is empty now, tick the box such as **FV-3 is empty now**. Leave it unticked if there's still beer in the tank.
+7. Choose **Complete**.
 
-Elula shows **Batch updated**, and the batch moves to **Packaged**. If the batch has no **Packaged Date** yet, Elula sets it to today.
+Elula shows **Batch completed**, and the batch moves to **Packaged**. Elula saves the FG and works out the batch's ABV from its OG and FG.
 
-Completing a batch doesn't free its tank, because packaging can take several runs. If the batch is still in a tank, Elula asks, for example, **Is FV-101 empty now?**
+Completing a batch frees its tank only if you tick the box: Elula then moves the batch out of the tank with the reason **Packaged**. Packaging can take several runs, so if you leave it unticked, the batch stays in the tank. When the tank is empty, choose **Move out** on the batch's **Tank** tab or on the **Planner**. See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
 
-- If the tank is empty, choose **Move out**. The **Move out** form opens with the **Reason** set to **Packaged**. Check **Emptied at** and choose **Move out**.
-- If you're still packaging from the tank, choose **Not yet**. When it's empty, choose **Move out** on the batch's **Tank** tab.
+The tick box appears only when the batch is in a tank and your role can move batches out of tanks.
 
-See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank) for what happens next.
-
-{/* TODO(screenshot): "Is FV-101 empty now?" prompt after Complete, with Not yet and Move out */}
+{/* TODO(screenshot): Complete batch form with FG and the ABV hint, the Packaging runs box, and the "FV-3 is empty now" tick box */}
 
 You can still add records and edit the batch while it's **Packaged**.
 
@@ -35,9 +37,18 @@ You can still add records and edit the batch while it's **Packaged**.
 > Closing a batch can't be undone. After you close it, you can't edit the batch or add records to any of its tabs.
 
 1. Open the batch. It must be **Packaged**.
-2. Choose **Close Batch**, then confirm with **Close Batch**.
+2. Choose **Close Batch**.
+3. Check the **Volume balance** box: the **Beginning** volume, **Losses**, **Packaged**, and the **Variance**, with the tolerance and a **Within tolerance** or **Out of tolerance** label.
+4. If some volume isn't accounted for, the form offers a tick box such as **Record remaining 1.5 bbl as a loss**. It's ticked, and Elula saves it as a **Packaging** loss. Untick it if you don't want to record that loss.
+5. Enter a **Reason** if the balance is out of tolerance. It's required then, unless you're recording the remaining volume as a loss. Otherwise it's optional.
+6. Leave **Delete N unstarted bookings** ticked to remove the batch's tank bookings it was never moved into from the **Planner**. Untick it to keep them.
+7. Choose **Close Batch**.
 
-Elula shows **Batch updated**, and the batch moves to **Closed**. If the batch was in a tank, the confirmation says, for example, "FV-101 will be released, so the batch is no longer in a tank." Elula frees the tank, and its history shows the reason **Batch Closed**.
+Elula shows **Batch closed**, and the batch moves to **Closed**. If the batch was in a tank, the form says, for example, "FV-3 will be released, so the batch is no longer in a tank." Elula frees the tank, and its history shows the reason **Batch Closed**. The reason appears on the batch's **Timeline**.
+
+**Record remaining … as a loss** appears only if your role can record losses. **Delete N unstarted bookings** appears only when the batch has such bookings. If your role can't delete bookings, it's unticked and greyed out, and the bookings stay on the **Planner**.
+
+{/* TODO(screenshot): Close batch form with the Volume balance box Out of tolerance, the Record remaining loss tick box, Reason, and Delete unstarted bookings */}
 
 ## Cancel a batch
 
@@ -45,9 +56,25 @@ Cancel a batch you won't finish. A cancelled batch can't be resumed, but everyth
 
 1. Open the batch. It can have any status except **Closed** or **Cancelled**.
 2. Choose the **⋯** button at the top of the batch, then choose **Cancel Batch**.
-3. Confirm with **Cancel Batch**.
+3. Enter the **Reason**. It's required, and it appears on the batch's **Timeline**.
+4. If the batch has been brewed, check the **Volume dumped**. It starts with the batch's last known volume. Elula records it as a loss with the stage **Other** and the reason "Batch cancelled", so it counts in your production reports. Clear it if no beer was dumped.
+5. Leave **Delete N unstarted bookings** ticked to remove the batch's tank bookings it was never moved into. Untick it to keep them.
+6. Choose **Cancel Batch**. To leave the batch as it is, choose **Keep batch**.
 
-Elula shows **Batch updated**, and the batch moves to **Cancelled**. Like a closed batch, a cancelled batch is locked. If it was in a tank, the confirmation names the tank, and Elula frees it with the reason **Batch Cancelled**.
+Elula shows **Batch cancelled**, and the batch moves to **Cancelled**. Like a closed batch, a cancelled batch is locked. If it was in a tank, the form names the tank, and Elula frees it with the reason **Batch Cancelled**.
+
+**Volume dumped** appears only for **Brewed**, **Fermenting**, and **Packaged** batches, and only if your role can record losses.
+
+## If a step won't save
+
+The form stays open, the message appears next to the field or at the top of the form, and nothing on the batch changes.
+
+- **A reason is required: the volume balance is out of tolerance**: enter a **Reason**, or tick **Record remaining … as a loss**.
+- A message that starts with **Volume variance is**: recording the remaining volume as a loss still leaves the batch out of tolerance. Enter a **Reason**.
+- **A reason is required**: enter why you're cancelling the batch.
+- **Completed at can't be in the future**, or the same for **Closed at** or **Cancelled at**: choose a time that has already passed.
+- A message such as **Closed at can't be before the previous step**, followed by a date and time: choose that time or later.
+- A message such as **You don't have permission to record losses, so nothing was saved. Ask an administrator, or leave that part out.**: your role can't do part of this step. Untick or clear that part, or ask your administrator.
 
 **Related tasks**
 

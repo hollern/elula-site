@@ -1,6 +1,6 @@
 ---
 title: Start a batch
-description: Plan a brew from a recipe version, book its tank, and move it in.
+description: Plan a brew from a recipe version and book its fermenter.
 section: Production
 order: 303
 ---
@@ -31,13 +31,13 @@ If you don't choose a version, the form shows **Recipe version is required**.
 
 ## Batch statuses
 
-A new batch starts as **Planned**. It then moves through **Brewing**, **Brewed**, **Fermenting**, **Packaged**, and **Closed**, in that order, with a button on the batch for each step. You can cancel it at any point before it's closed.
+A new batch starts as **Planned**. It then moves through **Brewing**, **Brewed**, **Fermenting**, **Packaged**, and **Closed**, in that order, with a button on the batch for each step. Each button opens a short form for what you know at that step, such as the volume into the fermenter or the tank. You can cancel it at any point before it's closed.
 
 For what each status means and what changes at each step, see [Batch statuses and lifecycle](/docs/production/batch-statuses-and-lifecycle).
 
-## Book a tank and move the batch in
+## Book a tank for the batch
 
-To put a batch in a tank, book the tank first, then move the batch in when the beer goes in. The batch's **Tank** tab shows its **Tank Bookings** and its **Tank Assignments**: where the batch has actually been.
+Book the fermenter ahead of time, so you can see which tanks are free and spot clashes. When fermentation starts, **Start Fermentation** picks the booked tank for you and moves the batch in. The batch's **Tank** tab shows its **Tank Bookings** and its **Tank Assignments**: where the batch has actually been.
 
 To book a tank:
 
@@ -49,14 +49,16 @@ To book a tank:
 
 Elula shows **Booking created**, and the booking appears with the status **Planned**.
 
-When the beer goes into the tank:
+You don't have to book a tank first: if you choose an unbooked tank at **Start Fermentation**, Elula books it for you. See [Choose the fermenter](/docs/production/brew-and-ferment-a-batch#choose-the-fermenter).
+
+You can also move the batch into a tank yourself, for example to move it to another tank later:
 
 1. On the **Tank** tab, find the booking and choose **Move in**.
 2. Check the confirmation, such as "Move BATCH-000012 into FV-101?", and choose **Move in**.
 
 Elula shows **Batch moved in**. The booking's status changes to **Moved in**, and the tank appears under **Tank Assignments** from now. If the batch was in another tank, Elula moves it out of that one with the reason **Transferred**.
 
-When the tank is empty, choose **Move out** on the tank's row under **Tank Assignments**. The booking's status changes to **Moved out**. See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
+When the tank is empty, choose **Move out** on the tank's row under **Tank Assignments**, or tick the box that says the tank is empty when you [complete the batch](/docs/production/complete-and-close-a-batch#complete-a-batch). The booking's status changes to **Moved out**. See [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
 
 To change or delete a booking, choose the pencil button on its row. You can't book a tank or move a closed or cancelled batch in.
 
