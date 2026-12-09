@@ -46,7 +46,7 @@ If you don't name the report, Elula names it after the report type, with the dat
 In the toolbar, **Fields**, **Filters**, **Sort**, and **Group & summarize** sit together as one control. Choose one to open its panel at the side of the report; it stays selected while its panel is open. **Fields**, **Filters**, and **Sort** show only an icon, so point to one to see its name. To close a panel, choose the selected one again, or choose **X** at the top of the panel. Changes in **Fields**, **Filters**, **Sort**, and **Group & summarize** show in the results only after you run the report: see [Run your changes](#run-your-changes).
 
 - **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
-- **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a value. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, or **is on or after** for dates.
+- **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a **Value**. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, **is on or after** for dates, or **is any of** for a customer or item: see [Filter by a customer, item, or other record](#filter-by-a-customer-item-or-other-record).
 - **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
 - **Group & summarize**: group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
 - **Grid**, **Chart**, **KPI**, and **Format**: show the view as a table, a chart, or KPI cards, and format it. These changes show straight away. See [Format a report's grid](/docs/reporting/format-a-report-grid) and [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis).
@@ -55,6 +55,38 @@ In the toolbar, **Fields**, **Filters**, **Sort**, and **Group & summarize** sit
 > Choose a field on every filter and sort you add, or remove it. A filter or sort without a field stops the report from loading.
 
 To open a record from the results, choose a name or reference in the table. To take the results into a spreadsheet, choose the download button next to **Run Report**: see [Export a standard report](/docs/reporting/export-a-standard-report).
+
+### Filter by a customer, item, or other record
+
+Filters on a linked record let you pick records by name. They're named for the record, such as **Customer**, **Vendor**, **Item**, **Facility**, **Location**, **Lot**, **Account**, **Recipe**, **Style**, **Batch**, **Unit of Measure**, **Customer Group**, **Purchase Order**, or **Invoice**. On **Inventory On Hand**, **Category** works the same way.
+
+1. In **Filters**, choose **Add filter**, then under **Field** pick the record, such as **Customer**.
+2. Under **Condition**, choose one:
+
+   | Condition | Rows it keeps |
+   |---|---|
+   | **is any of** | Rows for any of the records you pick. |
+   | **is none of** | Rows for none of the records you pick, including rows with no record. |
+   | **is empty** | Rows with no record. |
+   | **is not empty** | Rows with any record. |
+
+3. Under **Value**, type part of a name to search, then pick one or more records. Each one shows as a chip.
+4. Choose **Run Report**.
+
+Some records show a second line to help you tell them apart: an item's SKU, a unit's abbreviation, a lot's item, the customer on an invoice or sales order, the vendor on a purchase order, or the purchase order number on a receipt. Inactive records are listed too, so you can report on past periods. Anyone who can run the report can pick from its records.
+
+The filter then reads like "**Customer** is any of Acme Brewing, Hop Co". If a picked record has since been deleted, it shows as **Unknown record**.
+
+> [!NOTE]
+> With **is any of**, pick at least one record. If you pick none, the report returns no rows.
+
+To match part of a name instead, use the text filter on the name, such as **Customer Name**, **Facility Name**, **Location Name**, **Category Name**, **Style Name**, **Batch Name**, or **Unit of Measure Name**, with **contains**.
+
+{/* TODO(screenshot): Filters panel with a Customer filter open: Condition "is any of", the record picker showing search results and two picked customers as chips */}
+
+### Saved views with an older ID filter
+
+Filters on these records used to take a typed ID, under names such as **Customer ID**. A saved view with one of those filters now opens with the picker instead, showing the record's name, such as "**Customer** is any of Acme Brewing". A **contains** filter on one of these fields never matched anything, so it's removed.
 
 ### Run your changes
 
