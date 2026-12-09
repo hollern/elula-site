@@ -32,12 +32,33 @@ Each row shows the **Total**, what's been **Paid**, the **Balance**, and which b
 
 To narrow the report, choose **Filters** and add filters such as **Customer**, **Invoice Status**, or **Due Date**. On **AR Aging**, filtering by anything other than the customer hides unapplied memos, and Elula tells you so.
 
-> [!WARNING]
-> Aging adds up balances in every currency without converting them. If you invoice in more than one currency, filter by **Currency** to see each one separately.
+## If you invoice or buy in more than one currency
+
+Each invoice keeps its own amounts in its own currency, for example €1,000.00 or ¥150,000. The age columns, the **Total outstanding** bar, and the **Total** row are in your base currency, such as USD. Elula converts each invoice at the latest exchange rate on or before the invoice's date, so the totals add up across currencies. Rates aren't updated to the **As of** date.
+
+If every invoice is in your base currency, the extra columns and tables below don't appear.
+
+When the report includes more than one currency, it also shows:
+
+- A **Balance (USD)** column (named after your base currency) with each row's balance converted.
+- A table under the bar with one line per currency: the number of documents, the **Outstanding** amount in that currency, its value in your base currency, and what wasn't converted.
+- "(USD)" after **Total outstanding** and on the **Total** row.
+
+When you group rows by **Customer** or **Vendor**, a party with invoices in two currencies has a row for each currency. Opening a row shows only the invoices in that currency.
+
+{/* TODO(screenshot): AR Aging with EUR and USD invoices, showing the Balance (USD) column, the by-currency table, and one No rate badge */}
+
+### Invoices marked No rate
+
+An invoice or memo is marked **No rate** when there's no exchange rate for its currency on or before its date. It's left out of the base-currency totals rather than added in unconverted. A warning at the top of the report says how many documents have no exchange rate, and in which currencies.
+
+To include them, add a rate for that currency with an effective date on or before the oldest flagged document's date. If your role can see exchange rates, **Add exchange rates** in the warning and the **No rate** badge open **Exchange Rates**. Otherwise the warning says to ask an administrator. See [Set up exchange rates](/docs/accounting/set-up-exchange-rates).
 
 ## Export or print
 
 Choose **Export CSV** to download the report, or **Print** to print it.
+
+The CSV has each row's **Currency**, **Exchange Rate**, a **Balance** column in your base currency, and **No Rate** (Yes for invoices that weren't converted). The age columns are in your base currency.
 
 **Related tasks**
 

@@ -27,6 +27,8 @@ You can also see an item's lots on the item's **Inventory Lots** tab. A location
 
 ## What a lot shows
 
+The top of the lot shows its status, such as **Available** or **On Hold**. If the lot has an expiration date, a second badge shows **In Date**, **Expires in** a number of days (within 30 days), or **Expired**.
+
 The lot's **Lot Details** section shows its **Lot Number**, **Item**, **Quantity on Hand**, **Location**, **Facility**, and **Expiration Date**.
 
 **Quantity on Hand** changes when you adjust or transfer the lot. From the lot, you can also:
@@ -34,9 +36,19 @@ The lot's **Lot Details** section shows its **Lot Number**, **Item**, **Quantity
 - Choose **Adjust Inventory** to correct its quantity. See [Adjust inventory](/docs/inventory/adjust-inventory).
 - Choose **Put on hold** to stop it from being used. See [Put inventory on hold](/docs/inventory/put-inventory-on-hold).
 
+## See why a lot's quantity changed
+
+On the lot, the **Movements** tab's **Stock Ledger** lists every change to the lot's quantity, newest first:
+
+- **Movement** shows whether stock came **In**, went **Out**, was an **Adjustment**, or was a **Transfer**.
+- **Quantity** shows the change, with additions in green and reductions in red.
+- **Reference** names the document that made the change, such as a purchase receipt or an inventory adjustment. Choose it to open that document.
+
+Items, locations, and facilities have the same list on their **Stock Movements** tab, covering all of their lots.
+
 ## Lot statuses
 
-A lot's status decides whether it can be used. Only **Available** lots can be transferred, used in production, or shipped. To see a lot's status, use the **Status** column on the **Lots** list.
+A lot's status decides whether it can be used. Only **Available** lots can be transferred, used in production, or shipped. You see a lot's status at the top of the lot and in the **Status** column on the **Lots** list. Each status has its own colour: green for **Available**, yellow for **Quarantined**, orange for **On Hold**, red for **Rejected**, **Expired**, and **Recalled**, and grey for **Destroyed**.
 
 | Status | What it means |
 |---|---|

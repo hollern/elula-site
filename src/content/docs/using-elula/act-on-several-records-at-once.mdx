@@ -1,0 +1,146 @@
+---
+title: Act on several records at once
+description: Tick rows on a list to export, finalize, deactivate, or delete them together instead of opening each record.
+section: Using Elula
+order: 55
+---
+
+Most lists in Elula let you tick rows and act on them together. For example, you can finalize a week's draft purchase orders, deactivate vendors you no longer use, or export only the invoices you need.
+
+## Select rows and run an action
+
+1. Open the list, for example **Sales** › **Sales Orders**.
+2. Tick the box at the start of each row you want. To tick every row on the page you're looking at, tick the box in the column header. To select more than one page, see [Select every record that matches](#select-every-record-that-matches).
+
+   The toolbar above the list changes to the selection bar. It shows how many rows are selected (for example "4 selected"), the actions you can run, and **Clear selection** on the right.
+
+   {/* TODO(screenshot): Sales Orders list with three rows ticked and the selection bar showing "3 selected", Export selected (CSV), Finalize, Cancel Order, Delete and Clear selection */}
+
+3. Choose an action. If the window is too narrow to show every button, the rest are under **More**.
+4. If Elula asks you to confirm, check the counts and confirm. The message says how many records will change and how many will be skipped, for example "Delete 4 sales orders? 1 selected sales order isn't a draft and will be skipped."
+5. Wait while the bar shows progress, such as "Delete: 3 of 5…".
+
+When it finishes, a message sums up what happened, such as "4 finalized, 1 skipped: not a draft, 1 failed:" followed by the reason. The list refreshes. Records that were done are unticked; skipped and failed records stay ticked so you can deal with them.
+
+To stop selecting, choose **Clear selection**. In a narrow window it shows as an **X**.
+
+## Select every record that matches
+
+Use this to act on a whole filtered list, for example every draft purchase order from last month, even when it runs to several pages.
+
+1. Filter the list down to the records you want. See [Find your way around Elula](/docs/getting-started/find-your-way-around-elula#use-a-list-page).
+2. Tick the box in the column header. Every row on the current page is ticked, and a line above the list says, for example, "All 50 records on this page are selected."
+3. Choose **Select all 2,500 matching** on that line. The number is how many records match your filters and search.
+
+   The line changes to "All 2,500 matching records are selected." and the selection bar shows the same count. Any action you run now, including **Export selected (CSV)**, applies to all of them.
+
+You can select up to 5,000 records at a time. If more match, Elula selects the first 5,000 and the line says "The first 5,000 of 12,000 matching records are selected. Bulk actions work on up to 5,000 records at a time; narrow the filters to reach the rest." Add a filter to split the list into smaller sets and run the action on each.
+
+{/* TODO(screenshot): Purchase Orders list with the header box ticked and the line "All 50 records on this page are selected. Select all 2,500 matching" above the rows */}
+
+Unticking any row takes you back to an ordinary selection of the rows you've ticked.
+
+## How actions are applied
+
+- **Each record is handled on its own.** Elula applies the action to the ticked records one by one, as if you'd opened each record and done it there.
+- **Records the action doesn't apply to are skipped.** For example, only drafts can be deleted from Sales Orders, so a finalized order is skipped. The summary gives the reason. If none of the ticked records qualify, nothing runs and the message says why.
+- **Some records can fail.** Elula can refuse a record for the same reasons it would on the record's own page, such as a keg type that's still in use. The summary shows the reason.
+- **Ledger and customer changes ask first.** Delete, Finalize, Post, Mark paid, Cancel, and most other status changes show a confirmation. **Deactivate**, **Activate**, **Validate**, and **Unpublish** run straight away, as they do on the record page.
+
+> [!WARNING]
+> An action isn't all-or-nothing. If some records fail, the others have still been changed. Fix the records that are still ticked, then run the action again on them.
+
+## Which actions you see
+
+You only see the actions your roles allow on that kind of record. If an action you expect is missing, ask your administrator to check your role. See [Manage users and roles](/docs/getting-started/manage-users-and-roles).
+
+## Export only the rows you ticked
+
+On every list that can export to CSV, the selection bar has **Export selected (CSV)**. It downloads the ticked rows only, with the same columns and order as **Export CSV**.
+
+## Keeping or losing your selection
+
+- Ticks stay when you move between pages of the list, re-sort it, or change **Page Size**.
+- Changing the filters or search clears the selection, as does switching to another saved view or between **Table** and **Tree**. Set your filters first, then tick rows.
+- Lists shown as a tree have no checkboxes. Switch to **Table** to select rows. **Chart of Accounts** is always a tree: use **Settings** › **Accounts** instead.
+
+## Actions on each list
+
+Every list with checkboxes can also export the ticked rows if it has **Export CSV**. These lists have more actions.
+
+### Purchasing, inventory, and kegs
+
+| List | Actions |
+|---|---|
+| **Purchasing** › **Vendors** | **Deactivate**, **Activate**, **Delete** |
+| **Purchasing** › **Purchase Orders** | **Finalize** and **Delete**, drafts only |
+| **Purchasing** › **Vendor Invoices** | **Mark paid** for **Open** and **Partially Paid** invoices. Each invoice gets one vendor payment for its remaining balance, posted to the ledger. **Delete**, drafts only |
+| **Inventory** › **Items** | **Deactivate**, **Activate**, **Delete** |
+| **Kegs** › **Adjustments**, **Kegs** › **Returns** | **Finalize**, **Cancel**, and **Delete**, drafts only |
+
+### Sales and accounting
+
+| List | Actions |
+|---|---|
+| **Sales** › **Customers** | **Deactivate**, **Activate**, **Delete** |
+| **Sales** › **Sales Orders** | **Finalize** and **Delete**, drafts only. **Cancel Order** for any order that isn't already cancelled |
+| **Sales** › **Shipments** | **Finalize** for **Planned** shipments (marks them shipped). **Deliver** for **Shipped** shipments (marks them delivered today). **Cancel Shipment** for **Planned** shipments |
+| **Sales** › **Invoices** | **Finalize** and **Delete**, drafts only |
+| **Accounting** › **Journal Entries** | **Post** and **Delete**, drafts only |
+| **Accounting** › **Production Costs** | **Export selected (CSV)** only |
+
+### People and compliance
+
+| List | Actions |
+|---|---|
+| **People** › **Directory**, **People** › **Candidates** | **Delete** |
+| **People** › **Job Openings** | **Open** (**Draft** or **On Hold**), **Put on Hold** (**Open**), **Close**, **Publish** (open and not yet published), **Unpublish** |
+| **Reporting** › **Compliance**, **Reports** tab | **Validate** and **Delete**, for reports that haven't been filed. A report whose checks find problems is listed as failed |
+| **Reporting** › **Compliance**, **Templates** and **Excise Tax Rates** tabs | **Deactivate**, **Activate**, **Delete**. System templates are skipped by Delete |
+
+Closing job openings from the list leaves their applications in progress as they are. To reject open applications when you close, close the opening from its own page.
+
+### Settings
+
+| List | Actions |
+|---|---|
+| **Users** | **Resend invite**, **Export selected (CSV)** |
+| **Roles & Permissions** | **Deactivate**, **Activate**. The **Administrator** role is skipped by Deactivate |
+| **Inventory Categories** | **Delete** |
+| Other Settings lists, such as **Currencies**, **Tax Rates**, **Units of Measure**, the **Groups** lists, **Pricing Tiers**, **Accounts**, **Cost Centers**, **Asset Classes**, **Facilities**, **Locations**, **Departments**, **Job Positions**, **Onboarding Templates**, **Package Configurations**, **Recipe Styles**, and **Keg Types** | **Deactivate**, **Activate**, **Delete** |
+
+Some Settings records are protected: your base currency is skipped by Deactivate and Delete, and system accounts and system groups are skipped by Delete.
+
+## What you still do one record at a time
+
+Actions that need something from you for each record stay on the record's own page. For example:
+
+- Reversing a journal entry.
+- Recording that you filed a compliance report.
+- Marking a vendor invoice paid for an amount other than its remaining balance.
+- Delivering a shipment on a date other than today.
+- Closing a job opening and rejecting its open applications.
+
+## Bulk actions FAQ
+
+### Why was a record listed as failed?
+
+The summary gives the reason. Common ones:
+
+| Reason | What to do |
+|---|---|
+| The record is still in use, such as a keg type, asset class, or recipe style | Deactivate it instead of deleting it. |
+| The user has already accepted their invitation (**Resend invite**) | Nothing. They can already sign in. |
+| The vendor invoice has nothing left to pay (**Mark paid**) | Nothing. Check the invoice's payments if that's unexpected. |
+| You'd lose the role that lets you manage roles, or the role has permissions you don't have (**Roles & Permissions**) | Ask another administrator to make the change. |
+| You don't have permission | Ask your administrator to check your role. |
+
+### Does Resend invite cancel earlier invitations?
+
+Yes. Each ticked user gets a new invitation email, and the links in their earlier invitations stop working.
+
+**Related tasks**
+
+- [Manage users and roles](/docs/getting-started/manage-users-and-roles)
+- [Find your way around Elula](/docs/getting-started/find-your-way-around-elula)
+- [Create a purchase order](/docs/purchasing/create-a-purchase-order)

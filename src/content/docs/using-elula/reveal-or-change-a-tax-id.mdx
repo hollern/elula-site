@@ -1,0 +1,67 @@
+---
+title: Reveal or change a tax ID
+description: See a vendor's full tax ID or your organization's EIN, and change or remove it.
+section: Using Elula
+order: 58
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, the **Administrator** and **Accountant** roles can reveal tax IDs. The **Administrator** and **Manager** roles can change a vendor's tax ID, and only the **Administrator** role can change your organization's EIN.
+</Callout>
+
+Elula hides tax IDs to keep them safe. A vendor's **Tax ID** and your organization's **EIN** show only their last four characters, for example **••••6789**. If your role allows it, you can reveal the full number when you need it, and every reveal is recorded.
+
+## Reveal a vendor's tax ID
+
+1. In the sidebar, choose **Purchasing** › **Vendors**, and open the vendor.
+2. Under **Vendor Details**, find **Tax ID**.
+3. Choose **Reveal** next to it.
+
+The full number shows for 30 seconds. It hides again sooner if you choose **Hide**, choose **Edit**, or leave the page.
+
+Each reveal is recorded with who did it and when, and appears on the vendor's **History** tab as **Reveal tax id**. See [See who changed a record](/docs/using-elula/see-who-changed-a-record).
+
+{/* TODO(screenshot): Vendor page, Vendor Details with Tax ID showing ••••6789 and the Reveal button */}
+
+## Reveal your organization's EIN
+
+1. Open the user menu at the bottom of the sidebar and choose **Settings**.
+2. Under **Organization settings**, choose **General**.
+3. Under **Legal & Registration**, choose **Reveal** next to **EIN**.
+
+The EIN shows and hides the same way as a vendor's tax ID.
+
+### If you can't reveal a tax ID
+
+- **There's no Reveal button**: your role doesn't include **Reveal Tax ID**. Ask your administrator to grant it. See [Manage users and roles](/docs/getting-started/manage-users-and-roles#let-a-role-reveal-tax-ids).
+- **You don't have permission to reveal this.**: your access changed since you opened the page. Ask your administrator.
+- **This record no longer exists.**: the vendor was deleted.
+- **Couldn't reveal the value. Please try again.**: try again in a moment.
+
+## Change or remove a tax ID
+
+Elula never fills the current tax ID into the edit box, so you can update it without seeing it.
+
+1. Open the vendor and choose **Edit**. For the EIN, open **Settings** › **General**.
+2. Find the **Tax ID** or **EIN** box. It's empty and shows the masked number, for example "••••6789 (type to replace)".
+3. Do one of the following:
+   - **Keep the current number**: leave the box blank.
+   - **Replace it**: type the new number.
+   - **Remove it**: choose **Remove** under the box. The box says "Removed when you save". If you change your mind, choose **Undo**.
+4. Choose **Save**.
+
+An EIN must have nine digits, such as 12-3456789. If it doesn't, the box shows **Enter a 9-digit EIN, e.g. 12-3456789**.
+
+When you add a vendor or import vendors from a CSV file, you type or import the tax ID as usual. See [Add a vendor](/docs/purchasing/add-a-vendor).
+
+## Tax ID FAQ
+
+### Can I find a vendor by its tax ID?
+
+No. To keep tax IDs private, you can't search, filter, or sort by them. When you choose a vendor, for example on a new purchase order, search by the vendor's name or email instead. The **Vendors** list has no **Tax ID** column, and saved views that used to show one no longer do.
+
+**Related tasks**
+
+- [Add a vendor](/docs/purchasing/add-a-vendor)
+- [Manage users and roles](/docs/getting-started/manage-users-and-roles)
+- [See who changed a record](/docs/using-elula/see-who-changed-a-record)

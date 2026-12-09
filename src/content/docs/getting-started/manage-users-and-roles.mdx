@@ -1,6 +1,6 @@
 ---
 title: Manage users and roles
-description: Give people access by assigning roles, change what a role can do, and resend invitations.
+description: Give people access by assigning roles, change what a role can do, hide or lock individual fields, and resend invitations.
 section: Getting started
 order: 7
 ---
@@ -50,14 +50,58 @@ You see **Invitation sent.** The user gets a new email, and any earlier invitati
 
 1. In **Settings**, under **User management**, choose **Roles & Permissions**.
 2. Click the role's name.
-3. Under **Permissions**, tick or untick the boxes. Each row is a type of record, and each column is an action such as **View**, **Create**, **Update** or **Delete**. A dash means the action doesn't apply.
-4. Choose **Save Changes**, or **Discard** to undo your edits.
+3. Under **Permissions**, each row is a type of record the role can use. Change a row's **Access** to **View**, **Create**, **Edit** or **Full**, or choose **Custom** to pick individual actions. The **Actions** column shows what the level includes.
+4. To give the role access to another type of record, choose **Add permission**, pick one or more **Resources** and an **Access level**, and choose **Add**. To take a type of record away, choose the trash icon on its row.
+5. Choose **Save Changes**, or **Discard** to undo your edits.
 
 You see **Permissions saved.** The change applies to everyone with that role. Unsaved changes are lost if you leave the page.
 
-You can only add a permission you have yourself. If you try to add one you don't have, you see **Failed to save permissions. Please try again.**
+You can only grant a permission you have yourself. Levels and actions you can't grant are greyed out. If the save fails, you see **Failed to save permissions. Please try again.**
 
 {/* TODO(screenshot): Role page permissions table with Unsaved changes, Discard and Save Changes */}
+
+### Let a role reveal tax IDs
+
+Tax IDs and your organization's EIN are hidden unless a role has **Reveal Tax ID**. The **Administrator** and **Accountant** roles have it by default. No access level includes it, not even **Full**, so you grant it on purpose:
+
+1. Open the role, as above.
+2. Find the **Vendor** row to let the role reveal vendors' tax IDs, or the **Organization Settings** row for your organization's EIN. If the row isn't there, add it with **Add permission**.
+3. In the **Actions** column, choose **Reveal Tax ID**. It's highlighted when granted. Choose it again to take it away.
+4. Choose **Save Changes**.
+
+The row's **Access** still shows its level, such as **Full**, whether or not the role can reveal tax IDs. See [Reveal or change a tax ID](/docs/using-elula/reveal-or-change-a-tax-id).
+
+## Hide fields or make them read only
+
+Field-level access lets a role work with a type of record while keeping some of its fields, such as costs, prices or payment terms, out of view or out of reach.
+
+1. In **Settings**, under **User management**, choose **Roles & Permissions**, and click the role's name.
+2. Under **Permissions**, find the row for the type of record, such as **Vendor**, and turn on its **Field-level access** switch. The row opens to list the record's fields.
+3. Set each field you want to restrict to **Read only** or **Hidden**. Fields you leave at **Full** follow the row's **Access** level.
+4. Choose **Save Changes**.
+
+{/* TODO(screenshot): Role page with the Vendor row's Field-level access switch on and its field list open, one field set to Read only and one to Hidden */}
+
+You see **Permissions saved.** The rules apply to everyone with that role.
+
+- **Fields you can't restrict.** Some fields always stay **Full**, such as a record's name, number or status, the price and quantity on line items, and other fields a record needs to be created. Their setting is greyed out; point to it to see why. A row shows **—** instead of a switch when none of its fields can be restricted.
+- **Fields worked out from others**, such as totals, name the fields they follow. They're hidden whenever one of those is hidden.
+- **Your own access is the limit.** You can't give a role more access to a field than you have yourself. Those options are greyed out with "(more than you have)".
+- **Pausing the rules.** Turn the switch off to stop applying the rules. Your settings are kept and come back when you turn it on again. To clear them, choose **Reset fields**, then **Save Changes**.
+- **The Administrator role** always has access to every field, so its switches are off and greyed out.
+
+### What people with the role see
+
+- **Read only** fields still show, but they can't change them.
+- **Hidden** fields don't appear at all: not on record pages, new-record forms, list columns, filters or saved views, line item columns, totals worked out from them, reports, exports or PDFs. A saved view that used a hidden field opens without it.
+- When they import from a CSV file, the template leaves out fields they can't edit, and a file with a column for one of them is refused with a message that starts with "This file has columns you don't have permission to edit".
+- If they try to save a change to a field they can't edit, for example because their access changed while they were editing, they see a message that starts with "You don't have permission to edit:" followed by the field names. A hidden field is named only as "a restricted field".
+
+### If someone with the role still sees the field
+
+A person with several roles gets the most access any of their roles gives. If one role hides a field and another of their roles lets them see it, they see it.
+
+Elula warns you when this happens. The role's page shows **Another role gives some of these users more access**, and the user's page shows **This user's roles cancel out some field rules**. Each names the field and the role that cancels the rule. To make the rule apply, restrict the field in the other role too, or remove that role from the person.
 
 ## Deactivate or activate a role
 

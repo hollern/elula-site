@@ -1,31 +1,47 @@
 ---
 title: Find your way around Elula
-description: Use the sidebar, quick search and list pages to get to the work you need.
+description: Start from Home, then use the sidebar, quick search, favorites and list pages to get to the work you need.
 section: Getting started
 order: 6
 ---
 
-Elula's pages are grouped by module in the sidebar on the left. List pages share the same tools for filtering, sorting and choosing columns, so once you've learned one, you know them all.
+When you sign in, Elula opens **Home**, a starting page with search, shortcuts and the records you use most. Elula's pages are grouped by module in the sidebar on the left. List pages share the same tools for filtering, sorting and choosing columns, so once you've learned one, you know them all.
 
 ## Tour of the screen
 
 {/* TODO(screenshot): Main app layout with the sidebar, a list page and the toolbar labelled */}
 
-1. **Search**, at the top of the sidebar, opens quick search. See [Jump to a page with quick search](#jump-to-a-page-with-quick-search).
-2. **My Tasks** lists the onboarding tasks assigned to you, for example as a new hire or as a new hire's manager.
-3. Under **Application**, each module is a group you can expand: **Purchasing**, **Inventory**, **Production**, **Kegs**, **Compliance**, **Sales**, **Accounting**, **Assets**, **People** and **Reporting**. The group for the page you're on opens automatically.
-4. The user menu at the bottom of the sidebar has **Account**, **Settings** and **Log out**.
-5. The main area shows the page you've opened.
+1. **Home**, at the top of the sidebar, takes you back to Home from anywhere. See [Start from Home](#start-from-home).
+2. **Inbox**, below **Home**, lists the tasks assigned to you and notifications about your work, with a count of what's waiting. See [Use your Inbox](/docs/using-elula/use-your-inbox).
+3. **Search**, below **Inbox**, opens quick search. See [Find a record or page with quick search](#find-a-record-or-page-with-quick-search).
+4. **Favorites** holds the records and list views you've starred. The records you opened last are on Home and in quick search. See [Pin favorites and reopen recent records](/docs/using-elula/pin-favorites-and-reopen-recent-records).
+5. Under **Application**, each module is a group you can expand: **Purchasing**, **Inventory**, **Production**, **Kegs**, **Compliance**, **Sales**, **Accounting**, **Assets**, **People** and **Reporting**. The group for the page you're on opens automatically.
+6. The user menu at the bottom of the sidebar has **Account**, **Settings** and **Log out**.
+7. The main area shows the page you've opened.
 
 You only see the pages your role lets you use. A module with nothing you can open doesn't appear. To collapse the sidebar to icons, use the rail along its edge.
 
-## Jump to a page with quick search
+## Start from Home
+
+Home greets you by name and gathers your usual starting points:
+
+- **Search bar:** opens quick search, the same as **Search** in the sidebar.
+- **Quick actions:** **New Sales Order**, **New Purchase Order**, **New Batch**, **New Packaging Run** and **New Transfer** open the form for a new record, and **Scan Kegs** opens keg scanning. You only see the buttons your role allows.
+- **Finish setting up your organization:** while your organization is still setting up Elula, this card shows how many setup tasks are done and which one is next. Choose **Continue** to open the setup checklist. The card goes away once setup is finished.
+- **Favorites:** the records and list views you've starred.
+- **Recent:** up to 20 records you opened lately, with when you opened each.
+
+To get back to Home from any page, choose **Home** at the top of the sidebar. For more on the Favorites and Recent sections, see [Pin favorites and reopen recent records](/docs/using-elula/pin-favorites-and-reopen-recent-records).
+
+{/* TODO(screenshot): Home page with the greeting, search bar, Quick actions row, Favorites and Recent side by side */}
+
+## Find a record or page with quick search
 
 1. Choose **Search** in the sidebar, or press ⌘K on a Mac or Ctrl+K on Windows.
-2. Type part of a page name, such as "purchase" or "lots".
-3. Choose an entry. **View** entries open a list page, and **New** entries open the form for creating a record.
+2. Type part of a record's name or number, such as a vendor name or "INV-42", or part of a page name, such as "purchase" or "lots".
+3. Choose an entry. Records open their page, **Go to** entries open a list page, and **New** entries open the form for creating a record.
 
-Quick search finds pages, not records. To find a particular vendor or order, open its list page and filter it. Quick search doesn't include Settings pages and doesn't open from inside Settings.
+Before you type, quick search lists your **Favorites**, then your **Recent** records, then **Quick actions** for creating common records. In Settings, the sidebar has no **Search** button, but ⌘K and Ctrl+K still work.
 
 ## Use a list page
 
@@ -35,11 +51,15 @@ Most list pages, such as **Vendors** or **Purchase Orders**, have the same toolb
 |---|---|
 | View selector | Switches between saved views of the list. The page address changes too, so you can bookmark a view. |
 | **Filter** | Shows only the records that match your filters. With two or more, choose whether to match **All** or **Any**. |
-| **Sort** | Orders the list by one or more fields. Drag criteria to change their priority. |
+| **Sort** | Orders the list by one or more fields. Drag criteria to change their priority. You can also click a column header: once for ascending, again for descending, and a third time to clear it. Shift-click another header to add it as a second sort. |
 | **Columns** | Shows, hides and reorders columns. You can also drag column headers in the list. |
 | Refresh | Reloads the list. |
 
-Changes in **Filter**, **Sort** and **Columns** take effect when you choose **Apply**. To open a record, click its name or number. The list shows 20 records per page.
+Changes in **Filter**, **Sort** and **Columns** take effect when you choose **Apply**. To open a record, click its name or number.
+
+The bar below the list shows which records you're looking at and how many match, for example "1 to 50 of 2,500", with buttons to move between pages. Filters, sorting and search always apply to every matching record, not just the page you can see, and changing them takes you back to the first page. To show 25 or 100 records per page instead of 50, change **Page Size**. Elula remembers your choice for every list in that browser.
+
+To widen a column, drag the right edge of its header. Column widths aren't saved with a view.
 
 Some pages also have **Export CSV**, which downloads the list with your current filters, sort and visible columns, and a **New** button for creating a record.
 
@@ -55,6 +75,22 @@ New views are only visible to you. The views that come with Elula are shared wit
 > [!NOTE]
 > By default, only the **Administrator** role has access to saved views. If you can't switch or save views, ask your administrator.
 
+## Open a linked record in a new tab
+
+On a record page, linked values such as the **Vendor** on a purchase order are underlined. Clicking one opens that record in a window over the page. To open it in a new browser tab instead, hold ⌘ on a Mac or Ctrl on Windows while you click, or click with the middle mouse button. This also works for entries in **Favorites** in the sidebar, and in **Favorites** and **Recent** on Home.
+
+## Leave a record you're editing
+
+If you leave a record after choosing **Edit** and before saving or cancelling, for example through the sidebar, a link, quick search or your browser's Back button, Elula asks **Save your changes?**
+
+- **Save** saves your changes, then takes you where you were going. If the save fails, you stay on the record and a message says what went wrong.
+- **Discard** drops your changes and takes you where you were going.
+- **Stay** keeps you on the record so you can carry on editing.
+
+If you close or reload the browser tab while editing, your browser shows its own warning about leaving the page instead. Leaving from there drops your changes.
+
+{/* TODO(screenshot): The "Save your changes?" box over a purchase order in edit mode, with Stay, Discard and Save */}
+
 ## Open Settings
 
 Open the user menu at the bottom of the sidebar and choose **Settings**. Settings replaces the sidebar with its own list of pages, grouped into **Organization settings**, **User management**, **Classifications**, **People** and **Kegs**. To return to where you were, choose the back arrow (**Back to app**) at the top.
@@ -62,5 +98,6 @@ Open the user menu at the bottom of the sidebar and choose **Settings**. Setting
 **Related tasks**
 
 - [Get started with Elula](/docs)
+- [Pin favorites and reopen recent records](/docs/using-elula/pin-favorites-and-reopen-recent-records)
 - [Manage your account](/docs/getting-started/manage-your-account)
 - [Manage users and roles](/docs/getting-started/manage-users-and-roles)

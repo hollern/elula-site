@@ -37,6 +37,8 @@ If you leave **Vendor Name** empty, the form shows **Vendor name is required**. 
 
 Elula shows **Vendor saved**.
 
+Once saved, the **Tax ID** shows only its last four characters, and its edit box starts empty: leave it blank to keep the current number. To see the full number, or to replace or remove it, see [Reveal or change a tax ID](/docs/using-elula/reveal-or-change-a-tax-id).
+
 To stop buying from a vendor, open it and choose ⋯ › **Deactivate**. Elula shows **Vendor deactivated**. If you didn't mean to, choose **Undo** in that message. Inactive vendors don't appear when you choose a vendor, such as on a new purchase order, but orders and invoices that already have the vendor keep it. To use the vendor again, choose ⋯ › **Activate**.
 
 ## Import vendors from a CSV file
@@ -53,6 +55,8 @@ Use an import when you have many vendors to add at once.
 7. Review the **Import Result**, then choose **Close**.
 
 The result tells you how many vendors were created. If some rows failed, it lists each one by row number. For example, a row with no name shows "Row 4: Vendor Name is required". Fix those rows in your file and import them again.
+
+If your role can't edit some vendor fields, the template leaves them out, and a file with a column for one of them is refused with a message naming the column. Remove that column and choose the file again. See [Hide fields or make them read only](/docs/getting-started/manage-users-and-roles#hide-fields-or-make-them-read-only).
 
 > [!TIP]
 > Import only the rows that failed. Every row you import creates a new vendor, so importing the whole file again can add vendors twice.

@@ -1,6 +1,6 @@
 ---
 title: Accounting overview
-description: Set up the accounts and cost centers your transactions post to.
+description: Set up the accounts and cost centers your transactions post to, and the exchange rates for other currencies.
 section: Accounting
 order: 700
 ---
@@ -11,6 +11,7 @@ Every new organization starts with a chart of accounts built for a craft brewery
 
 1. [Set up your chart of accounts](/docs/accounting/set-up-your-chart-of-accounts): review the starting chart and add the categories and accounts you need.
 2. [Set up cost centers](/docs/accounting/set-up-cost-centers) for the parts of the business you want to track separately.
+3. If you invoice or buy in other currencies, [set up exchange rates](/docs/accounting/set-up-exchange-rates) so aging reports can total them in your base currency.
 
 ## Accounting terms
 
@@ -22,7 +23,9 @@ Every new organization starts with a chart of accounts built for a craft brewery
 | **Report code** | The financial statement line a category rolls up to, such as **Current Asset** or **Cost of Goods Sold**. |
 | **System account**, **system category** | Part of the starting chart. Elula uses these for its own postings, so you can't delete them. |
 | **Cost center** | A part of the business you track costs for, such as Brewing, Packaging, or Taproom. |
-| **Currency**, **tax rate** | The currencies and tax rates you can use on transactions. You can view them under **Settings** › **Currencies** and **Settings** › **Tax Rates**, but you can't change them in the app. |
+| **Currency**, **tax rate** | The currencies and tax rates you can use on transactions. You can view them under **Settings** › **Currencies** and **Settings** › **Tax Rates**, but you can't add or edit them in the app. |
+| **Base currency** | The currency your organization reports in, such as USD. Aging reports total every currency in it. |
+| **Exchange rate** | What 1 unit of another currency is worth in your base currency, from an effective date. You enter rates under **Settings** › **Exchange Rates**. |
 
 ## Find your way around accounting
 
@@ -30,11 +33,15 @@ Every new organization starts with a chart of accounts built for a craft brewery
 2. Under **Classifications**, expand **Accounting**.
 3. Choose **Chart of Accounts**, **Accounts**, or **Cost Centers**.
 
+Exchange rates are under **Organization settings** › **Exchange Rates**.
+
 To check keg deposits against your books, see [Manage keg deposits](/docs/kegs/manage-keg-deposits).
 
 ## Who can use accounting
 
 By default, only the **Administrator** role can add or change accounts, account categories, and cost centers. Other roles can open the accounting settings pages but can't make changes.
+
+Exchange rates are different: the **Administrator**, **Manager**, and **Accountant** roles can manage them by default. See [Set up exchange rates](/docs/accounting/set-up-exchange-rates).
 
 Elula maps its default accounts for you, such as **1100 Accounts Receivable** and **4500 General Sales Revenue**. You can't change these defaults in the app yet.
 
@@ -42,3 +49,4 @@ Elula maps its default accounts for you, such as **1100 Accounts Receivable** an
 
 - [Set up your chart of accounts](/docs/accounting/set-up-your-chart-of-accounts)
 - [Set up cost centers](/docs/accounting/set-up-cost-centers)
+- [Set up exchange rates](/docs/accounting/set-up-exchange-rates)

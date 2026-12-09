@@ -1,0 +1,73 @@
+---
+title: Export a standard report
+description: Download a report as a CSV file or an Excel workbook, with every row that matches its filters.
+section: Reporting
+order: 1101.8
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can export it. By default, that's the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles. Fields you aren't allowed to see are never in the file.
+</Callout>
+
+Export downloads a standard report as a file you can open in a spreadsheet or send to someone, such as this quarter's revenue by customer for your accountant. The file has every row that matches the report's filters, not only the rows on screen.
+
+To copy only some cells, or to check a quick total, select them in the grid instead: see [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells).
+
+## Export a report
+
+1. In the sidebar, choose **Reporting** › **Standard**, then open a report.
+2. Set up the fields, filters, sort, and grouping you want, then choose **Run Report**.
+3. In the toolbar, next to **Run Report**, choose the download button. Its tooltip reads **Export**.
+4. Choose **Export as CSV** or **Export as Excel**.
+
+{/* TODO(screenshot): Standard report toolbar with the Export menu open, showing Export as CSV and Export as Excel next to Run Report */}
+
+The button shows a spinner while Elula prepares the file, then your browser downloads it.
+
+**Export** is greyed out until the report has run, with the tooltip "Run the report to export it."
+
+## Choose CSV or Excel
+
+| Format | What you get |
+|---|---|
+| **Export as Excel** | A workbook with one sheet, named after the report type. The heading row is bold, stays in place as you scroll, and has filter buttons. Amounts, numbers, and percentages are real numbers, and dates are real dates, so you can sort, filter, and total them straight away. Holds up to 1,048,575 rows. |
+| **Export as CSV** | A plain text file that opens in Excel, Google Sheets, or other tools, with accented characters intact. Dates are written as year-month-day, such as 2026-12-07. No row limit. |
+
+In a CSV file, text that starts with **=**, **+**, **-**, or **@** gets an apostrophe in front, so a spreadsheet doesn't treat it as a formula.
+
+## What the file contains
+
+The file follows what the report shows after your last **Run Report**:
+
+- **Every matching row.** All rows that pass the filters, in the report's sort, even if the screen shows fewer.
+- **The columns on screen, in the same order**, with the same headings, such as **Customer Name** or **Line Total**.
+- **Changes you haven't saved.** The export uses the report as it is on screen, saved to the view or not.
+- **Not changes you haven't run.** Export always uses your last run, the results on screen. While the results are faded because you've changed **Fields**, **Filters**, **Sort**, or **Group & summarize** without running them, the **Export** menu starts with "Exports the last run". To include those changes, choose **Run Report** first, then export.
+- **Grouped reports** export one row per group: the group columns, then one column per summary, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. A month, quarter, or week is written as its first day, so **Mar 2026** becomes 2026-03-01. Weeks start on Monday.
+- **No totals.** The subtotal rows of a tree and the **Total** row aren't in the file, even when the grid shows them.
+- **Rows, not charts.** On a view shown as a chart or KPIs, Export downloads the rows behind it, with one row per group.
+
+Reports shown on record pages, such as the **Transactions** tab on a vendor or customer, don't have **Export**.
+
+## File name
+
+The file is named after the report, followed by today's date:
+
+- **On the report's default view:** the report name, such as `Open-POs-2026-12-07.xlsx`.
+- **On any other view:** the report name, then the view name, such as `Open-POs-Q3-2026-12-07.xlsx` for the **Q3** view of **Open POs**.
+- **On a report without a name:** the report type, such as `Purchase-Orders-with-Line-Items-2026-12-07.csv`.
+
+Spaces, slashes, quotes, and similar characters become hyphens. Letters with accents, such as é, are kept.
+
+## If the export fails
+
+- **"You can't run this report: it reads data you don't have access to. Ask an administrator for access."**: the report uses records your role can't see. Ask an administrator for access.
+- An error that starts with **"The report has"** and ends **"Narrow the filters or export as CSV."**: the report has more rows than an Excel sheet can hold. Add filters, or choose **Export as CSV**.
+- **"Couldn't export this report. Try again."**: choose the **Export** button again. If it keeps failing, choose **Run Report** first to check that the report runs.
+
+**Related tasks**
+
+- [Create a standard report](/docs/reporting/create-a-standard-report)
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
+- [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells)

@@ -1,0 +1,96 @@
+---
+title: Save a query as a report
+description: Keep a Query Console query as a report that you and your team can run again from Standard Reports.
+section: Reporting
+order: 1105
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can save a query as a report or copy one, because these need query access. Only the person who saved a report, or an administrator, can change it. Anyone who can open **Standard Reports** can run a query report that's shared with them, without query access.
+</Callout>
+
+Save a query you'll want again, such as open orders by customer, as a report. It appears in **Standard Reports** next to your other reports, marked **EQL query**, so you and anyone you share it with can run it in one click.
+
+## Save a query
+
+1. In **Reporting** › **Query Console**, write the query. See [Run a query in the Query Console](/docs/reporting/run-a-query-in-the-query-console).
+2. Choose **Save as report**.
+3. Enter a **Name**, such as "Open sales orders".
+4. Optionally, add a **Description** and choose a **Folder**.
+5. To let others run it, turn on **Share with your organization**. It reads **Shared** when on, and **Only me** when off.
+6. Choose **Save report**.
+
+Elula confirms with a message that includes **Open report**, to go straight to it.
+
+If you see **That folder isn't available any more. It may have been deleted or made private. Choose another folder.**, choose another **Folder** and save again.
+
+If the query has a mistake, the report isn't saved. The dialog closes and the mistake is underlined in the bar, as when you run it. Fix it and choose **Save as report** again.
+
+{/* TODO(screenshot): Save as report dialog with name, folder, and Share with your organization turned on */}
+
+## Run a query report
+
+1. In the sidebar, choose **Reporting** › **Standard**.
+2. Choose a report marked **EQL query**.
+
+The report runs as soon as it opens. The results work as in the Query Console: page controls, related-line counts that open a side panel, and **Export CSV** (up to 10,000 rows, in a file named after the report). To run it again with the latest data, choose **Run**.
+
+If the query has placeholders such as `:status`, the page says **Fill in the parameters above, then run the report.** Fill in each box under the query, then choose **Run**.
+
+Query reports don't have the **Views**, **Fields**, **Filters**, or **Sort** panels of other standard reports. To change what a query report shows, change its query.
+
+### What you see on someone else's report
+
+You can open and run a query report shared with you, and export its results. You see the query, but you can't change it, and **Details** isn't shown. A note under the query says what you can do, such as "You can run this report or Save As your own copy. Ask its owner or an administrator to change the query."
+
+The report runs with your own access. If it reads a kind of record your role can't view, it doesn't run, and the error starts with "Unknown resource" or "Unknown field". Ask your administrator for access to those records, or ask the report's owner to change the query.
+
+## Change the query
+
+You can change the query of a report you saved. An administrator can change the query of any shared report.
+
+1. Open the report from **Reporting** › **Standard**.
+2. Edit the query in the bar. The **Run** button changes to **Save & run**.
+3. Choose **Save & run**, or press **⌘Enter** (**Ctrl+Enter** on Windows).
+
+Elula saves the query and runs it. To discard your edits instead, choose **Cancel** in the bar.
+
+## Rename, move, or share a report
+
+You can change the details of a report you saved, and an administrator can change any shared report. Your role must also be able to edit reports: by default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles. This doesn't need query access.
+
+1. Open the report, then choose **Details**.
+2. Change the **Name**, **Description**, **Folder**, or **Share with your organization**.
+3. Choose **Save**.
+
+To move a report from the list instead, choose its **⋯** menu on **Standard Reports**, then **Move to Folder**. The menu appears only on reports you can change.
+
+If the folder you chose was deleted or made private in the meantime, Elula says **That folder isn't available any more. It may have been deleted or made private. Choose another folder.** Choose another folder.
+
+## Make a copy
+
+1. Open the report, then choose **Save As**.
+2. Enter a **Report name**. It starts as "Copy of" and the original name.
+3. Choose **Save copy**.
+
+Use **Save As** to get a version you can change, including from someone else's report. The copy is yours. It keeps the original's query, description, and sharing. It stays in the original's folder only if you can see that folder; otherwise it isn't in a folder. If you've edited the query and haven't saved it, **Save As** is unavailable: choose **Save & run** or **Cancel** first.
+
+## Query reports FAQ
+
+### Why can't I open a report a colleague sent me?
+
+A report that isn't shared is visible only to the person who saved it, so a link to it won't open for anyone else. Ask the owner to turn on **Share with your organization** under **Details**. The same happens if the report was deleted.
+
+### Why can't I change a report that's shared with me?
+
+Only the person who saved a report, or an administrator, can change its query, name, folder, or sharing. Choose **Save As** to make your own copy, then change that.
+
+### Do shared reports show everyone the same results?
+
+Not always. Each person runs the report with their own access, so someone who can't view a kind of record the query reads gets an error instead of results.
+
+**Related tasks**
+
+- [Run a query in the Query Console](/docs/reporting/run-a-query-in-the-query-console)
+- [EQL reference](/docs/reporting/eql-reference)
+- [Create a standard report](/docs/reporting/create-a-standard-report)
