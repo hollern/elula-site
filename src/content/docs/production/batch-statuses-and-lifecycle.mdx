@@ -35,7 +35,7 @@ You can move a batch to **Cancelled** from any status before **Closed**.
 | Step | What its form records |
 |---|---|
 | **Start Brew** | The brewer and the planned volume. |
-| **Complete Brew** | The brew date, the volume into the fermenter (required), the OG, an optional brewhouse loss, and optionally a move into the fermenter. |
+| **Complete Brew** | The brew date, the volume into the fermenter (required unless the batch already has one), the OG, an optional brewhouse loss, and optionally a move into the fermenter. |
 | **Start Fermentation** | The fermenter (required unless the batch is already in a tank) and the starting temperature. |
 | **Complete** | The packaged date, the FG, the ending volume, and whether the tank is empty now. |
 | **Close Batch** | Any remaining volume as a loss, a reason (required when the volume balance is out of tolerance), and whether to delete unstarted bookings. |
@@ -90,6 +90,17 @@ These are the default roles. Your organization's administrator may have changed 
 | Sales Manager, Warehouse Manager, Viewer | See batches and their status, but not change it. |
 
 If your role can't do a step, its button doesn't appear. If your role can do the step but not everything its form offers, some options are hidden or greyed out, such as recording a loss or deleting bookings.
+
+### If some batch fields are hidden from your role
+
+Your administrator can hide fields from a role, such as volumes or gravities. See [Hide fields or make them read only](/docs/getting-started/manage-users-and-roles#hide-fields-or-make-them-read-only). In the step forms:
+
+- A field that's hidden from you doesn't appear, so you can't fill it in.
+- **Volume into fermenter** is the exception. If the batch doesn't have one yet, **Complete Brew** still shows it, empty, because the step can't be done without it.
+- If loss volumes are hidden from you, **Record a brewhouse loss** and **Volume dumped** don't appear.
+- The tank list doesn't show a tank's type, its capacity, or the **Booked until** date if the fields behind them are hidden from you.
+- **Packaging runs** on **Complete** shows only the number of runs, such as "2 runs", if the volume they drew is hidden from you.
+- Fields that are **Read only** for your role can still be filled in on these forms, because they're part of the step.
 
 **Related tasks**
 

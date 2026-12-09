@@ -34,23 +34,23 @@ Elula shows **Brew started**, and the batch moves to **Brewing**.
 
 1. When brew day is done, choose **Complete Brew**.
 2. Check the **Brew date**. It starts at the day you started the brew, or the batch's brew date, or today.
-3. Enter the **Volume into fermenter**: the knockout volume. It starts at the planned volume. It's required unless the batch already has one, and it's where the batch's volume balance starts.
+3. Enter the **Volume into fermenter**: the knockout volume. It starts with the volume already on the batch, or the planned volume. It's required unless the batch already has one, and it's where the batch's volume balance starts.
 4. Optionally, enter the **Original gravity (OG)**. If the recipe has a target, the field shows it, such as "Target OG 1.056".
 5. If you lost volume in the brewhouse, switch on **Record a brewhouse loss**. Choose the **Stage** (it starts at **Boil**), enter the **Volume lost**, and optionally a **Loss reason**. Elula adds it to the batch's **Losses** tab.
-6. If you knock out straight into the fermenter, switch on **Transfer to fermenter now** and choose the **Tank**. See [Choose the fermenter](#choose-the-fermenter).
+6. If you knock out straight into the fermenter, switch on **Transfer to fermenter now** and check the **Tank**. The tank booked for the batch is already picked, if it has one. See [Choose the fermenter](#choose-the-fermenter).
 7. Optionally, add **Notes**. They appear on the batch's **Timeline**.
 8. Choose **Complete Brew**.
 
 Elula shows **Brew completed**, and the batch moves to **Brewed**. With **Transfer to fermenter now** on, Elula also moves the batch into the tank, and **Start Fermentation** keeps it there.
 
-**Record a brewhouse loss** appears only if your role can record losses, and **Transfer to fermenter now** only if it can move batches into tanks.
+**Record a brewhouse loss** appears only if your role can record losses, and **Transfer to fermenter now** only if it can move batches into tanks. If your administrator has hidden some batch fields from your role, the forms leave them out. See [If some batch fields are hidden from your role](/docs/production/batch-statuses-and-lifecycle#if-some-batch-fields-are-hidden-from-your-role).
 
 {/* TODO(screenshot): Complete brew form with Volume into fermenter, OG with its target hint, and Transfer to fermenter now switched on */}
 
 ### Start fermentation
 
 1. When fermentation starts, choose **Start Fermentation**.
-2. Check the **Fermenter**. The tank booked for the batch is already picked and labelled **Booked**. Choose another tank if the beer is going somewhere else. See [Choose the fermenter](#choose-the-fermenter).
+2. Check the **Fermenter**. The tank booked for the batch is already picked and labelled **Booked**. Choose another tank if the beer is going somewhere else, or pick one if the batch has no booking. See [Choose the fermenter](#choose-the-fermenter).
 3. Check **Moved in at**: when the beer went into the tank and fermentation started.
 4. Optionally, enter the **Starting temperature** and choose **°F** or **°C**.
 5. Choose **Start Fermentation**.
@@ -80,15 +80,16 @@ The tank list in **Start Fermentation**, and in **Complete Brew** with **Transfe
 - If your role can't move batches into tanks, the form says "You don't have permission to move batches into tanks. Ask an administrator." If the batch isn't in a tank yet, you can't start fermentation until someone who can does it.
 - If you pick a tank the batch isn't booked for, Elula books it for you, starting on the move-in date and lasting the recipe's **Fermentation Days** (14 days if the recipe doesn't set them). The tank's second line shows the end date, such as "Booked until Dec 8, 2026". If another batch is booked on that tank later, the new booking ends on the day theirs starts.
 
-**If the booked tank still holds an earlier batch**, the form says, for example, "FV-3 is still occupied by BATCH-000009. Move it out to use this booking, or choose another tank." If the tank is empty, choose **Move BATCH-000009 out**, fill in the **Move out** form, and choose **Move out**. The booked tank then becomes available, and it's picked for you unless you've already picked another tank. If your role can't move batches out of tanks, ask someone who can, or choose another tank. For the **Move out** form, see [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
+**If the booked tank still holds an earlier batch** when you start fermentation, the form says, for example, "FV-3 is still occupied by BATCH-000009. Move it out to use this booking, or choose another tank." If the tank is empty, choose **Move BATCH-000009 out**, fill in the **Move out** form, and choose **Move out**. The booked tank then becomes available, and it's picked for you unless you've already picked another tank. If your role can't move batches out of tanks, ask someone who can, or choose another tank. For the **Move out** form, see [Move a batch out of its tank](/docs/production/plan-tank-bookings#move-a-batch-out-of-its-tank).
 
 ### If a step won't save
 
 The form stays open, the message appears next to the field or at the top of the form, and nothing on the batch changes.
 
+- **Brew date is required**: choose the day you brewed.
 - **Volume into fermenter is required**: enter the knockout volume.
 - **Choose a tank**: pick a tank in the list.
-- **Enter the volume lost**: enter the brewhouse loss, or switch off **Record a brewhouse loss**.
+- **Enter the volume lost** or **Choose a stage**: fill in the brewhouse loss, or switch off **Record a brewhouse loss**.
 - **Started at can't be in the future**, or the same for **Completed at** or **Moved in at**: choose a time that has already passed.
 - A message such as **Moved in at can't be before the previous step**, followed by a date and time: choose that time or later.
 - A message such as **FV-3 already holds batch BATCH-000009. Move it out first.**: another batch is still recorded in that tank. Move it out if the tank is empty, or choose another tank. The tank list refreshes.
