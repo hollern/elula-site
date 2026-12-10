@@ -30,7 +30,26 @@ Each row shows the **Total**, what's been **Paid**, the **Balance**, and which b
 - A negative balance, such as an overpaid invoice or an unapplied credit, shows in **Current** with a **Credit** badge.
 - To sort, choose a column header. To open an invoice, customer, or vendor, choose its name.
 
-To narrow the report, choose **Filters** and add filters such as **Customer**, **Invoice Status**, or **Due Date**. On **AR Aging**, filtering by anything other than the customer hides unapplied memos, and Elula tells you so.
+## Filter an aging report
+
+Filters narrow the report to the customers, vendors, or invoices you want, such as one customer group or invoices due before a date. All filters must match.
+
+1. Choose **Filters**, then **Add filter**.
+2. Under **Field**, search for and pick a field, such as **Customer**.
+3. Under **Condition**, choose how to match, such as **is any of**.
+4. Under **Value**, choose what to match. For a customer or vendor, type part of its name to search, then pick one or more. For a date, pick the date.
+5. Add more filters if you need them, then choose **Apply**.
+
+The report reloads with a chip above it for each filter, such as "Customer is any of Acme Brewing". To remove a filter, choose **X** on its chip. To change one, choose **Filters** and click it. If you close the panel without choosing **Apply**, your changes are discarded.
+
+| Field | How to filter |
+|---|---|
+| **Customer**, **Customer Group** (AR); **Vendor**, **Vendor Group** (AP) | Pick one or more records by name, with **is any of** or **is none of**. See [what each condition keeps](/docs/reporting/create-a-standard-report#filter-by-a-customer-item-or-other-record). |
+| **Invoice Status** | Pick statuses from the list, with **is** or **isn't**. |
+| **Invoice Date**, **Due Date** | Pick a date, with a condition such as **is before** or **is on or after**. Periods such as "last month" aren't available here. |
+| **Invoice Total**, **Currency** | Enter an amount, such as **>** 1000, or a currency code, such as EUR. |
+
+On **AR Aging**, a filter on anything other than **Customer** or **Customer Group** hides unapplied memos, since they don't belong to an invoice. The report shows **Unapplied memos are hidden while invoice filters are active.**
 
 ## If you invoice or buy in more than one currency
 
