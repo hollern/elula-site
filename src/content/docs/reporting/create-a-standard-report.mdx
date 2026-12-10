@@ -46,7 +46,7 @@ If you don't name the report, Elula names it after the report type, with the dat
 In the toolbar, **Fields**, **Filters**, **Sort**, and **Group & summarize** sit together as one control. Choose one to open its panel at the side of the report; it stays selected while its panel is open. **Fields**, **Filters**, and **Sort** show only an icon, so point to one to see its name. To close a panel, choose the selected one again, or choose **X** at the top of the panel. Changes in **Fields**, **Filters**, **Sort**, and **Group & summarize** show in the results only after you run the report: see [Run your changes](#run-your-changes).
 
 - **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
-- **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a **Value**. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, **is on or after** for dates, or **is any of** for a customer or item: see [Filter by a customer, item, or other record](#filter-by-a-customer-item-or-other-record).
+- **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a **Value**. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, **is on or after** for dates, or **is any of** for a customer or item: see [Filter by a customer, item, or other record](#filter-by-a-customer-item-or-other-record). A date can also be a period, such as last month: see [Filter by a relative date](#filter-by-a-relative-date).
 - **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
 - **Group & summarize**: group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
 - **Grid**, **Chart**, **KPI**, and **Format**: show the view as a table, a chart, or KPI cards, and format it. These changes show straight away. See [Format a report's grid](/docs/reporting/format-a-report-grid) and [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis).
@@ -83,6 +83,39 @@ The filter then reads like "**Customer** is any of Acme Brewing, Hop Co". If a p
 To match part of a name instead, use the text filter on the name, such as **Customer Name**, **Facility Name**, **Location Name**, **Category Name**, **Style Name**, **Batch Name**, or **Unit of Measure Name**, with **contains**.
 
 {/* TODO(screenshot): Filters panel with a Customer filter open: Condition "is any of", the record picker showing search results and two picked customers as chips */}
+
+### Filter by a relative date
+
+A relative date filter picks a period, such as last month or the last 30 days, instead of fixed dates. Elula works out the dates each time the report runs, so a view saved with "Last month" always shows the month before, without editing.
+
+1. In **Filters**, choose **Add filter**, then under **Field** pick a date, such as **Invoice Date**.
+2. Choose **Relative**. The filter starts on **This month**.
+3. Under **Period**, choose one:
+
+   | Period | Dates it covers |
+   |---|---|
+   | **Today**, **Yesterday** | That day. |
+   | **This week**, **Last week** | Monday to Sunday. |
+   | **This month**, **Last month** | The whole calendar month. |
+   | **Month to date** | The 1st of this month to today. |
+   | **This quarter**, **Last quarter** | The whole calendar quarter, such as Oct 1 – Dec 31. |
+   | **This year**, **Last year** | The whole calendar year. |
+   | **Year to date** | January 1 to today. |
+   | **Last N days** | That many days, ending today. Today counts as one of them. |
+   | **Next N days** | That many days, starting today. |
+
+4. For **Last N days** or **Next N days**, enter the **Number of days**, from 1 to 366. It starts at 30.
+5. Choose **Run Report**.
+
+{/* TODO(screenshot): Filters panel with an Invoice Date filter open: the Fixed date / Relative switch on Relative, the Period list open showing the Days, Weeks, Months, Quarters, Years, and Number of days groups */}
+
+After the run, the filter shows the period and the dates it covered, such as "**Invoice Date** is Last month (Nov 1 – Nov 30, 2026)". If you change the period, the dates disappear until you run the report again.
+
+The dates follow your organization's timezone, not your computer's. **This month**, **This quarter**, and **This year** include days still to come: to stop at today, use **Month to date** or **Year to date**.
+
+**Save view**, **Save as new report…**, and **Duplicate** keep the filter relative, and so do exports. To go back to dates, choose **Fixed date**: the period is cleared.
+
+If the number of days is out of range, the filter shows **Enter a whole number of days from 1 to 366.**
 
 ### Saved views with an older ID filter
 
@@ -143,7 +176,7 @@ You can delete a report you created. An administrator can also delete anyone's s
 
 Elula deletes the report and takes you back to **Standard Reports**, in the folder the report was in. Deleting a shared report deletes it for everyone it's shared with.
 
-{/* TODO(screenshot): Report header with the ⋯ Report options menu open, showing Subscribe… (greyed out) and Delete report… */}
+{/* TODO(screenshot): Report header with the ⋯ Report options menu open, showing Subscribe… above the separator and Delete report… below it */}
 
 If **Delete report…** is greyed out, the menu says why:
 
@@ -162,6 +195,7 @@ These two reports come with Elula. They also power the **Transactions** tab on e
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Subscribe to a report](/docs/reporting/subscribe-to-a-report)
 - [View financial statements](/docs/reporting/view-financial-statements)
 - [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)
 - [Reporting overview](/docs/reporting)
