@@ -27,7 +27,7 @@ The **Layout** panel changes how a report's grid reads: row height, gridlines, a
 | **Vertical**, **Horizontal** | Under **Gridlines**: show or hide the lines between columns and between rows. |
 | **Show row headers** | Shows the row numbers down the left side. |
 | **Show expand/collapse buttons** | In **Tree** mode, adds **Expand all** and **Collapse all** above the grid. |
-| **Show totals on first row** | Adds a **Total** row under the column headings. Shown only on a grouped report with at least one summary. |
+| **Show totals on first row** | Adds a **Total** row under the column headings. Shown only on a grouped report with at least one value. |
 
 **Mode** and **Show totals on first row** appear once you've grouped the report and chosen **Run Report**. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
 
@@ -35,19 +35,19 @@ The **Layout** panel changes how a report's grid reads: row height, gridlines, a
 
 Tree mode shows each top-level group as a bold row with its subtotals, and the rows that make it up underneath. For example, group **Invoices with Line Items** by **Customer Name**, then by **Invoice Date** by **Month**, with the **Sum** of **Line Total**. In Tree mode, each customer's row shows their total revenue, and opens to show their revenue month by month.
 
-1. In **Group & summarize**, add two or more groups, add your summaries, then choose **Run Report**.
+1. In **Fields**, on **Summarized**, add two or more fields to **Rows**, add your values, then choose **Run Report**.
 2. Choose **Format** and, in the **Layout** panel under **Mode**, choose **Tree**.
 3. Choose the arrow next to a group to open or close it, or use **Expand all** and **Collapse all**.
 
 {/* TODO(screenshot): Grid in Tree mode, grouped by Customer Name then Invoice Date (Month), one customer expanded, with the Layout panel open */}
 
-Groups nest in the order they're listed under **Group by**. Top-level groups start open. The rows inside a group show only their own group's value, such as the month, because the customer is on the row above.
+Groups nest in the order they're listed under **Rows**. Top-level groups start open. The rows inside a group show only their own group's value, such as the month, because the customer is on the row above.
 
 With only one group, there's nothing to nest, so Tree mode looks the same as Tabular.
 
 ## Add a totals row
 
-Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary worked out over every row in the report.
+Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary worked out over every row in the report. On a pivoted report, it totals each column: see [Pivot a standard report](/docs/reporting/pivot-a-standard-report#add-column-totals).
 
 ## What subtotals and totals show
 
@@ -67,6 +67,7 @@ Exports don't include subtotal or **Total** rows: see [Export a standard report]
 
 - [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells)
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Pivot a standard report](/docs/reporting/pivot-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Export a standard report](/docs/reporting/export-a-standard-report)
 - [Create a standard report](/docs/reporting/create-a-standard-report)

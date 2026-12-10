@@ -42,8 +42,9 @@ The file follows what the report shows after your last **Run Report**:
 - **Every matching row.** All rows that pass the filters, in the report's sort, even if the screen shows fewer.
 - **The columns on screen, in the same order**, with the same headings, such as **Customer Name** or **Line Total**.
 - **Changes you haven't saved.** The export uses the report as it is on screen, saved to the view or not.
-- **Not changes you haven't run.** Export always uses your last run, the results on screen. While the results are faded because you've changed **Fields**, **Filters**, **Sort**, or **Group & summarize** without running them, the **Export** menu starts with "Exports the last run". To include those changes, choose **Run Report** first, then export.
+- **Not changes you haven't run.** Export always uses your last run, the results on screen. While the results are faded because you've changed **Fields**, **Filters**, or **Sort** without running them, the **Export** menu starts with "Exports the last run". To include those changes, choose **Run Report** first, then export.
 - **Grouped reports** export one row per group: the group columns, then one column per summary, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. A month, quarter, or week is written as its first day, so **Mar 2026** becomes 2026-03-01. Weeks start on Monday.
+- **Pivoted reports aren't pivoted in the file.** Each field in **Columns** is exported as its own column, like a field in **Rows**, with one row per combination of values. For example, a pivot of customers by month exports one row per customer and month.
 - **No totals.** The subtotal rows of a tree and the **Total** row aren't in the file, even when the grid shows them.
 - **Rows, not charts.** On a view shown as a chart or KPIs, Export downloads the rows behind it, with one row per group.
 
@@ -69,5 +70,6 @@ Spaces, slashes, quotes, and similar characters become hyphens. Letters with acc
 
 - [Create a standard report](/docs/reporting/create-a-standard-report)
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Pivot a standard report](/docs/reporting/pivot-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells)

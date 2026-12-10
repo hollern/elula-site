@@ -9,24 +9,34 @@ order: 1101.5
   Anyone who can run a standard report can group and summarize it. To save the grouping in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
 </Callout>
 
-Group & summarize turns a report's rows into one row per value, with totals. For example, group **Invoices with Line Items** by **Customer Name** and add the **Sum** of **Line Total** to see revenue by customer, or group by **Invoice Date** by **Month** to see revenue per month.
+Summarizing turns a report's rows into one row per value, with totals. For example, put **Customer Name** in **Rows** and the **Sum** of **Line Total** in **Values** in **Invoices with Line Items** to see revenue by customer, or put **Invoice Date** by **Month** in **Rows** to see revenue per month.
 
 ## Group and summarize a report
 
 1. Open a standard report, or create one (see [Create a standard report](/docs/reporting/create-a-standard-report)).
-2. In the toolbar, choose **Group & summarize**.
-3. Under **Group by**, choose **Add group**, then pick a field. The report shows one row for each value of that field. Add more groups to break the rows down further, such as by customer, then by item.
-4. For a date field, choose how to group it under **By**: **Exact date**, **Day**, **Week**, **Month**, **Quarter**, or **Year**.
-5. Under **Summaries**, choose **Add summary**, pick a summary such as **Sum**, then pick a field.
+2. In the toolbar, choose **Fields**, then choose **Summarized** at the top of the panel.
+3. Under **Rows**, choose **Add row**, then pick a field. The report shows one row for each value of that field. Add more rows to break the results down further, such as by customer, then by item.
+4. For a date field, choose how to group it under **By**: **Exact date**, **Day**, **Week**, **Month**, **Quarter**, or **Year**. A date in **Rows** starts as **Exact date**.
+5. Under **Values**, choose **Add value**, then pick a field. A number or amount starts as a **Sum**, and any other field as a **Count**. To use another summary, such as **Average**, choose it to the left of the field.
 6. Choose **Run Report**.
 
-{/* TODO(screenshot): Group & summarize panel with Customer Name under Group by and Sum of Line Total under Summaries, next to the grouped results */}
+{/* TODO(screenshot): Fields panel on Summarized with Customer Name under Rows and Sum of Line Total under Values, next to the grouped results */}
 
-The results show your groups first, then one column per summary, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. Months read like "Mar 2026", quarters like "Q1 2026", and weeks like "Week of Mar 2, 2026". Weeks start on Monday.
+You can also add a field from the **Available** list under the zones: choose the field, then **Add to Rows**, **Add to Columns**, or **Add to Values**. To find a field, type part of its name in **Search fields...**. This list can name fields differently from the **Detail rows** list, so search for part of the name if you don't see one.
 
-**Group & summarize** shows how many groups and summaries the report is using. To remove one, choose **X** next to it, then **Run Report**.
+The results show your rows first, then one column per value, with headings such as **Customer Name**, **Invoice Date (Month)**, and **Sum of Line Total**. Months read like "Mar 2026", quarters like "Q1 2026", and weeks like "Week of Mar 2, 2026". Weeks start on Monday.
 
-To get a single row of totals for the whole report, add summaries without a group.
+To spread a field's values across the top instead, such as one column per month, add it to **Columns**: see [Pivot a standard report](/docs/reporting/pivot-a-standard-report).
+
+### Change or remove a field
+
+- To remove a field, choose **X** next to it, or choose **⋯**, then **Remove**.
+- To move a field from **Rows** to **Columns**, choose **⋯**, then **Move to Columns**. **Move to Rows** moves it back.
+- Choose **Run Report** to see the change.
+
+**Fields** in the toolbar shows how many rows, columns, and values the report is using. When you open **Fields** on a grouped report, it shows **Summarized**; on any other report, **Detail rows**.
+
+To get a single row of totals for the whole report, add values without any rows.
 
 ### Which summaries you can use
 
@@ -37,25 +47,30 @@ To get a single row of totals for the whole report, add summaries without a grou
 | **Average** | The average of the values. | Numbers and amounts |
 | **Min**, **Max** | The smallest or largest value, or the earliest or latest date. | Numbers, amounts, and dates |
 
-Elula offers only the summaries that suit the field. If you change a summary's field to one that doesn't support it, the summary switches to **Count**.
+Elula offers only the summaries that suit the field. If you change a value's field to one that doesn't support its summary, the summary switches to **Count**.
 
 > [!WARNING]
 > In reports with line items, each row is one line, so details from the order or invoice itself repeat on every line. The **Sum** of **Grand Total** in **Invoices with Line Items** adds each invoice's total once per line, and a **Count** counts lines, not invoices. Sum a line field, such as **Line Total**, instead.
 
 ## Show the results as a chart, KPIs, or a tree
 
-Once a report has a summary, you can show the view as a chart or as KPI cards: see [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis). To nest groups with subtotals, or add a **Total** row, see [Format a report's grid](/docs/reporting/format-a-report-grid).
+Once a report has a value, you can show the view as a chart or as KPI cards: see [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis). To nest rows with subtotals, or add a **Total** row, see [Format a report's grid](/docs/reporting/format-a-report-grid).
 
 ## How filters and sort work with grouping
 
-- **Filters apply first**, then the remaining rows are grouped. For example, filter **Invoice Date** to this year, then group by **Customer Name** to see this year's revenue by customer.
-- **Sort uses the grouped columns.** Once you group, the **Sort** panel lists the group and summary columns, such as **Sum of Line Total**. Sort it descending to see your biggest customers first. When you run the report, sorts on other fields are removed.
-- **Fields don't apply while grouped.** The grouped columns replace the fields you picked, so the **Fields** panel is greyed out. To choose fields again, clear the grouping.
+- **Filters apply first**, then the remaining rows are grouped. For example, filter **Invoice Date** to this year, then put **Customer Name** in **Rows** to see this year's revenue by customer.
+- **Sort uses the grouped columns.** Once you summarize, the **Sort** panel lists your rows, columns, and values, such as **Sum of Line Total**. Sort it descending to see your biggest customers first. When you run the report, sorts on other fields are removed.
+- **Your columns are kept.** The columns you chose on **Detail rows** don't show while the report is summarized, but they come back when you return to detailed rows.
 - Grouped rows don't open records, because each row stands for several.
 
 ## Go back to the detailed rows
 
-In **Group & summarize**, choose **Clear grouping**. The report goes back to its normal rows straight away, without **Run Report**, and sorts on the grouped columns are removed. To keep the view ungrouped, choose **Save view**.
+There are two ways:
+
+- **Switch to Detail rows** at the top of the **Fields** panel, then choose **Run Report**. The report shows its detailed rows with the columns you chose before. Your rows, columns, and values are kept: switch back to **Summarized** to get them back, as long as you stay on the same view.
+- **Clear grouping**, at the bottom of the **Summarized** panel, removes every row, column, and value. The report goes back to its detailed rows straight away, without **Run Report**, and sorts on the grouped columns are removed.
+
+To keep the view ungrouped, choose **Save view**.
 
 ## Keep a detail view and a summary view
 
@@ -63,7 +78,7 @@ The grouping is saved with the view, so one report can have its detailed view an
 
 1. Choose the views button at the start of the toolbar. It shows the open view's name.
 2. From a view's ⋯ menu, choose **Duplicate** to start from that view as last saved, or **New view** to start from scratch. Elula switches to the new view.
-3. Set up **Group & summarize**, then choose **Run Report**.
+3. In **Fields**, choose **Summarized**, set up your rows and values, then choose **Run Report**.
 4. Choose **Save view**.
 5. From the new view's ⋯ menu, choose **Rename** and give it a name such as "Revenue by customer".
 
@@ -73,6 +88,7 @@ If the report shows **Couldn't run this report**, read the reason below it. Chan
 
 **Related tasks**
 
+- [Pivot a standard report](/docs/reporting/pivot-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Format a report's grid](/docs/reporting/format-a-report-grid)
 - [Export a standard report](/docs/reporting/export-a-standard-report)

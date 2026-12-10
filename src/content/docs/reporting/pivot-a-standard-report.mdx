@@ -1,0 +1,80 @@
+---
+title: Pivot a standard report
+description: Spread a field's values across the top of a report, such as one column per month, with a total for each row.
+section: Reporting
+order: 1101.55
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can run a standard report can pivot it. To save the pivot in a view, you need a role that can save reports (by default, **Administrator**, **Manager**, **Accountant**, **Sales Manager**, or **Procurement Manager**), on a report you can change.
+</Callout>
+
+A pivot puts one field down the side and another across the top, like a spreadsheet pivot table. For example, in **Invoices with Line Items**, show customers down the side and one column per month, with each customer's revenue for that month in the cells.
+
+## Pivot a report
+
+1. Open a standard report, then choose **Fields** in the toolbar and choose **Summarized**.
+2. Under **Rows**, choose **Add row** and pick the field to list down the side, such as **Customer Name**.
+3. Under **Columns**, choose **Add column** and pick the field to spread across the top, such as **Invoice Date**. A date in **Columns** starts grouped by **Month**. To change it, choose another option under **By**, such as **Quarter** or **Year**.
+4. Under **Values**, choose what each cell shows, such as the **Sum** of **Line Total**. If **Values** was empty when you added the column, Elula has already added a **Count** of the report's ID field, such as **Line Item ID**, so each cell counts rows. Keep it, or remove it once you've added your own value.
+5. Choose **Run Report**.
+
+{/* TODO(screenshot): Pivoted Invoices with Line Items: Customer Name down the side, one column per month, the Total column at the right, with the Fields panel open on Summarized showing Rows, Columns, and Values */}
+
+To move a field between **Rows** and **Columns**, choose **⋯** next to it, then **Move to Columns** or **Move to Rows**, and choose **Run Report**. The field keeps its date grouping.
+
+## Read a pivot
+
+- **The Rows fields stay on the left** as you scroll across.
+- **One column for each value of the Columns field**, in ascending order, such as earliest date first. Rows with no value in the field go in a **(Blank)** column at the end.
+- **The Total column**, at the right, shows each row's total across every column.
+- **An empty cell** means no rows have that combination, such as a customer with no invoices that month.
+- **With several values**, each column has one column per value, such as **Sum of Line Total** and **Average of Line Total**, and so does **Total**.
+
+Every total, including an **Average**, is worked out from the report's rows, not added up from the cells. See [What subtotals and totals show](/docs/reporting/format-a-report-grid#what-subtotals-and-totals-show).
+
+To order the rows, use **Sort** with a field from **Rows**, such as **Customer Name**. The pivot's column headings don't sort when you choose them.
+
+## Collapse a column group
+
+With two fields in **Columns**, the first one groups the second. For example, add **Invoice Date** by **Year**, then **Invoice Date** by **Month**: each year heading spans its months.
+
+1. Choose the button next to a year's heading. The year collapses to its total: one **Total** column, or one column per value if you have several.
+2. Choose the button again to show the months.
+
+{/* TODO(screenshot): Pivot with Year then Month in Columns, one year collapsed to its Total column and the next year expanded to its months */}
+
+Columns group in the order they're listed under **Columns**. Every group starts open, and collapsing a group isn't saved with the view.
+
+## Add column totals
+
+1. With the grid showing, choose **Format**. The **Layout** panel opens.
+2. Turn on **Show totals on first row**.
+
+A **Total** row appears under the column headings, with each column's total. Where it meets the **Total** column, it shows the grand total for the report.
+
+With two or more fields in **Rows**, the **Tree** mode in **Layout** nests them, and each parent row shows its subtotal in every column. See [Format a report's grid](/docs/reporting/format-a-report-grid).
+
+## If there are more than 100 columns
+
+A pivot shows at most 100 columns. When the **Columns** field has more values, the report shows the first 100 with a notice such as "Showing the first 100 of 365 columns. Add a filter or use a larger date bucket to see the rest."
+
+The rows and every total then cover only the columns shown. To see everything:
+
+- **Use a larger date bucket**, such as **Month** instead of **Day**, under **By**.
+- **Add a filter**, such as **Invoice Date** in this year, so fewer values are left.
+- **Move the field to Rows** with **⋯** › **Move to Rows**, so each value is a row instead of a column.
+
+## What a pivot doesn't change
+
+- **Charts and KPIs** don't pivot. A field in **Columns** is treated like another field in **Rows**, so each combination is its own point. See [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis).
+- **Export** isn't pivoted. The file has one row per combination of the **Rows** and **Columns** values, with each field as its own column, and no totals. See [Export a standard report](/docs/reporting/export-a-standard-report).
+
+The pivot is saved with the view, like the rest of the grouping. To go back to a plain list, see [Go back to the detailed rows](/docs/reporting/group-and-summarize-a-standard-report#go-back-to-the-detailed-rows).
+
+**Related tasks**
+
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Format a report's grid](/docs/reporting/format-a-report-grid)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Create a standard report](/docs/reporting/create-a-standard-report)

@@ -16,14 +16,14 @@ A standard report is a table of your records, such as every invoice with its lin
 1. In the sidebar, choose **Reporting** › **Standard**.
 2. Choose **New Report**.
 3. Under **Select Report Type**, choose a type (see below).
-4. In the **Fields** panel, check each field you want as a column.
+4. The **Fields** panel opens on **Detail rows**. Under **Available**, check each field you want as a column.
 5. Optionally, add **Filters** and **Sort** (see below).
 6. Choose **Run Report** to see the results.
 7. To keep it, enter a name in the header, then choose **Save & Run**.
 
 If you don't name the report, Elula names it after the report type, with the date and time.
 
-{/* TODO(screenshot): Standard report with the Fields panel open and a few fields selected; in the toolbar, Fields selected in the joined Fields / Filters / Sort / Group & summarize control */}
+{/* TODO(screenshot): Standard report with the Fields panel open on Detail rows and a few fields under Columns shown; in the toolbar, Fields selected in the joined Fields / Filters / Sort control */}
 
 ### Report types
 
@@ -43,12 +43,12 @@ If you don't name the report, Elula names it after the report type, with the dat
 
 ## Choose fields, filters, and sort
 
-In the toolbar, **Fields**, **Filters**, **Sort**, and **Group & summarize** sit together as one control. Choose one to open its panel at the side of the report; it stays selected while its panel is open. **Fields**, **Filters**, and **Sort** show only an icon, so point to one to see its name. To close a panel, choose the selected one again, or choose **X** at the top of the panel. Changes in **Fields**, **Filters**, **Sort**, and **Group & summarize** show in the results only after you run the report: see [Run your changes](#run-your-changes).
+In the toolbar, **Fields**, **Filters**, and **Sort** sit together as one control. Choose one to open its panel at the side of the report; it stays selected while its panel is open. **Filters** and **Sort** show only an icon, so point to one to see its name. To close a panel, choose the selected one again, or choose **X** at the top of the panel. Changes in **Fields**, **Filters**, and **Sort** show in the results only after you run the report: see [Run your changes](#run-your-changes).
 
-- **Fields**: check fields to add them as columns. Under **Active**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
+- **Fields**, on **Detail rows**: under **Available**, check fields to add them as columns. Under **Columns shown**, drag fields to reorder the columns, or choose **X** to remove one. To find a field, type part of its name in **Search fields...** at the top of the panel. Clear the search to drag fields again.
 - **Filters**: choose **Add filter**, then pick a **Field**, a **Condition**, and a **Value**. All filters must match. Conditions depend on the field, such as **contains** for text, **>** for numbers, **is on or after** for dates, or **is any of** for a customer or item: see [Filter by a customer, item, or other record](#filter-by-a-customer-item-or-other-record). A date can also be a period, such as last month: see [Filter by a relative date](#filter-by-a-relative-date).
 - **Sort**: choose **Add sort**, pick a field, and choose ascending or descending. Drag sorts to set their priority.
-- **Group & summarize**: group rows by a field and add totals, counts, or averages, such as revenue by customer. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+- **Fields**, on **Summarized**: group rows by a field and add totals, counts, or averages, such as revenue by customer, or spread a field's values across the columns, such as one column per month. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report) and [Pivot a standard report](/docs/reporting/pivot-a-standard-report).
 - **Grid**, **Chart**, **KPI**, and **Format**: show the view as a table, a chart, or KPI cards, and format it. These changes show straight away. See [Format a report's grid](/docs/reporting/format-a-report-grid) and [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis).
 
 > [!WARNING]
@@ -123,12 +123,12 @@ Filters on these records used to take a typed ID, under names such as **Customer
 
 ### Run your changes
 
-To show your changes to **Fields**, **Filters**, **Sort**, or **Group & summarize** in the results, choose **Run Report**, or press ⌘+Enter on a Mac or Ctrl+Enter on Windows. The shortcut works even while you're typing in a panel.
+To show your changes to **Fields**, **Filters**, or **Sort** in the results, choose **Run Report**, or press ⌘+Enter on a Mac or Ctrl+Enter on Windows. The shortcut works even while you're typing in a panel.
 
 Until you run them, the report shows that its results are out of date:
 
 - The results fade to grey. They're from your last run, and you can still scroll and read them.
-- A yellow bar above the results names what you've changed, such as "These results don't include your changes to fields and sort." The bar calls **Group & summarize** "grouping".
+- A yellow bar above the results names what you've changed, such as "These results don't include your changes to fields and sort." It calls changes on **Detail rows** "fields" and changes on **Summarized** "grouping".
 - Each toolbar button with changes you haven't run has a small dot, and **Run Report** is highlighted, with a dot.
 
 To apply your changes, choose **Run Report** in the bar or the toolbar. To undo them, choose **Discard changes** in the bar: the panels go back to how they were at your last run, and the results stay as they are, without reloading.
@@ -193,6 +193,7 @@ These two reports come with Elula. They also power the **Transactions** tab on e
 **Related tasks**
 
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Pivot a standard report](/docs/reporting/pivot-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Export a standard report](/docs/reporting/export-a-standard-report)
 - [Subscribe to a report](/docs/reporting/subscribe-to-a-report)
