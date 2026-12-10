@@ -56,9 +56,23 @@ To include them, add a rate for that currency with an effective date on or befor
 
 ## Export or print
 
-Choose **Export CSV** to download the report, or **Print** to print it.
+The buttons at the top right of the report export or print it. **Export Excel** and **Export CSV** become available once the report has loaded.
 
-The CSV has each row's **Currency**, **Exchange Rate**, a **Balance** column in your base currency, and **No Rate** (Yes for invoices that weren't converted). The age columns are in your base currency.
+- **Export Excel** downloads a formatted workbook, ready to share or work with.
+- **Export CSV** downloads a plain file with the same rows and columns, without formatting.
+- **Print** prints the report.
+
+Both exports have the same rows and columns:
+
+- One row per invoice, or one row per customer or vendor if you group rows that way, then the **Total** row. When grouped, the documents inside a customer's or vendor's row aren't listed.
+- Each row's **Currency**, **Exchange Rate**, a **Balance** column in your base currency, and **No Rate** (Yes for invoices that weren't converted). These columns are included even when every invoice is in your base currency.
+- The age buckets, in your base currency.
+
+Rows are in the report's original order, even if you sorted by a column on screen. The file is named after the report and the **As of** date, for example `ar-aging_2026-12-10.xlsx`.
+
+The Excel workbook starts with your organization, the report name, the **As of** date, and any filters. The column headings stay in view as you scroll. Amounts are numbers you can add up, with negatives in parentheses, and dates are real dates you can sort by. The **Total** row is bold and double-underlined.
+
+If you see **Couldn't create the Excel file. Please try again.**, check your internet connection and choose **Export Excel** again.
 
 **Related tasks**
 
