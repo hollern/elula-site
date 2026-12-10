@@ -29,6 +29,7 @@ Your financial statements are calculated from the general ledger. Choose a perio
    - **By period** shows one column per **Month**, **Quarter**, or **Year**. Choose it in **Period size**. For the balance sheet and trial balance, also choose **From**: the start of the first period.
    - **By cost center** shows one column per cost center, plus **Unassigned**.
 3. Under **Options**, turn on **Zero balances** to show accounts with no balance, or turn off the **Total column**.
+4. On the trial balance, turn on **Net only** under **Display** to show one net balance per column instead of **Debit** and **Credit**.
 
 Periods follow the calendar. **Year to date** starts on January 1.
 
@@ -54,9 +55,39 @@ On the income statement, balance sheet, and cash flow, you can collapse a headin
 
 ## Export or print
 
-Choose **Export CSV** to download the statement as shown, with collapsed sections as their totals, or **Print** to print it. To come back to the same report later, bookmark the page. Your settings are kept in its address.
+The buttons at the top right of the report export or print it. **Export Excel** and **Export CSV** become available once the report has loaded.
 
-If the right-hand columns don't fit on the page, such as with one column per month, print in landscape or reduce the scale in your print settings.
+- **Export Excel** downloads a formatted workbook, ready to share or work with.
+- **Export CSV** downloads a plain file with the same rows and columns, without formatting.
+- **Print** prints the statement.
+
+Both exports match the statement as you see it:
+
+- The same columns: one per period or cost center, and the **Total column** if it's turned on.
+- The same sections: a collapsed section is one line with its total, and an expanded section lists its accounts and then its total.
+- On the trial balance, one **Net** column per column if **Net only** is on, or **Debit** and **Credit** if it's off.
+
+The file is named after the report and its dates, for example `income-statement_2026-01-01_2026-03-31.xlsx`.
+
+To come back to the same report later, bookmark the page. Your settings are kept in its address.
+
+{/* TODO(screenshot): Income Statement header showing the Export CSV, Export Excel, and Print button group at the top right */}
+
+### What's in the Excel file
+
+The workbook has one sheet, named after the report:
+
+- The top rows show your organization, the report name, the date or date range, and any filters.
+- The column headings and the account column stay in view as you scroll.
+- Amounts are numbers you can add up and chart, with thousands separators and negatives in parentheses, such as (1,250.00).
+- Sections are indented, subtotals are bold, totals have a line above them, and the report's final total is double-underlined.
+- When you print the sheet from Excel, it fits one page wide in landscape, with the column headings repeated on every page.
+
+If you see **Couldn't create the Excel file. Please try again.**, check your internet connection and choose **Export Excel** again.
+
+### Print a wide statement
+
+If the right-hand columns don't fit on the page, such as with one column per month, print in landscape or reduce the scale in your print settings. Or choose **Export Excel** and print the workbook, which fits the page width for you.
 
 ## Financial statements FAQ
 
