@@ -33,9 +33,32 @@ Your financial statements are calculated from the general ledger. Choose a perio
 
 Periods follow the calendar. **Year to date** starts on January 1.
 
-To narrow the report, choose **Filters**, then **Add filter**, and pick a field such as **Account Category** or **Cost Center**. All filters must match.
-
 {/* TODO(screenshot): Income Statement by quarter with the drill-down panel open */}
+
+## Filter a statement
+
+Filters narrow the statement to the accounts, cost centers, or entries you want, such as only the Taproom cost center. All filters must match.
+
+1. Choose **Filters**. The **Filters** panel opens under the button.
+2. Choose **Add filter**.
+3. Under **Field**, search for and pick a field, such as **Cost Center**.
+4. Under **Condition**, choose how to match, such as **is any of**.
+5. Under **Value**, choose what to match. For a record such as a cost center, type part of its name to search, then pick one or more.
+6. Add more filters if you need them, then choose **Apply**.
+
+{/* TODO(screenshot): Income Statement Filters panel with a Cost Center filter open: Condition "is any of", the record picker showing search results and one picked cost center */}
+
+The statement reloads with a chip above it for each filter, showing the names you picked, such as "Cost Center is any of Taproom". To remove a filter, choose **X** on its chip. With more than one filter, **Clear all** next to the chips removes them all. Filters are also listed at the top of an Excel export and on a printout.
+
+To change a filter, choose **Filters** and click the filter. If you close the panel without choosing **Apply**, your changes are discarded. A filter without a field or value is ignored.
+
+| Field | How to filter |
+|---|---|
+| **Account**, **Account Category**, **Cost Center** | Pick one or more records by name, with **is any of** or **is none of**. **is empty** and **is not empty** find entries with or without one. See [what each condition keeps](/docs/reporting/create-a-standard-report#filter-by-a-customer-item-or-other-record). |
+| **Source Type** | Pick the kinds of document that posted the entries from the list, such as **Journal Entry** or **Invoice**, with **is** or **isn't**. |
+| **Account #**, **Account Name**, **Description**, **Currency** | Type the text. Choose **contains** to match part of it, such as part of an account name. |
+
+Filters don't change the period. Set it under **Date range** or **As of**.
 
 ## See the entries behind an amount
 
