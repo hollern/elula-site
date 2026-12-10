@@ -1,0 +1,119 @@
+---
+title: Subscribe to a report
+description: Get a saved standard report by email every hour, day, week, or month, with the file attached.
+section: Reporting
+order: 1101.9
+---
+
+<Callout variant="note" title="Who can do this">
+  You need the **Subscribe to reports by email** permission, which every role has by default, and you can subscribe only to reports you can open. By default, that's the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles. Without the permission, **Subscribe…** and **My Subscriptions** don't appear.
+</Callout>
+
+A subscription emails you a view of a saved standard report on a schedule, such as open purchase orders every Monday morning or last month's sales on the 1st. The email goes only to you, and the file holds only what you're allowed to see.
+
+## Subscribe to a report
+
+1. In the sidebar, choose **Reporting** › **Standard**, then open a saved report.
+2. Switch to the view you want by email.
+3. Choose **⋯** (**Report options**), to the right of **Save view**, then **Subscribe…**.
+4. Check **View**. It starts on the view you have open. **Default view** follows whichever view is the report's default when the email is sent.
+5. Choose a **Format**: **Excel** or **CSV**.
+6. Choose a **Frequency**, then its options (see below).
+7. To get no email when the view has no rows, turn on **Skip when empty**.
+8. Check when the first email goes, such as "Next: Mon, Dec 14, 8:00 AM", then choose **Subscribe**.
+
+{/* TODO(screenshot): Subscribe dialog for a report: View, Format Excel, Frequency Weekly with Mon selected and Time 8:00 AM, Skip when empty off, the "Next: …" preview and the timezone line */}
+
+The dialog stays open on your new subscription, so you can choose **Send a test now** to see the email straight away.
+
+The email uses the view as it's saved. Changes you haven't saved with **Save view** aren't included, so save the view first.
+
+Query reports from the Query Console can't be sent by email.
+
+### Choose how often
+
+| Frequency | Options |
+|---|---|
+| **Hourly** | **Every** 1, 2, 3, 4, 6, 8, or 12 hours, **From** one time **Until** another, on the **Days** you choose. Every 4 hours from 8:00 AM until 6:00 PM sends at 8:00 AM, 12:00 PM, and 4:00 PM. |
+| **Daily** | A **Time**, on the **Days** you choose. |
+| **Weekly** | One or more **Days**, and a **Time**. |
+| **Monthly** | A **Day** from 1 to 28, or **Last day**, and a **Time**. |
+
+For **Hourly** and **Daily**, choose **Every day** or **Weekdays only** above the days to pick them quickly.
+
+Times are whole hours. The line under the fields names the timezone they're in, such as "Times are in your timezone (America/Chicago)."
+
+### If the subscription won't save
+
+- **Choose at least one day.**: pick a day under **Days**.
+- **The end of the window must be after its start.**: for **Hourly**, set **Until** later than **From**.
+- **You already get this view of the report by email. Edit that subscription instead.**: you can have one subscription per view of a report. Edit the one you have, or pick another view.
+- **You can have up to 25 active subscriptions. Pause or delete one first.**: paused subscriptions don't count.
+
+## What the email contains
+
+The subject is the report name and the date, such as "Open purchase orders: Dec 14, 2026". Hourly emails add the time.
+
+- **The details**: the view, the number of rows, and for each relative date filter, the dates it covered, such as "Order Date: Last month (Nov 1 – Nov 30, 2026)". See [Filter by a relative date](/docs/reporting/create-a-standard-report#filter-by-a-relative-date).
+- **The file**, attached. It's the same file **Export** gives you for that view: see [Export a standard report](/docs/reporting/export-a-standard-report).
+- **Open in Elula** opens the report on that view, and **Manage subscription** opens **My Subscriptions**.
+- **Unsubscribe**, at the bottom of the email.
+
+When the file is over 10 MB, or an Excel file has more rows than a sheet holds, it isn't attached. The email says the file is too large and you can choose **Open in Elula** to export it there.
+
+If the view has no rows and **Skip when empty** is off, you still get the email, with a file that has no rows.
+
+## Manage your subscriptions
+
+To see every report you get by email, choose **Reporting** › **My Subscriptions** in the sidebar. Each row shows the report, view, schedule, format, **Next send**, **Last sent**, and **Last result**: **Sent**, **Skipped (no rows)**, or **Failed**. Point to **Failed** to see why. Choose a report's name to open it on the subscribed view.
+
+From a row's **⋯** menu, choose:
+
+- **Edit** to change the view, format, schedule, or **Skip when empty**, then **Save**.
+- **Pause** to stop the emails for a while, and **Resume** to start them again.
+- **Send test** to send the email now. It doesn't change the next scheduled send.
+- **Delete**, then **Delete** in **Delete subscription?**, to stop it for good.
+
+{/* TODO(screenshot): My Subscriptions page with three rows, one showing the Paused badge with its reason tooltip, and a row's ⋯ menu open showing Edit, Pause, Send test, and Delete */}
+
+You can do the same from the report. Once you're subscribed, its **⋯** menu shows **Subscriptions (n)…**, with the number of subscriptions you have to it. Choose it to see them, with the same actions, and choose **Add subscription** to get another view by email.
+
+You can send one test a minute. After a test, Elula shows **Test sent. It should reach your inbox in a minute.**
+
+## Unsubscribe from the email
+
+1. In the email, choose **Unsubscribe**.
+2. On **Unsubscribe from this report?**, choose **Unsubscribe**. Nothing changes until you do.
+
+Elula confirms "You won't get *report name* any more." You don't need to sign in. Your other subscriptions keep coming. To get the report again, subscribe from the report in Elula.
+
+## If Elula pauses a subscription
+
+Elula pauses a subscription when it can't send it, and tells you in your **Inbox**: "Your subscription to *report name* is paused". On **My Subscriptions**, the subscription shows **Paused** instead of its next send. Point to **Paused** to see why:
+
+- **You no longer have permission to subscribe to reports.**: ask an administrator for the **Subscribe to reports by email** permission.
+- **You no longer have access to this report, or to a field it uses.**: the report was made private, your role changed, or a filter uses a field you can't see. Ask the report's owner or an administrator for access.
+- An error that starts with **"The report's view can't be run any more"**: open the report, fix the view, and save it.
+- **Your account has no email address to send the report to.**: ask an administrator to add one.
+- **Sending failed 3 times in a row.**: send a test to check it works.
+
+When you've fixed the cause, choose **Resume**. The emails start again at the next send time: emails missed while it was paused aren't sent.
+
+A subscription you paused yourself shows **Paused** with no reason.
+
+## Report subscriptions FAQ
+
+### Why didn't my test email arrive?
+
+With **Skip when empty** on, a test of a view with no rows sends nothing, as a scheduled email would. Turn it off to test, or check the view has rows.
+
+### What happens if the report or view is deleted?
+
+Deleting a report deletes its subscriptions. Deleting a view moves its subscriptions to **Default view**. If you already have a subscription to **Default view** of that report, the one for the deleted view is deleted instead.
+
+**Related tasks**
+
+- [Create a standard report](/docs/reporting/create-a-standard-report)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Use your Inbox](/docs/using-elula/use-your-inbox)
+- [Reporting overview](/docs/reporting)
