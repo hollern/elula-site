@@ -17,7 +17,7 @@ For the full language, see the [EQL reference](/docs/reporting/eql-reference).
 
 1. In the sidebar, choose **Reporting** › **Query Console**.
 2. The first time, choose **Use this query** under **Start with an example** to start from a ready-made query. It lists your 50 most recent sales orders with their customer and total.
-3. Type your query in the bar at the top. As you type, suggestions offer record types, fields, functions, and date ranges such as `LAST_MONTH`. You can search fields by their label: typing "customer name" finds `customer_id.name`. Press **Enter** to accept a suggestion, or **Ctrl+Space** to open the list.
+3. Type your query in the bar at the top. As you type, suggestions offer record types, fields, functions, and date ranges such as `LAST_MONTH`. You can search fields by their label: typing "customer name" finds `customer_id.name`. Press **Enter** to accept a suggestion, or **Ctrl+Space** to open the list. See [What you can query](#what-you-can-query).
 4. Press **⌘Enter** (**Ctrl+Enter** on Windows), or choose **Run**.
 
 {/* TODO(screenshot): Query Console with a query in the bar, the suggestions list open, and results below */}
@@ -34,6 +34,31 @@ Elula checks the query before running it. Mistakes are underlined, and the first
 To see what a function or date range means, point to it in the bar. A date range such as `THIS_MONTH` shows the exact dates it covers today, in your organization's timezone.
 
 The page remembers your last query in this browser, so it's still there when you come back. It doesn't keep a history of earlier queries. To keep a query, [save it as a report](/docs/reporting/save-a-query-as-a-report).
+
+## What you can query
+
+To see what you can write next, press **Ctrl+Space** in the bar. On a Mac, if **Ctrl+Space** switches your keyboard's input source, press **⌥\`** instead. The list depends on where you are in the query:
+
+- After `FROM` or `JOIN`: the kinds of records you can query, such as `sales_order`. The app calls these objects.
+- In `SELECT`, `WHERE`, `GROUP BY`, or `ORDER BY`, once the query has a `FROM`: the fields of that object.
+- After a dot, such as `customer_id.` or an alias like `so.`: the fields of the related record.
+- After `field =`, for a field with a fixed set of values such as `status`: the values it allows.
+
+The list also opens on its own when you type a letter, a dot, a colon, or a quote. Use the arrow keys to move through it, **Enter** to insert a suggestion, and **Esc** to close it.
+
+## Keyboard shortcuts
+
+To see every shortcut, choose the keyboard icon next to the help icon in the page header. The **Keyboard shortcuts** window lists them for your computer and repeats what suggestions show where. The most useful ones:
+
+| Action | Mac | Windows |
+|---|---|---|
+| Run the query | **⌘↵** | **Ctrl+Enter** |
+| Show suggestions | **Ctrl+Space** or **⌥\`** | **Ctrl+Space** |
+| Discard edits since the last run (with the suggestion list closed) | **Esc** | **Esc** |
+| Prettify | **⌘.** | **Ctrl+.** |
+| Comment or uncomment lines | **⌘/** | **Ctrl+/** |
+| Undo | **⌘Z** | **Ctrl+Z** |
+| Redo | **⌘⇧Z** | **Ctrl+Y** |
 
 ## Read the results
 
