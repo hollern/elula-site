@@ -1,0 +1,76 @@
+---
+title: Review and export a client's books
+description: For outside accountants. Read a client's statements, general ledger, chart of accounts and inventory valuation, open journal entries, and export to CSV or Excel.
+section: Accountant portal
+order: 1204
+---
+
+Inside a client, the accountant portal has five pages: **Home**, **Statements**, **Ledger**, **Accounts** and **Inventory**. Everything is read only: you can read and export the client's books, but you can't post, edit or delete anything.
+
+The client can see what you do. Each time you sign in, run a report, open a journal entry or export a file, Elula records it in the client's audit log.
+
+## Start from Home
+
+A client's **Home** shows your access level and, if it's set, the date your access ends. Below that is a card for every report. Choose a card to open it:
+
+- Under **Financial statements**: **Income Statement**, **Balance Sheet**, **Cash Flow Statement** and **Trial Balance**.
+- Under **Receivables & payables**: **AR Aging** and **AP Aging**.
+- Under **Ledger and records**: **General Ledger**, **Chart of Accounts** and **Inventory Valuation**.
+
+Home shows no figures. Each report runs only when you open it.
+
+{/* TODO(screenshot): Client Home page in the portal with the Financial statements, Receivables & payables, and Ledger and records card groups */}
+
+## Read the financial statements
+
+**Statements** lists the same six reports as **Home**. They work as they do for the client's own team: choose the period, show columns by period or cost center, add filters, and collapse sections. See [View financial statements](/docs/reporting/view-financial-statements#choose-the-period-and-columns) and [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging).
+
+Click an amount on an account line to see the general ledger entries behind it. In the portal:
+
+- A journal entry in the **Source** column opens in a read-only **Journal entry** window, with its **Entry date**, **Document number**, **Currency**, **Description**, status, and lines with **Account**, **Memo**, **Debit** and **Credit**.
+- Other sources, such as invoices or purchase receipts, show their name but can't be opened.
+- On the aging reports, customer, vendor and invoice names are plain text.
+
+## Review the general ledger
+
+**Ledger** lists every posting for a date range, with its **Date**, account, **Description**, **Source**, **Debit** and **Credit**.
+
+1. Under **Date range**, pick the start and end dates, or a preset. It starts at year to date.
+2. To see one account, pick it under **Account**. Clear it to see **All accounts** again.
+3. Choose a journal entry in the **Source** column to open it, as on the statements.
+
+If the range has too many entries to show, a note says how many are shown. Narrow the date range or pick an account to see the rest.
+
+To come back to the same ledger later, bookmark the page. The dates and account are kept in its address.
+
+## Look up the chart of accounts
+
+**Accounts** lists every account with its **Number**, **Name**, **Category**, **Description**, whether it takes postings (**Posting**) or groups other accounts (**Header**), and whether it's **Active** or **Inactive**. Type in **Search accounts** to find one, or choose a column heading to sort.
+
+## Check inventory valuation
+
+**Inventory** shows the value of the client's inventory at moving average cost.
+
+1. Under **As of**, leave **Today** or pick a past date.
+2. Under **Group by**, choose **Item**, **Category** or **Location**.
+
+**Reconciliation to the GL** compares the inventory value with each inventory account in the general ledger. Items with no cost history show **Not costed** instead of a value.
+
+## Export a report
+
+| Page | How to export |
+|---|---|
+| Statements | **Export Excel** or **Export CSV** at the top right of each report, once it has loaded. **Print** prints it. |
+| **Ledger** | **Export CSV** or **Export Excel**, for the date range and account you've chosen. |
+| **Accounts** | **Export CSV** or **Export Excel**, for the whole chart of accounts. |
+| **Inventory** | **Export CSV**, or **Print**. There's no Excel export. |
+
+Statement exports match what's on screen. See [what's in the Excel file](/docs/reporting/view-financial-statements#whats-in-the-excel-file).
+
+{/* TODO(screenshot): Portal Ledger page with the Date range and Account controls and the Export CSV / Export Excel buttons */}
+
+**Related tasks**
+
+- [Sign in and switch clients](/docs/accountant-portal/sign-in-and-switch-clients)
+- [View financial statements](/docs/reporting/view-financial-statements)
+- [Check AR and AP aging](/docs/reporting/check-ar-and-ap-aging)

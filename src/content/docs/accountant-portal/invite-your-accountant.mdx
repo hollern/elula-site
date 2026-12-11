@@ -1,0 +1,102 @@
+---
+title: Invite your accountant
+description: Give an outside accountant read-only access to your books, resend their invitation, and revoke their access when the work is done.
+section: Accountant portal
+order: 1201
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can invite accountants, resend invitations and revoke access. Other roles can be given **External Access (Accountant Portal)** in [Roles & Permissions](/docs/getting-started/manage-users-and-roles#change-what-a-role-can-do).
+</Callout>
+
+Invite your outside accountant when they need your numbers, for example for month-end close or tax season. They get an email to set up a read-only login to the [accountant portal](/docs/accountant-portal), where they can read and export your financial statements, general ledger, chart of accounts and inventory valuation.
+
+## Set your public URL first
+
+The portal link uses your organization's public URL, the same one your careers page uses. You can't invite an accountant until it's set. If it isn't, the **External access** page shows **Set your public URL first**.
+
+1. Open the user menu at the bottom of the sidebar and choose **System Settings**.
+2. Under **Organization settings**, choose **General**.
+3. In the **Public Pages** section, enter a **Public URL Slug**, such as `lakeside-brewing`. Elula checks that it's free as you type.
+4. Choose **Save**.
+
+If you change the slug later, your portal link changes too. Accountants can still reach you from their client list, but send them the new link.
+
+## Invite an accountant
+
+1. Open the user menu at the bottom of the sidebar and choose **System Settings**.
+2. Under **User management**, choose **External access**.
+3. Next to **Accountants**, choose **Invite accountant**.
+4. Enter the accountant's **Name** and **Email**.
+5. Optionally, enter their **Firm**, such as "Reyes & Co. CPAs".
+6. Optionally, pick an **Access ends** date, for example the end of tax season. Access stops at the end of that day. Leave it empty for access with no end date.
+7. Choose **Send invitation**.
+
+You see **Invitation sent to** followed by their email. The accountant appears in the list as **Invited** until they accept. The invitation link in their email works for 7 days.
+
+{/* TODO(screenshot): External access page with the Portal link section and the Invite accountant dialog open, showing Name, Email, Firm and Access ends */}
+
+### If the invitation won't send
+
+- **Set your public URL first**: your organization has no public URL yet. Set it as described above, then invite again.
+- **This email already has access. Resend their invitation from the list instead.**: the accountant is already **Invited** or **Active**. If they lost the email, [resend it](#resend-an-accountants-invitation).
+- **Pick today or a later date.**: the **Access ends** date is in the past.
+
+## Share your portal link
+
+The **Portal link** section of **External access** shows your organization's portal address. Choose **Copy link** and send it to your accountant so they can bookmark it. Signing in there takes them straight to your books.
+
+The invitation email links to the portal too, so your accountant can get started without it.
+
+## Check an accountant's status
+
+The **Accountants** list shows everyone you've invited, newest first, with their firm, who invited them and when, their **Last sign-in**, and when their access ends.
+
+| Status | What it means |
+|---|---|
+| **Invited** | The invitation is sent and not accepted yet. |
+| **Active** | They accepted and can sign in. |
+| **Revoked** | An administrator ended their access. |
+| **Expired** | Their **Access ends** date has passed. |
+
+## Resend an accountant's invitation
+
+If the invitation expired or your accountant can't find the email:
+
+1. On **External access**, open the ⋯ menu on the accountant's row.
+2. Choose **Resend invite**.
+
+You see **Invitation sent again to** followed by their email. Earlier invitation links stop working. **Resend invite** is only offered while the accountant is **Invited**.
+
+## Revoke an accountant's access
+
+1. On **External access**, open the ⋯ menu on the accountant's row.
+2. Choose **Revoke**, then **Revoke** again to confirm.
+
+You see a message that their access was revoked, and their status changes to **Revoked**. The change takes effect the next time they do anything in the portal. Their invitation link also stops working. Any other organizations they work for aren't affected.
+
+To give them access again later, invite them again. If they already have a portal login, they sign in with it to accept.
+
+## Accountant access FAQ
+
+### Can I change an accountant's end date?
+
+Not yet. To change it, revoke their access and invite them again with the new date.
+
+### What if my accountant forgets their password?
+
+Elula can't reset an accountant's portal password yet, and inviting them again doesn't help, because the invitation asks for their existing password. The portal's sign-in page tells them to contact you.
+
+### Can I see what my accountant looked at?
+
+The **Accountants** list shows each accountant's **Last sign-in**. Elula also records each sign-in, every report they run, each journal entry they open and every export in your organization's audit log, under their name and firm.
+
+### Is my accountant a user of my organization?
+
+No. They don't appear under **Users**, and they don't have a role. What they can see is fixed by the portal: you can't widen it or narrow it.
+
+**Related tasks**
+
+- [Accountant portal overview](/docs/accountant-portal)
+- [Manage users and roles](/docs/getting-started/manage-users-and-roles)
+- [View financial statements](/docs/reporting/view-financial-statements)
