@@ -1,12 +1,12 @@
 ---
 title: Invite your accountant
-description: Give an outside accountant read-only access to your books, resend their invitation, and revoke their access when the work is done.
+description: Give an outside accountant read-only access to your books, resend their invitation or a password reset, and revoke their access when the work is done.
 section: Accountant portal
 order: 1201
 ---
 
 <Callout variant="note" title="Who can do this">
-  By default, only the **Administrator** role can invite accountants, resend invitations and revoke access. Other roles can be given **External Access (Accountant Portal)** in [Roles & Permissions](/docs/getting-started/manage-users-and-roles#change-what-a-role-can-do).
+  By default, only the **Administrator** role can invite accountants, resend invitations, send password resets and revoke access. Other roles can be given **External Access (Accountant Portal)** in [Roles & Permissions](/docs/getting-started/manage-users-and-roles#change-what-a-role-can-do).
 </Callout>
 
 Invite your outside accountant when they need your numbers, for example for month-end close or tax season. They get an email to set up a read-only login to the [accountant portal](/docs/accountant-portal), where they can read and export your financial statements, general ledger, chart of accounts and inventory valuation.
@@ -68,6 +68,23 @@ If the invitation expired or your accountant can't find the email:
 
 You see **Invitation sent again to** followed by their email. Earlier invitation links stop working. **Resend invite** is only offered while the accountant is **Invited**.
 
+## Send your accountant a password reset
+
+Accountants can reset a forgotten portal password themselves with **Forgot your password?** on the portal's sign-in page. If yours asks you for help instead, or can't find the reset email, send them one:
+
+1. On **External access**, open the ⋯ menu on the accountant's row.
+2. Choose **Send password reset**.
+3. Check the name and email in the confirmation, then choose **Send email**.
+
+You see **Password reset email sent to** followed by their name. The email is the one the accountant would get by asking for it themselves: its link lets them choose a new portal password, works for 1 hour, and works only once. Their current password keeps working until they use the link. You never see or set their password. Elula records the email in your organization's audit log.
+
+**Send password reset** is only offered while the accountant is **Active**. If they're still **Invited**, they haven't chosen a password yet: [resend their invitation](#resend-an-accountants-invitation) instead.
+
+### If the reset email won't send
+
+- **Their access is no longer active, so no reset email was sent.**: their access was revoked or has ended since the list loaded. The list refreshes to show their current status.
+- **Too many reset emails for this accountant. Try again later.**: an accountant can get up to 3 reset emails an hour, counting the ones they ask for themselves. Wait, then try again, and ask them to use the newest email.
+
 ## Revoke an accountant's access
 
 1. On **External access**, open the ⋯ menu on the accountant's row.
@@ -75,17 +92,13 @@ You see **Invitation sent again to** followed by their email. Earlier invitation
 
 You see a message that their access was revoked, and their status changes to **Revoked**. The change takes effect the next time they do anything in the portal. Their invitation link also stops working. Any other organizations they work for aren't affected.
 
-To give them access again later, invite them again. If they already have a portal login, they sign in with it to accept.
+To give them access again later, invite them again. If they already have a portal login, they sign in with it to accept. If they've forgotten its password, they can reset it with **Forgot your password?** on the invitation page.
 
 ## Accountant access FAQ
 
 ### Can I change an accountant's end date?
 
 Not yet. To change it, revoke their access and invite them again with the new date.
-
-### What if my accountant forgets their password?
-
-Elula can't reset an accountant's portal password yet, and inviting them again doesn't help, because the invitation asks for their existing password. The portal's sign-in page tells them to contact you.
 
 ### Can I see what my accountant looked at?
 
