@@ -9,6 +9,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui.
 - `yarn build` — production build (run before finishing any task)
 - `yarn lint` — lint
 - Add shadcn components with `npx shadcn@latest add <name>` (Yarn 1, so no `yarn dlx`)
+- The shadcn MCP server (`.mcp.json`) lets Claude sessions browse and add registry components
 
 ## Page concepts
 - The site will initially serve three primary purposes: the marketing/landing experience (e.g., homepage, pricing, features), the blog, and the product documentation.
