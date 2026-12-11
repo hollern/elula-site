@@ -1,6 +1,6 @@
 ---
 title: Format a report's grid
-description: Nest grouped rows in a tree with subtotals, add a totals row, and set the row height, gridlines, and row numbers for a view.
+description: Nest grouped rows in a tree with subtotals, add a totals row, hide a pivot's Total column, and set the row height, gridlines, and row numbers for a view.
 section: Reporting
 order: 1101.6
 ---
@@ -28,8 +28,9 @@ The **Layout** panel changes how a report's grid reads: row height, gridlines, a
 | **Show row headers** | Shows the row numbers down the left side. |
 | **Show expand/collapse buttons** | In **Tree** mode, adds **Expand all** and **Collapse all** above the grid. |
 | **Show totals on first row** | Adds a **Total** row under the column headings. Shown only on a grouped report with at least one value. |
+| **Show totals column** | Shows the **Total** column at the right end of a pivot. On by default. Shown only on a pivoted report with at least one value. |
 
-**Mode** and **Show totals on first row** appear once you've grouped the report and chosen **Run Report**. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
+**Mode**, **Show totals on first row**, and **Show totals column** appear once you've grouped the report and chosen **Run Report**. See [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report).
 
 ## Nest grouped rows in a tree
 
@@ -48,6 +49,20 @@ With only one group, there's nothing to nest, so Tree mode looks the same as Tab
 ## Add a totals row
 
 Turn on **Show totals on first row**. A **Total** row appears under the column headings, with each summary worked out over every row in the report. On a pivoted report, it totals each column: see [Pivot a standard report](/docs/reporting/pivot-a-standard-report#add-column-totals).
+
+## Hide the Total column on a pivot
+
+A pivoted report ends with a **Total** column that shows each row's total across every column. When you only need the values for each column, you can hide it to keep the grid narrower.
+
+1. Pivot the report (a field under **Columns** on **Summarized**, with at least one value) and choose **Run Report**.
+2. Choose **Format**. In the **Layout** panel under **Totals**, turn off **Show totals column**.
+3. To keep the change, choose **Save view**.
+
+The grid now ends with the last column value. **Show totals column** is saved with the view, and **Save As** keeps it. Hiding the column doesn't change:
+
+- **The totals row** from **Show totals on first row**, apart from the grand total, which sat in the **Total** column.
+- **A collapsed column group**, which still shows its own **Total**.
+- **Exports**, which never include totals.
 
 ## What subtotals and totals show
 
