@@ -9,11 +9,11 @@ order: 1101
   By default, the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles can create and save standard reports. The **Viewer** role can run them but not save them. Only the person who created a report, or an administrator, can change it. The reports that come with Elula can be changed by anyone who can save reports.
 </Callout>
 
-A standard report is a table of your records, such as every invoice with its line items, or every lot on hand. Choose a report type, pick the fields you want as columns, filter and sort them, then save the setup so you can run it again.
+A standard report is a table of your records, such as every invoice with its line items, or every lot on hand. Choose a report type, pick the fields you want as columns, filter and sort them, then save the setup so you can run it again. If no report type has what you need, [build a custom report](/docs/reporting/build-a-custom-report) instead.
 
 ## Create a report
 
-1. In the sidebar, choose **Reporting** › **Standard**.
+1. In the sidebar, choose **Reporting** › **Saved**.
 2. Choose **New Report**.
 3. Under **Select Report Type**, choose a type (see below).
 4. The **Fields** panel opens on **Detail rows**. Under **Available**, check each field you want as a column.
@@ -161,9 +161,9 @@ If the open view has changes you haven't saved, switching views, **New view**, a
 
 ## Organize reports in folders
 
-**Standard Reports** also lists queries saved from the Query Console, marked **EQL query**. They open as query results, without views. See [Save a query as a report](/docs/reporting/save-a-query-as-a-report).
+**Saved Reports** also lists custom reports, marked **Custom** (see [Build a custom report](/docs/reporting/build-a-custom-report)), and queries saved from the Query Console, marked **EQL query**. Query reports open as query results, without views. See [Save a query as a report](/docs/reporting/save-a-query-as-a-report).
 
-On **Standard Reports**, choose **New Folder** to group your reports. To create a report in a folder, open the folder, then choose **New Report**: **Save & Run** saves it there. If the folder was deleted or made private in the meantime, choose **Save to top level**. On a report, the line above its name shows its folder, or **Standard Reports** at the top level, and the report type. Choose the folder to go back to it. To move a report, choose its ⋯ menu, then **Move to Folder**. The menu appears only on reports you can change. Folders are private to you.
+On **Saved Reports**, choose **New Folder** to group your reports. To create a report in a folder, open the folder, then choose **New Report**: **Save & Run** saves it there. If the folder was deleted or made private in the meantime, choose **Save to top level**. On a report, the line above its name shows its folder, or **Saved Reports** at the top level, and the report type. Choose the folder to go back to it. To move a report, choose its ⋯ menu, then **Move to Folder**. The menu appears only on reports you can change. Folders are private to you.
 
 ## Delete a report
 
@@ -174,7 +174,7 @@ You can delete a report you created. An administrator can also delete anyone's s
 3. Choose **Delete report…**.
 4. In **Delete report?**, choose **Delete**.
 
-Elula deletes the report and takes you back to **Standard Reports**, in the folder the report was in. Deleting a shared report deletes it for everyone it's shared with.
+Elula deletes the report and takes you back to **Saved Reports**, in the folder the report was in. Deleting a shared report deletes it for everyone it's shared with.
 
 {/* TODO(screenshot): Report header with the ⋯ Report options menu open, showing Subscribe… above the separator and Delete report… below it */}
 
@@ -192,6 +192,7 @@ These two reports come with Elula. They also power the **Transactions** tab on e
 
 **Related tasks**
 
+- [Build a custom report](/docs/reporting/build-a-custom-report)
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
 - [Pivot a standard report](/docs/reporting/pivot-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)

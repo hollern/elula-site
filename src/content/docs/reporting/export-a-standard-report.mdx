@@ -9,13 +9,13 @@ order: 1101.8
   Anyone who can run a standard report can export it. By default, that's the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, **Procurement Manager**, and **Viewer** roles. Fields you aren't allowed to see are never in the file.
 </Callout>
 
-Export downloads a standard report as a file you can open in a spreadsheet or send to someone, such as this quarter's revenue by customer for your accountant. The file has every row that matches the report's filters, not only the rows on screen.
+Export downloads a standard report as a file you can open in a spreadsheet or send to someone, such as this quarter's revenue by customer for your accountant. Custom reports export the same way. The file has every row that matches the report's filters, not only the rows on screen.
 
 To copy only some cells, or to check a quick total, select them in the grid instead: see [Select and copy cells in a report](/docs/reporting/select-and-copy-report-cells).
 
 ## Export a report
 
-1. In the sidebar, choose **Reporting** › **Standard**, then open a report.
+1. In the sidebar, choose **Reporting** › **Saved**, then open a report.
 2. Set up the fields, filters, sort, and grouping you want, then choose **Run Report**.
 3. In the toolbar, next to **Run Report**, choose the download button. Its tooltip reads **Export**.
 4. Choose **Export as CSV** or **Export as Excel**.
@@ -30,7 +30,7 @@ The button shows a spinner while Elula prepares the file, then your browser down
 
 | Format | What you get |
 |---|---|
-| **Export as Excel** | A workbook with one sheet, named after the report type. The heading row is bold, stays in place as you scroll, and has filter buttons. Amounts, numbers, and percentages are real numbers, and dates are real dates, so you can sort, filter, and total them straight away. Holds up to 1,048,575 rows. |
+| **Export as Excel** | A workbook with one sheet, named after the report type, or for a custom report, after what each row is. The heading row is bold, stays in place as you scroll, and has filter buttons. Amounts, numbers, and percentages are real numbers, and dates are real dates, so you can sort, filter, and total them straight away. Holds up to 1,048,575 rows. |
 | **Export as CSV** | A plain text file that opens in Excel, Google Sheets, or other tools, with accented characters intact. Dates are written as year-month-day, such as 2026-12-07. No row limit. |
 
 In a CSV file, text that starts with **=**, **+**, **-**, or **@** gets an apostrophe in front, so a spreadsheet doesn't treat it as a formula.
