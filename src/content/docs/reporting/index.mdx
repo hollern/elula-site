@@ -5,9 +5,10 @@ section: Reporting
 order: 1100
 ---
 
-Reporting turns your records into reports. Standard reports are tables you build from your purchases, sales, inventory, production, and ledger. Financial reports are your statements and aging, calculated from the general ledger and your open invoices. The Query Console answers one-off questions in EQL, a read-only query language, and can save a query as a report.
+Reporting turns your records into reports. Standard reports are tables you build from your purchases, sales, inventory, production, and ledger. Custom reports let you report on any kind of record, with fields from the records it links to. Every report you save is listed in **Saved Reports**. Financial reports are your statements and aging, calculated from the general ledger and your open invoices. The Query Console answers one-off questions in EQL, a read-only query language, and can save a query as a report.
 
 - [Create a standard report](/docs/reporting/create-a-standard-report) to pick the fields and filters you need and save the setup.
+- [Build a custom report](/docs/reporting/build-a-custom-report) when no standard report has what you need, such as sales order lines with each order's customer.
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report) to total, count, or average rows by customer, item, month, or any other field.
 - [Pivot a standard report](/docs/reporting/pivot-a-standard-report) to spread a field across the columns, such as customers by month.
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis) to turn those totals into a column, line, or pie chart, or headline numbers.
@@ -27,10 +28,12 @@ For TTB reports, see [Prepare a TTB report](/docs/compliance/prepare-a-ttb-repor
 | Term | What it means |
 |---|---|
 | **Standard report** | A table built from one report type, such as Invoices with Line Items, with the fields, filters, and sort you choose. |
-| **View** | A saved setup of fields, filters, sort, and grouping within a standard report, shown as a grid, chart, or KPIs. A report can have several. |
+| **Custom report** | A report you build on any kind of record, such as sales order line items, with fields from related records, such as the customer. Marked **Custom**. |
+| **Primary object** | What each row of a custom report is, such as one sales order line item. |
+| **View** | A saved setup of fields, filters, sort, and grouping within a standard or custom report, shown as a grid, chart, or KPIs. A report can have several. |
 | **KPI** | A card showing one summary as a headline number, such as this month's revenue. |
 | **EQL** | Elula's read-only query language. It reads like SQL. |
-| **Query report** | A query saved from the Query Console. It's listed in **Standard Reports**, marked **EQL query**. |
+| **Query report** | A query saved from the Query Console. It's listed in **Saved Reports**, marked **EQL query**. |
 | **Financial statement** | The income statement, balance sheet, cash flow statement, or trial balance. |
 | **Report Code** | The statement line an account category rolls up to. It decides where accounts appear on your statements. |
 | **Aging** | Open invoices grouped by how many days past due they are. |
@@ -38,7 +41,7 @@ For TTB reports, see [Prepare a TTB report](/docs/compliance/prepare-a-ttb-repor
 ## Find your way around reporting
 
 1. In the sidebar, expand **Reporting**.
-2. Choose **Standard**, **Financial**, **Compliance**, or **Query Console**.
+2. Choose **Financial**, **Saved**, **Compliance**, or **Query Console**. **Saved** opens **Saved Reports**, which lists your standard, custom, and query reports, and those shared with you.
 
 To see the reports you get by email, open the user menu at the bottom of the sidebar and choose **My Subscriptions**. See [Manage your subscriptions](/docs/reporting/subscribe-to-a-report#manage-your-subscriptions).
 
@@ -48,18 +51,19 @@ These are the default roles. Your organization's administrator may have changed 
 
 | Role | What the role can do |
 |---|---|
-| Administrator, Manager, Accountant, Sales Manager, Procurement Manager | Create and save standard reports, and view financial statements and aging. |
+| Administrator, Manager, Accountant, Sales Manager, Procurement Manager | Create and save standard and custom reports, and view financial statements and aging. |
 | Viewer | Run standard reports without saving them, and view financial statements and aging. |
 
 Other roles can't open reports.
 
 Apart from the reports that come with Elula, a saved report can be changed only by the person who created it or, if it's shared, by an administrator. Others it's shared with can run it and use **Save as new report…**, in the **Save view** menu, to make their own copy.
 
-By default, only the **Administrator** role can use the Query Console, or save and change query reports. Anyone who can open **Standard Reports** can run a query report that's shared with them.
+By default, only the **Administrator** role can use the Query Console, or save and change query reports. Anyone who can open **Saved Reports** can run a query report that's shared with them. On a custom report, **View EQL** and **Switch to custom EQL…** also need query access.
 
 **Related tasks**
 
 - [Create a standard report](/docs/reporting/create-a-standard-report)
+- [Build a custom report](/docs/reporting/build-a-custom-report)
 - [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
 - [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis)
 - [Export a standard report](/docs/reporting/export-a-standard-report)

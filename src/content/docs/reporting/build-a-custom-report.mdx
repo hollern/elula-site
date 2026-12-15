@@ -1,0 +1,127 @@
+---
+title: Build a custom report
+description: Report on any kind of record, such as sales order lines or lots, with fields from related records like the customer or item.
+section: Reporting
+order: 1101.1
+---
+
+<Callout variant="note" title="Who can do this">
+  Anyone who can save reports can build a custom report. By default, that's the **Administrator**, **Manager**, **Accountant**, **Sales Manager**, and **Procurement Manager** roles. You see only the records and fields your role can see. **View EQL** and **Switch to custom EQL…** also need query access, which only the **Administrator** role has by default.
+</Callout>
+
+When no standard report has what you need, build a custom report. Choose what each row is, such as one sales order line item, then pick fields from that record and from the records it links to, such as the order's customer or the line's item. Filters, sort, grouping, charts, views, export, and subscriptions then work as they do on a standard report.
+
+## Create a custom report
+
+1. In the sidebar, choose **Reporting** › **Saved**. To save the report in a folder, open the folder.
+2. Choose **New Report**.
+3. Under **Select Report Type**, choose **Custom report**, the first card.
+4. Under **What do you want to report on?**, choose what each row of your report is (see below).
+5. The report opens with the **Fields** panel open, the record's main fields already checked, and their results shown. Under **Available**, check the fields you want as columns, including fields from related records (see below).
+6. Optionally, add **Filters** and **Sort**, then choose **Run Report**.
+7. To keep the report, enter a name in the header, then choose **Save & Run**.
+
+If you don't name the report, Elula names it **Custom report**, with the date and time. On **Saved Reports**, custom reports are marked **Custom**.
+
+{/* TODO(screenshot): New Report dialog on the "What do you want to report on?" step: the Common and More objects groups, each row with its description and "One row per …", and Search objects... at the top */}
+
+### Choose what each row is
+
+**Common** lists the records people report on most, each with a short description. **More objects** lists the rest. Each one says what a row is, such as "One row per sales order line item". To find one, type in **Search objects...**. To go back to the standard report types, choose the back arrow next to the title.
+
+Choose the most detailed record you need. For sales by item, choose **Sales Order Line Item** rather than **Sales Order**: each line can still show its order's customer and date.
+
+Setup lists, such as units of measure, roles, and transaction tag values, aren't offered here. You can still add their fields through the records that use them, such as a line's unit of measure.
+
+## Choose fields from related records
+
+In a custom report, **Available** in the **Fields** panel is a tree:
+
+- **The record itself** comes first, named for what each row is, such as **Sales Order**. As a column, it shows the record's number or name, such as SALES-ORD-000001. Choose it in the results to open the record.
+- **A related record**, such as **Customer** or **Item**, is a field too. Check it to show the record's name. To add its own fields, choose the arrow before it to expand it.
+- **Related records go up to three steps away**, such as a line's order, that order's customer, and the customer's own related records.
+
+To find a field anywhere in the tree, type in **Search fields...**. Every word you type must match the field's full path, so "customer name" finds **Sales Order › Customer › Name**.
+
+A report can use up to 5 related records. The top of the tree shows how many you've used, such as "2 of 5 related records used". Once all 5 are used, fields from other related records are greyed out: remove the fields of one related record to make room.
+
+Under **Columns shown**, drag fields to reorder the columns, or choose **X** to remove one, as on a standard report.
+
+{/* TODO(screenshot): Fields panel of a custom report on Sales Order Line Item: "1 of 5 related records used" above the tree, the Sales Order Line Item field first, and Sales Order expanded to show its fields and its Customer */}
+
+### Lines show their document
+
+When each row is a document line, such as a journal entry line or a sales order line item, the record field shows the document's number, such as JE-000017, and choosing it opens the journal entry. The same goes for a field that links to a line from another record, such as an allocation's **Sales Order Line**.
+
+- Every line of one document shows the same number. Grouping by the line still keeps each line as its own group.
+- In a filter, the record picker lists lines by their document number too.
+- Lines of asset depreciation runs, asset disposals, compliance reports, inventory holds, keg adjustments, and keg returns show a code instead, because those documents don't have a number of their own.
+
+A related record that has no page of its own in Elula shows its name as plain text.
+
+## Filter, sort, group, and summarize
+
+These work as on a standard report, and the filter, sort, and grouping pickers show the same field tree. See:
+
+- [Choose fields, filters, and sort](/docs/reporting/create-a-standard-report#choose-fields-filters-and-sort), including [filtering by a customer, item, or other record](/docs/reporting/create-a-standard-report#filter-by-a-customer-item-or-other-record) and [running your changes](/docs/reporting/create-a-standard-report#run-your-changes).
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report) and [Pivot a standard report](/docs/reporting/pivot-a-standard-report). When you group by a related record, such as **Customer**, its name links to the record.
+- [Show a report as a chart or KPIs](/docs/reporting/show-a-report-as-a-chart-or-kpis) and [Format a report's grid](/docs/reporting/format-a-report-grid).
+
+## Save, organize, export, and subscribe
+
+A custom report saves like any other report. **Save view**, **Save as new report…**, views, renaming, folders, and **Delete report…** all work as described in [Create a standard report](/docs/reporting/create-a-standard-report#save-your-changes). Custom reports you save are visible only to you.
+
+- To download the results, use the download button next to **Run Report**: see [Export a standard report](/docs/reporting/export-a-standard-report).
+- To get a view by email, choose **⋯** (**Report options**), then **Subscribe…**: see [Subscribe to a report](/docs/reporting/subscribe-to-a-report).
+
+Files and emails show related records and lines by name or document number, as the report does.
+
+## Change what each row is
+
+To report on the records that belong to each row instead, such as the line items of each sales order, change the primary object. The primary object is what each row is.
+
+1. Choose **⋯** (**Report options**), to the right of **Save view**, then **Change primary object…**.
+2. In **Change primary object**, choose the records to report on. Each choice says what a row would be, and how many of your fields it would remove because they can't be reached from it.
+
+The report runs again straight away. Your fields and filters move with you, now reached from the new record. If any couldn't be moved, a message names the fields that were removed.
+
+The menu item appears only when the record has records that belong to it.
+
+On a saved report, the change isn't kept until you save it:
+
+- Choose **Save view** to save it to the report. Elula moves every view of the report to the new primary object.
+- If other views use fields the new record can't reach, the choice says "Other views use fields it can't reach: save as a new report." Choose **Save as new report…** from the **Save view** menu instead.
+- Switching to another view before you save undoes the change.
+
+{/* TODO(screenshot): Change primary object dialog on a Sales Order report, showing a Sales Order Line Items card with "One row per sales order line item" and a "Removes 1 field that can't be reached from it." note */}
+
+## See the EQL behind a custom report
+
+If your role can run queries, the **⋯** menu also has two EQL items. EQL is Elula's query language: see [Run a query in the Query Console](/docs/reporting/run-a-query-in-the-query-console).
+
+- **View EQL** opens **EQL for this report**: the query behind the report's rows, with its filters, before any grouping. To change it, choose **Open in Query Console**. That opens a copy, so the report stays as it is.
+- **Switch to custom EQL…** is for when you need something the custom report can't do. In **Switch to custom EQL?**, choose **Save EQL copy**. Elula saves a copy as a new query report, named after the report with "(EQL)" at the end, in the same folder and visible only to you, then opens it so you can write the query yourself. The custom report doesn't change. A query report can't be turned back into a custom report. See [Save a query as a report](/docs/reporting/save-a-query-as-a-report).
+
+### If the report won't run
+
+Instead of results, the report may show one of these:
+
+- **This report uses a field or related record you don't have access to. Ask the report's owner or an administrator.**: your role can't see one of the report's fields or related records. Remove it, or ask an administrator for access.
+- **This report uses more than 5 related records. Remove the fields of one of them and run it again.**: remove every field of one related record.
+- **A field is more than 3 related records away from the primary object. Remove it and run the report again.**: remove the field, or change the primary object to a closer record.
+- **This report's primary object isn't available to you.**: your role can no longer see the records the report is on. Ask an administrator for access.
+
+## Custom reports FAQ
+
+### Why isn't there a Custom report card in New Report?
+
+Your role can't save reports. The **Viewer** role, for example, can run standard reports but not build custom ones. Ask an administrator for access.
+
+**Related tasks**
+
+- [Create a standard report](/docs/reporting/create-a-standard-report)
+- [Group and summarize a standard report](/docs/reporting/group-and-summarize-a-standard-report)
+- [Export a standard report](/docs/reporting/export-a-standard-report)
+- [Subscribe to a report](/docs/reporting/subscribe-to-a-report)
+- [Save a query as a report](/docs/reporting/save-a-query-as-a-report)
+- [Reporting overview](/docs/reporting)
