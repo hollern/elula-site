@@ -11,6 +11,12 @@ import type { DocNavItem, DocPageMeta } from "@/lib/types";
 
 type DocPage = DocPageMeta & { file: string; section: string; order: number };
 
+/**
+ * Docs slugs that would collide with a route under /docs (src/app/docs/index.json).
+ * A content file with one of these slugs fails the build.
+ */
+const reservedDocSlugs = new Set(["index.json"]);
+
 export function docHref(slug: string) {
   return slug ? `/docs/${slug}` : "/docs";
 }
@@ -32,6 +38,11 @@ async function getDocPages(): Promise<DocPage[]> {
       return { ...frontmatter, slug: fileToSlug(file), file, toc: mod.toc };
     }),
   );
+
+  const reserved = pages.find((page) => reservedDocSlugs.has(page.slug));
+  if (reserved) {
+    throw new Error(`${contentPath("docs", reserved.file)}: "/docs/${reserved.slug}" is reserved for a site route; rename the file.`);
+  }
 
   const sectionRank = new Map<string, number>();
   for (const page of pages) {
@@ -92,4 +103,54 @@ export async function getDocsNav(): Promise<DocNavItem[]> {
     section.items!.push({ title: page.title, href: docHref(page.slug) });
   }
   return nav;
+}
+
+/** One page in `/docs/index.json` (CONTRACT-053 in the overseer's integration-contracts.md). */
+export type DocsIndexPage = {
+  slug: string;
+  /** Site-relative: `/docs` or `/docs/{slug}`. */
+  path: string;
+  title: string;
+  /** `""` when the page has no description. */
+  description: string;
+  section: string;
+  order: number;
+  headings: { depth: number; text: string; id: string }[];
+  /** The same body `/docs/{slug}.md` serves. */
+  markdown: string;
+};
+
+export type DocsIndex = { version: 1; generated_at: string; pages: DocsIndexPage[] };
+
+/**
+ * Every docs page with its Markdown, in reading order: the body of `/docs/index.json`,
+ * which the backend's `search_docs` / `get_doc` tools read, and the source of `/llms.txt`.
+ * Cached so the build prerenders it; `generated_at` is the build time.
+ */
+export async function getDocsIndex(): Promise<DocsIndex> {
+  "use cache";
+  cacheLife("max");
+  const pages = await getDocPages();
+  return {
+    version: 1,
+    generated_at: new Date().toISOString(),
+    pages: await Promise.all(
+      pages.map(async (page) => {
+        const markdown = await getDocMarkdown(page.slug ? page.slug.split("/") : []);
+        if (markdown === undefined) throw new Error(`No Markdown for docs page "${page.slug}"`);
+        return {
+          slug: page.slug,
+          path: docHref(page.slug),
+          title: page.title,
+          description: page.description ?? "",
+          section: page.section,
+          order: page.order,
+          headings: (page.toc ?? [])
+            .filter((item) => item.depth === 2 || item.depth === 3)
+            .map((item) => ({ depth: item.depth, text: item.title, id: item.id })),
+          markdown,
+        };
+      }),
+    ),
+  };
 }

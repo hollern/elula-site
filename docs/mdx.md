@@ -58,7 +58,7 @@ In order:
 
 ## Markdown export
 
-`src/lib/mdx/to-markdown.ts` turns a source file into plain Markdown for the docs "Copy page" button and `/docs/{slug}.md` (see [content-templates.md](content-templates.md#markdown-export)). It's a separate remark pass over the **raw source**, not the compiled module: `remark-parse` + `remark-frontmatter` + `remark-gfm` + `remark-mdx`, then `remark-stringify`.
+`src/lib/mdx/to-markdown.ts` turns a source file into plain Markdown for the docs "Copy page" button, `/docs/{slug}.md` and the `markdown` field of `/docs/index.json` (see [content-templates.md](content-templates.md#markdown-export)). It's a separate remark pass over the **raw source**, not the compiled module: `remark-parse` + `remark-frontmatter` + `remark-gfm` + `remark-mdx`, then `remark-stringify`.
 
 | Source | Markdown |
 |---|---|

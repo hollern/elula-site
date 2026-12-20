@@ -57,7 +57,7 @@ Long-form bodies are the one exception to "copy lives in `content.ts`". Page chr
   2. The content slot.
   3. `PrevNextLinks` in reading order.
   4. A sticky TOC beside the content from `xl`.
-- **Order:** front matter `section` groups pages; `order` sorts pages site-wide, and each section sits where its lowest-ordered page is. The same order drives the sidebar, prev/next and static params.
+- **Order:** front matter `section` groups pages; `order` sorts pages site-wide, and each section sits where its lowest-ordered page is. The same order drives the sidebar, prev/next, static params and `/docs/index.json`.
 
 **Adding a page:** add a file under `src/content/docs/` whose path is the URL, with `section` and `order` in its front matter.
 
@@ -76,6 +76,20 @@ Every docs page is also available as plain Markdown, for readers who want to pas
 - **View as Markdown** opens the `.md` URL in a new tab. It's served as `text/plain` so browsers show it rather than downloading it (Firefox downloads `text/markdown`), with `noindex`.
 - **Why a rewrite:** a segment can't have both `page.tsx` and `route.ts`, and a catch-all can't match a `.md` suffix, so the handler lives at `/docs-md` and `next.config.ts` maps the `.md` URLs onto it. Both are prerendered from `getDocSlugs()`.
 - Links stay root-relative (`/docs/…`), so they work in the browser tab but not once pasted elsewhere. There's no site URL constant yet to make them absolute.
+
+### Docs index and llms.txt
+
+The same Markdown is also published in bulk, for the Elula assistant, MCP clients and outside LLM tools. Both are prerendered at build from `getDocsIndex()` in `src/lib/docs.ts`, so they list exactly the pages on that build.
+
+| URL | Handler | Format | Read by |
+|---|---|---|---|
+| `/docs/index.json` | `src/app/docs/index.json/route.ts` | `application/json`: `{version: 1, generated_at, pages: [{slug, path, title, description, section, order, headings: [{depth, text, id}], markdown}]}` in reading order | The backend (`elula`): the `search_docs` / `get_doc` tools behind the in-app assistant and `/mcp` fetch it from `DOCS_SITE_URL` |
+| `/llms.txt` | `src/app/llms.txt/route.ts` | `text/plain`, [llms.txt](https://llmstxt.org) format: `# Elula`, a `>` summary, then `## Docs` with a `###` group per section and `- [title](/docs/{slug}.md): description` per page | Outside tools only |
+
+- **`index.json` is a cross-repo contract** (CONTRACT-053 in the overseer's `coordination/integration-contracts.md`). Adding a field is fine; removing or renaming one, or changing what a field means (say, making `path` absolute), is breaking: bump `version` and message the backend before merging.
+- `markdown` is `getDocMarkdown()`'s output, byte for byte what `/docs/{slug}.md` serves. `path` comes from `docHref()` and stays site-relative; the backend adds the origin. `description` is `""` when a page has none. `headings` are the page's `toc` (h2 and h3).
+- `generated_at` is the build time: `getDocsIndex()` is a `"use cache"` function, so `new Date()` inside it doesn't stop the prerender.
+- **Reserved slug:** a docs file whose slug would be `index.json` fails the build (`reservedDocSlugs` in `src/lib/docs.ts`), since the route shadows `/docs/[[...slug]]` there. Add to that set if you add another route under `/docs`.
 
 ## Shared decisions
 
