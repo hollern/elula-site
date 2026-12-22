@@ -1,0 +1,138 @@
+---
+title: Customize document templates
+description: Make your own layouts for invoice, sales order and purchase order PDFs, and choose which customers, vendors and documents use them.
+section: Using Elula
+order: 60
+---
+
+<Callout variant="note" title="Who can do this">
+  By default, only the **Administrator** role can create, edit and delete templates. Every role can view them. Choosing a template for a customer, vendor, group or document is open to more roles: see [Who can choose a template](#who-can-choose-a-template).
+</Callout>
+
+A document template sets the layout of the PDF you get when you print an invoice, sales order or purchase order, or when someone downloads the PDF from a link you shared. Use templates to match your branding and wording, or to give some customers or vendors a different layout, for example a wholesale invoice with your bank details in the footer.
+
+Each template is for one kind of document: **Invoice**, **Sales Order** or **Purchase Order**. Every organization starts with one read-only built-in template for each, named **Standard invoice**, **Standard sales order** and **Standard purchase order**. You don't change the built-ins. You copy one and edit the copy.
+
+## Create a document template
+
+1. Open the user menu at the bottom of the sidebar and choose **System Settings**.
+2. Under **Organization settings**, choose **Document Templates**.
+3. Choose **New Template**.
+4. Enter a **Name**, such as "Wholesale invoice". Names must be unique for each kind of document.
+5. Choose the **Document** and the **Page size** (**US Letter** or **A4**). You can't change the **Document** later.
+6. Under **Start from**, choose **The built-in template**, or choose **An existing template** and pick it in **Template to copy**.
+7. Choose **Create Template**.
+
+Elula shows **Template created** and opens the new template, ready to edit.
+
+To copy a template you already have open, including a built-in, choose **Duplicate**, enter a **Name**, and choose **Duplicate**. The copy keeps the HTML and page size.
+
+## Edit a document template
+
+A template is written in HTML, with merge fields where Elula fills in the document's details. The editor is on the left and a live preview of the PDF is on the right.
+
+1. Open the template from **Document Templates**.
+2. Change the HTML in the **Template** editor.
+3. To add a document detail, place the cursor where you want it, choose **Insert field**, and pick the field. You can search the list.
+4. To list the line items, choose **Insert field** › **Loop over line items**. Elula adds a loop. Put the cursor inside it, then insert the fields marked **inside the loop**, such as **Description** and **Amount**. Elula repeats that part once per line.
+5. Check the preview. It updates a moment after you stop typing. **Sample** shows a made-up document. To see a real one, choose the option next to **Sample**, such as **A sales order**, and pick the document.
+6. Under **General**, change the **Name**, **Page Size** or **Description** if you need to.
+7. Choose **Save**, or press ⌘S (Ctrl+S on Windows) in the editor.
+
+Elula shows **Template saved**. To throw away changes you haven't saved, choose **Discard**.
+
+{/* TODO(screenshot): Template page with the HTML editor on the left, the Insert field menu open on the Line items group, and the PDF preview on the right */}
+
+> [!WARNING]
+> Elula doesn't keep copies of printed PDFs. When you save a template, every document that uses it prints with the new layout the next time anyone prints it, including finalized invoices and approved orders.
+
+### Example: a heading and the line items
+
+`{{ document_number }}` prints the document's number, such as INV-000042. The loop prints one table row per line item:
+
+```html
+<h1>{{ document_label }} {{ document_number }}</h1>
+<table>
+  {% for line in line_items %}
+  <tr>
+    <td>{{ line.description }}</td>
+    <td>{{ line.quantity }} {{ line.unit }}</td>
+    <td>{{ line.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+```
+
+Header details such as dates, terms and references work the same way: they're a list (**Insert field** shows it as Header details) that you loop over to print each label and value. Totals are a list too.
+
+Images and fonts linked from websites don't appear in the PDF.
+
+### If the template has an error
+
+Elula underlines the line with the problem and lists each error under the editor, such as **The template has 2 errors**, with its line number. Choose an error to jump to its line. While there's an error, the preview shows your last working version, dimmed.
+
+You can't save a template with errors: Elula shows **Fix the template errors before saving.** Common causes:
+
+- A field name that's misspelled or doesn't exist. Use **Insert field** to get the exact name.
+- A line item field, such as `{{ line.amount }}`, outside the loop.
+- A loop without its closing `{% endfor %}`.
+
+## Set your organization's default
+
+The default is the template Elula uses when nothing more specific is chosen. Each kind of document has one.
+
+1. Open the template, or a built-in.
+2. Choose **Set as Default**.
+
+Elula shows **Set as the organization default**. The template gets a **Default** badge, and the previous default for that document loses it. Until you set one, documents print with the built-in template.
+
+## How Elula picks the template
+
+When a document is printed, Elula uses the first template it finds, in this order:
+
+1. The template chosen on the document itself.
+2. The customer's template (invoices and sales orders) or the vendor's template (purchase orders).
+3. The template on that customer's or vendor's group.
+4. Your organization's default.
+5. The built-in template.
+
+Elula skips a template that's inactive or deleted and moves down the list. The **Template** field on each document shows which template it prints with and why, such as "from customer group Wholesale" or "from the organization default".
+
+If a template fails on a real document's details, Elula prints that document with the built-in template instead. Preview the template with that document to find the problem.
+
+## Choose a template
+
+Pickers only offer active templates for the matching document.
+
+| Where | How |
+|---|---|
+| One invoice, sales order or purchase order | Open it. Under **Invoice Details** or **Order Details**, choose the pencil next to **Template** and pick a template. Elula shows **Template updated**. Clear the field to go back to the customer's, group's or default template. |
+| A customer | Open the customer, choose **Edit**, and under **Document Templates** choose the **Invoice Template** and **Sales Order Template**. Choose **Save**. |
+| A vendor | Open the vendor, choose **Edit**, and under **Document Templates** choose the **Purchase Order Template**. Choose **Save**. |
+| A customer or vendor group | In **System Settings**, under **Classifications** › **Groups**, choose **Customer Groups** or **Vendor Groups** and choose the group's name. Choose its templates and choose **Save**. |
+
+You can change the template on a document in any status, even after it's finalized or approved. It changes only how the document prints, not what it says.
+
+### Who can choose a template
+
+| Where | Roles that can choose it by default |
+|---|---|
+| Invoices | Administrator, Manager, Sales Manager, Accountant |
+| Sales orders | Administrator, Manager, Sales Manager, Sales Representative |
+| Purchase orders, vendor groups | Administrator, Manager, Procurement Manager |
+| Customers, vendors | Administrator, Manager |
+| Customer groups | Administrator, Manager, Sales Manager, Sales Representative |
+
+## Stop using a template
+
+To retire a template, open it and choose ⋯ › **Deactivate**. Elula shows **Template deactivated**. If you didn't mean to, choose **Undo** in that message. The template no longer appears in pickers, and documents, customers, vendors and groups that use it print with the next template in the [order above](#how-elula-picks-the-template). To use it again, choose ⋯ › **Activate**. An inactive template can't be the default.
+
+To remove a template for good, choose ⋯ › **Delete**, then **Delete**. You can only delete a template nothing uses. Otherwise Elula says what still uses it, such as **This template is used by 2 customers and 1 invoice. Remove it from them, or deactivate it instead.** The **Used by** tab on the template lists those records.
+
+You can't deactivate or delete the built-in templates.
+
+**Related tasks**
+
+- [Create an invoice](/docs/sales/create-an-invoice)
+- [Create a sales order](/docs/sales/create-a-sales-order)
+- [Create a purchase order](/docs/purchasing/create-a-purchase-order)
