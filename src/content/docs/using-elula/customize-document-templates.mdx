@@ -100,6 +100,28 @@ Elula skips a template that's inactive or deleted and moves down the list. The *
 
 If a template fails on a real document's details, Elula prints that document with the built-in template instead. Preview the template with that document to find the problem.
 
+### Example: a group, a customer and one invoice
+
+Say you've set these templates:
+
+- Your organization's default invoice template is "Company invoice".
+- The Wholesale customer group's **Invoice template** is "Wholesale invoice".
+- Acme, a customer in the Wholesale group, has "Acme invoice" as its **Invoice Template**.
+- On one Acme invoice, INV-000042, you chose "Year-end invoice".
+- On the vendor side, the Ingredient Suppliers vendor group's **Purchase order template** is "Supplier purchase order", and its vendors don't have their own.
+
+Here's what prints, and what the **Template** field on each document says under the template's name:
+
+| Document | Prints with | Under the template's name |
+|---|---|---|
+| Invoice INV-000042 for Acme | Year-end invoice | from this invoice |
+| Any other invoice for Acme | Acme invoice | from customer Acme |
+| An invoice for another Wholesale customer | Wholesale invoice | from customer group Wholesale |
+| An invoice for a customer in no group, or in a group without an invoice template | Company invoice | from the organization default |
+| A purchase order for a vendor in Ingredient Suppliers | Supplier purchase order | from vendor group Ingredient Suppliers |
+
+Before you set an organization default, the last invoice row prints with **Standard invoice** and the field says "built-in". If you deactivate "Acme invoice", Acme's other invoices print with "Wholesale invoice". Invoices and sales orders are picked separately: Acme's sales orders follow its **Sales Order Template**, not its invoice template.
+
 ## Choose a template
 
 Pickers only offer active templates for the matching document.
