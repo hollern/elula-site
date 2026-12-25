@@ -65,7 +65,19 @@ Elula shows **Template saved**. To throw away changes you haven't saved, choose 
 
 Header details such as dates, terms and references work the same way: they're a list (**Insert field** shows it as Header details) that you loop over to print each label and value. Totals are a list too.
 
-Images and fonts linked from websites don't appear in the PDF.
+Images and fonts linked from websites don't appear in the PDF. Your organization's logo is the exception: add it with its merge field, below.
+
+### Add your logo to a template
+
+Templates copied from a built-in already show your logo and brand colour. To place the logo yourself, first [upload your logo](/docs/getting-started/add-your-logo-and-brand-colour), then use **Insert field** › **Organization logo (inline image)**. That field is the image itself, so put it inside an image tag:
+
+```html
+{% if organization.logo_url %}
+<img src="{{ organization.logo_url }}" alt="" style="max-height: 48pt">
+{% endif %}
+```
+
+The `if` leaves the space empty when your organization has no logo. For your brand colour, use **Accent colour (brand colour or default)**, which falls back to a default colour when you haven't set one. The preview shows your own logo and colour.
 
 ### If the template has an error
 
@@ -155,6 +167,7 @@ You can't deactivate or delete the built-in templates.
 
 **Related tasks**
 
+- [Add your logo and brand colour](/docs/getting-started/add-your-logo-and-brand-colour)
 - [Create an invoice](/docs/sales/create-an-invoice)
 - [Create a sales order](/docs/sales/create-a-sales-order)
 - [Create a purchase order](/docs/purchasing/create-a-purchase-order)
